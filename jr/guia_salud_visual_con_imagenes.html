@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Plan Visual: Alimentación, Ejercicio y Horarios</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,700&family=Inter:wght@300;400;500;600&display=swap");
+
+      :root {
+        /* Paleta Gym Vivo */
+        --bg: #0a0a0a;
+        --text-main: #ffffff;
+        --text-dim: #a3a3a3;
+        --accent: #d4af37; /* Dorado metálico */
+        --accent-orange: #ff4500; /* Naranja intenso para resaltar */
+        --glass-bg: rgba(18, 18, 18, 0.65); /* Cristal oscuro y profundo */
+        --glass-border: rgba(255, 255, 255, 0.15);
+        --glass-highlight: rgba(255, 255, 255, 0.05);
+
+        --font-heading: "Barlow Condensed", sans-serif;
+        --font-body: "Inter", -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-body);
+        color: var(--text-main);
+        line-height: 1.6;
+        padding: 20px;
+        min-height: 100vh;
+        background-color: var(--bg);
+        /* FONDO DE GIMNASIO REAL: Luces, hierro, textura */
+        background-image:
+          linear-gradient(
+            135deg,
+            rgba(10, 10, 10, 0.8) 0%,
+            rgba(10, 10, 10, 0.4) 50%,
+            rgba(10, 10, 10, 0.9) 100%
+          ),
+          url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80"); /* Gym oscuro, pesas */
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+      }
+
+      .container {
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        position: sticky;
+        top: 20px;
+        z-index: 100;
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        color: var(--text-main);
+        background: var(--glass-bg);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        border-top: 3px solid var(--accent); /* Línea de acento */
+      }
+      header h1 {
+        font-family: var(--font-heading);
+        font-size: 3rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.1;
+        margin-bottom: 8px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+      }
+      header h1 span {
+        color: var(--accent);
+      }
+      header > p {
+        font-size: 1.1rem;
+        color: var(--text-dim);
+        max-width: 60ch;
+        letter-spacing: 0.02em;
+        font-weight: 300;
+      }
+
+      .targets {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .target-pill {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid var(--glass-border);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-dim);
+        transition:
+          transform 0.3s,
+          background 0.3s;
+        border-left: 3px solid var(--accent-orange);
+      }
+      .target-pill:hover {
+        transform: translateY(-3px);
+        background: rgba(0, 0, 0, 0.6);
+      }
+      .target-pill strong {
+        display: block;
+        font-family: var(--font-heading);
+        font-size: 1.4rem;
+        color: var(--text-main);
+        margin-top: 4px;
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 700;
+      }
+
+      /* ===== SECCIONES ===== */
+      section {
+        margin-bottom: 3rem;
+      }
+      .section-title {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--text-main);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: 0.05em;
+      }
+      .section-title svg {
+        background: var(--accent);
+        padding: 6px;
+        border-radius: 8px;
+        flex-shrink: 0;
+        stroke: var(--bg); /* Icono oscuro sobre fondo dorado */
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 18px;
+      }
+
+      /* ===== TARJETAS GLASS (Oscuras y profundas) ===== */
+      .card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        border-radius: 12px;
+        padding: 2rem;
+        border: 1px solid var(--glass-border);
+        box-shadow:
+          0 10px 30px -10px rgba(0, 0, 0, 0.8),
+          inset 0 1px 0 var(--glass-highlight);
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(212, 175, 55, 0.4);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 1.5rem;
+      }
+      .card-header h3 {
+        font-family: var(--font-heading);
+        font-size: 1.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--text-main);
+        line-height: 1;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 6px;
+        background: var(--accent);
+        color: var(--bg);
+      }
+      .badge-orange {
+        background: var(--accent-orange);
+        color: #fff;
+      }
+
+      .meal-item {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 8px;
+        padding: 1.2rem;
+        margin-bottom: 10px;
+        border-left: 2px solid var(--text-dim);
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .meal-item:hover {
+        background: rgba(0, 0, 0, 0.5);
+        border-left-color: var(--accent);
+      }
+      .meal-item:last-child {
+        margin-bottom: 0;
+      }
+      .meal-item strong {
+        display: block;
+        color: var(--text-main);
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .meal-item span {
+        font-size: 0.9rem;
+        color: var(--text-dim);
+      }
+
+      /* ===== PLATO ===== */
+      .plate-box {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2rem;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        padding: 2.5rem;
+        border-radius: 12px;
+        border: 1px solid var(--glass-border);
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+      }
+      .plate-box svg {
+        filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6));
+        flex-shrink: 0;
+      }
+      .plate-legend {
+        flex: 1;
+        min-width: 240px;
+      }
+      .plate-legend h4 {
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        color: var(--text-main);
+      }
+      .legend-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+        color: var(--text-dim);
+      }
+      .legend-row strong {
+        color: var(--text-main);
+        font-weight: 600;
+      }
+      .dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        flex-shrink: 0;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      }
+
+      /* ===== REGLAS ===== */
+      .rules-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-top: 2rem;
+      }
+      .rule-chip {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        padding: 1.5rem;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 0.9rem;
+        color: var(--text-dim);
+        box-shadow: inset 0 1px 0 var(--glass-highlight);
+      }
+      .rule-chip strong {
+        color: var(--accent);
+        display: block;
+        font-weight: 700;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+      }
+      .rule-chip svg {
+        flex-shrink: 0;
+        stroke: var(--text-main);
+      }
+
+      /* ===== EJERCICIOS ===== */
+      .exercise-card {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .exercise-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(212, 175, 55, 0.4);
+      }
+      .exercise-card svg {
+        border-radius: 8px;
+        flex-shrink: 0;
+        background: #000;
+        border: 1px solid var(--glass-border);
+      }
+      .exercise-info h4 {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--text-main);
+        margin-bottom: 4px;
+        line-height: 1;
+      }
+      .exercise-meta {
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: var(--accent-orange);
+        margin-bottom: 6px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .exercise-tip {
+        font-size: 0.85rem;
+        color: var(--text-dim);
+      }
+
+
+      /* ===== IMÁGENES DE PLATILLOS Y EJERCICIOS ===== */
+      .meal-photo {
+        display: block;
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 7px;
+        margin: 0 0 12px;
+        border: 1px solid var(--glass-border);
+      }
+      .exercise-photo {
+        width: 142px;
+        height: 142px;
+        object-fit: cover;
+        border-radius: 9px;
+        flex: 0 0 142px;
+        border: 1px solid var(--glass-border);
+      }
+      @media (max-width: 600px) {
+        .meal-photo { height: 170px; }
+        .exercise-card { align-items: flex-start; gap: 1rem; }
+        .exercise-photo { width: 112px; height: 112px; flex-basis: 112px; }
+        .exercise-info h4 { font-size: 1.25rem; }
+      }
+
+      /* ===== TABLA ===== */
+      .schedule-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+        border: 1px solid var(--glass-border);
+      }
+      .schedule-table th {
+        background: rgba(0, 0, 0, 0.6);
+        color: var(--accent);
+        text-align: left;
+        padding: 1.2rem 1.5rem;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+        border-bottom: 1px solid var(--glass-border);
+      }
+      .schedule-table td {
+        padding: 1.2rem 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 0.9rem;
+        vertical-align: middle;
+        color: var(--text-dim);
+        transition: background 0.2s;
+      }
+      .schedule-table tr:last-child td {
+        border-bottom: none;
+      }
+      .schedule-table tr:hover td {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-main);
+      }
+      .time-cell {
+        font-weight: 700;
+        color: var(--text-main);
+        white-space: nowrap;
+        font-family: var(--font-heading);
+        font-size: 1.1rem;
+      }
+
+      .week-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+        margin-top: 2rem;
+      }
+      .step-box {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        padding: 1.5rem;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        color: var(--text-dim);
+      }
+      .step-box strong {
+        color: var(--accent);
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+      }
+
+      footer {
+        margin-top: 4rem;
+        padding: 2rem;
+        font-size: 0.8rem;
+        color: var(--text-dim);
+        text-align: center;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 12px;
+        border: 1px solid var(--glass-border);
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 12px;
+        }
+        header {
+          padding: 1.5rem;
+        }
+        header h1 {
+          font-size: 2.2rem;
+        }
+        .section-title {
+          font-size: 1.5rem;
+        }
+        .schedule-table th,
+        .schedule-table td {
+          padding: 1rem;
+          font-size: 0.8rem;
+        }
+        .plate-box {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- HERO -->
+      <header>
+        <h1>Mi Guía Visual de <span>Salud y Energía</span></h1>
+        <p>Menú práctico, rutina progresiva y nuevo horario vespertino.</p>
+        <div class="targets">
+          <div class="target-pill">
+            <span>Meta Colesterol / LDL</span
+            ><strong>Bajar de 252 / 174</strong>
+          </div>
+          <div class="target-pill">
+            <span>Meta Triglicéridos</span><strong>Bajar de 211 mg/dL</strong>
+          </div>
+          <div class="target-pill">
+            <span>Meta Glucosa</span><strong>Bajar de 116 mg/dL</strong>
+          </div>
+          <div class="target-pill">
+            <span>Meta Descanso</span><strong>7.5 – 8 hrs nocturnas</strong>
+          </div>
+        </div>
+      </header>
+
+      <!-- ALIMENTACIÓN -->
+      <section>
+        <h2 class="section-title">
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+          >
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+            <line x1="6" y1="1" x2="6" y2="4" />
+            <line x1="10" y1="1" x2="10" y2="4" />
+            <line x1="14" y1="1" x2="14" y2="4" />
+          </svg>
+          1. Menú Sencillo
+        </h2>
+
+        <div class="plate-box">
+          <svg
+            width="140"
+            height="140"
+            viewBox="0 0 120 120"
+            aria-label="Método del Plato"
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r="56"
+              fill="rgba(0,0,0,0.4)"
+              stroke="rgba(255,255,255,0.2)"
+              stroke-width="2"
+            />
+            <path d="M60,8 A52,52 0 0,0 60,112 Z" fill="#27ae60" />
+            <path d="M60,8 A52,52 0 0,1 112,60 L60,60 Z" fill="#e67e22" />
+            <path d="M112,60 A52,52 0 0,1 60,112 L60,60 Z" fill="#f1c40f" />
+            <line
+              x1="60"
+              y1="8"
+              x2="60"
+              y2="112"
+              stroke="rgba(255,255,255,0.4)"
+              stroke-width="3"
+            />
+            <line
+              x1="60"
+              y1="60"
+              x2="112"
+              y2="60"
+              stroke="rgba(255,255,255,0.4)"
+              stroke-width="3"
+            />
+          </svg>
+          <div class="plate-legend">
+            <h4>Regla del Plato (3:00–4:00 p.m.)</h4>
+            <div class="legend-row">
+              <span class="dot" style="background: #27ae60"></span
+              ><strong>50% Verduras:</strong> Nopales, ensalada verde,
+              calabacitas, brócoli.
+            </div>
+            <div class="legend-row">
+              <span class="dot" style="background: #e67e22"></span
+              ><strong>25% Proteína Magra:</strong> Pollo, pescado azul, atún o
+              res sin grasa.
+            </div>
+            <div class="legend-row">
+              <span class="dot" style="background: #f1c40f"></span
+              ><strong>25% Carbohidrato Complejo:</strong> 2 tortillas de maíz,
+              frijoles, lentejas o arroz integral.
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="badge">Mañana</span>
+                <h3>Desayunos</h3>
+              </div>
+            </div>
+            <div class="meal-item">
+              <img class="meal-photo" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=82" alt="Huevos revueltos con espinaca" loading="lazy" />
+              <strong>Opción A: Clásico Ligero</strong
+              ><span
+                >2 huevos revueltos con espinaca/ejotes + 1 tortilla de maíz + ½
+                aguacate chico.</span
+              >
+            </div>
+            <div class="meal-item">
+              <img class="meal-photo" src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=82" alt="Avena con manzana y chía" loading="lazy" />
+              <strong>Opción B: Anti-Colesterol</strong
+              ><span
+                >½ taza de avena cocida (agua o leche sin azúcar) + manzana
+                picada + 1 cda. chía o nueces.</span
+              >
+            </div>
+            <div class="meal-item">
+              <img class="meal-photo" src="https://images.unsplash.com/photo-1551509489-9d2f4f3b5f2a?auto=format&fit=crop&w=900&q=82" alt="Tostadas con frijoles y panela" loading="lazy" />
+              <strong>Opción C: Rápido</strong
+              ><span
+                >2 tostadas horneadas con frijoles machacados (sin manteca),
+                queso panela y pico de gallo.</span
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="badge badge-orange">3:00 – 4:00 p.m.</span>
+                <h3>Comida Principal</h3>
+              </div>
+            </div>
+            <div class="meal-item">
+              <img class="meal-photo" src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=82" alt="Pollo a la plancha con nopales" loading="lazy" />
+              <strong>Opción A: Pollo y Nopales</strong
+              ><span
+                >Pechuga a la plancha (120–150 g) + ensalada de nopales con
+                aguacate + 2 tortillas de maíz.</span
+              >
+            </div>
+            <div class="meal-item">
+              <img class="meal-photo" src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=82" alt="Pescado con verduras y lentejas" loading="lazy" />
+              <strong>Opción B: Pescado con Omega 3</strong
+              ><span
+                >Filete de salmón, atún o sardina + verduras al vapor + 1 taza
+                de lentejas o frijoles de olla.</span
+              >
+            </div>
+            <div class="meal-item">
+              <img class="meal-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82" alt="Picadillo magro con verduras" loading="lazy" />
+              <strong>Opción C: Picadillo Magro</strong
+              ><span
+                >Picadillo de res magra o pavo con zanahoria y chayote +
+                ensalada con aceite de oliva + 2 tostadas horneadas.</span
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="badge">8:30 – 9:30 p.m.</span>
+                <h3>Cenas Ligeras</h3>
+              </div>
+            </div>
+            <div class="meal-item">
+              <img class="meal-photo" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82" alt="Ensalada de atún" loading="lazy" />
+              <strong>Opción A: Fresca</strong
+              ><span
+                >Ensalada de atún en agua con pepino, jitomate y ¼ aguacate + 1
+                tostada horneada.</span
+              >
+            </div>
+            <div class="meal-item">
+              <img class="meal-photo" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=82" alt="Quesadillas con calabacitas" loading="lazy" />
+              <strong>Opción B: Calientita</strong
+              ><span
+                >2 quesadillas en tortilla de maíz con queso panela o requesón +
+                calabacitas salteadas.</span
+              >
+            </div>
+            <div class="meal-item">
+              <img class="meal-photo" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=82" alt="Yogur con nueces y fresas" loading="lazy" />
+              <strong>Opción C: Dulce Saludable</strong
+              ><span
+                >Yogur griego natural sin azúcar + puño de nueces/almendras +
+                fresas o manzana.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="rules-bar">
+          <div class="rule-chip">
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="2"
+            >
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+            </svg>
+            <div>
+              <strong>Tu Café:</strong> Filtrado con papel o soluble. Negro o
+              con leche sin azúcar.
+            </div>
+          </div>
+          <div class="rule-chip">
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            </svg>
+            <div>
+              <strong>Cero Azúcar Líquida:</strong> Evita refrescos, jugos,
+              aguas dulces y alcohol.
+            </div>
+          </div>
+          <div class="rule-chip">
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="2"
+            >
+              <path
+                d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z"
+              />
+            </svg>
+            <div>
+              <strong>Colaciones:</strong> Puño de almendras, jícama/pepino con
+              limón o 1 manzana.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EJERCICIO -->
+      <section>
+        <h2 class="section-title">
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+          >
+            <path d="M6.5 6.5h11v11h-11z" opacity="0" />
+            <path
+              d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"
+            />
+            <line x1="4" y1="22" x2="4" y2="15" />
+          </svg>
+          2. Rutina de Ejercicio (Semanas 1 a 4)
+        </h2>
+
+        <div class="grid-3" style="margin-bottom: 2rem">
+          <div class="card" style="border-left: 3px solid #27ae60">
+            <strong
+              style="
+                color: #27ae60;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                font-size: 0.75rem;
+              "
+              >Lun – Mié – Vie</strong
+            >
+            <p
+              style="
+                font-size: 0.95rem;
+                color: var(--text-main);
+                margin-top: 0.5rem;
+              "
+            >
+              <strong>Fuerza Básica (30–40 min):</strong> Activa los músculos
+              para absorber glucosa.
+            </p>
+          </div>
+          <div class="card" style="border-left: 3px solid #e67e22">
+            <strong
+              style="
+                color: #e67e22;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                font-size: 0.75rem;
+              "
+              >Mar – Jue</strong
+            >
+            <p
+              style="
+                font-size: 0.95rem;
+                color: var(--text-main);
+                margin-top: 0.5rem;
+              "
+            >
+              <strong>Cardio Moderado (30 min):</strong> Caminata a paso firme o
+              bici para quemar triglicéridos.
+            </p>
+          </div>
+          <div class="card" style="border-left: 3px solid #f1c40f">
+            <strong
+              style="
+                color: #f1c40f;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                font-size: 0.75rem;
+              "
+              >Todos los Días</strong
+            >
+            <p
+              style="
+                font-size: 0.95rem;
+                color: var(--text-main);
+                margin-top: 0.5rem;
+              "
+            >
+              <strong>Caminata Post-Comida (15 min):</strong> Justo al terminar
+              de comer a las 4:00 p.m.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="exercise-card">
+            <img class="exercise-photo" src="https://images.unsplash.com/photo-1566241142559-40e1dab266c6?auto=format&fit=crop&w=900&q=82" alt="Sentadilla controlada" loading="lazy" />
+            <div class="exercise-info">
+              <h4>1. Sentadilla Controlada</h4>
+              <div class="exercise-meta">
+                3 series × 10–12 reps | Descanso: 60s
+              </div>
+              <div class="exercise-tip">
+                Baja en 2 segundos como sentándote en una silla; rodillas
+                alineadas con los pies.
+              </div>
+            </div>
+          </div>
+          <div class="exercise-card">
+            <img class="exercise-photo" src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=82" alt="Lagartijas" loading="lazy" />
+            <div class="exercise-info">
+              <h4>2. Lagartijas (Push-ups)</h4>
+              <div class="exercise-meta">
+                3 series × 8–12 reps | Descanso: 60s
+              </div>
+              <div class="exercise-tip">
+                Si cuesta trabajo, apóyalas en una pared o banca inclinada para
+                cuidar la cara.
+              </div>
+            </div>
+          </div>
+          <div class="exercise-card">
+            <img class="exercise-photo" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=82" alt="Zancadas y desplantes" loading="lazy" />
+            <div class="exercise-info">
+              <h4>3. Zancadas / Desplantes</h4>
+              <div class="exercise-meta">
+                3 series × 8 reps por pierna | Descanso: 60s
+              </div>
+              <div class="exercise-tip">
+                Reactiva piernas de fútbol y básquet sin impacto de salto.
+              </div>
+            </div>
+          </div>
+          <div class="exercise-card">
+            <img class="exercise-photo" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=82" alt="Puente de glúteo" loading="lazy" />
+            <div class="exercise-info">
+              <h4>4. Puente de Glúteo</h4>
+              <div class="exercise-meta">
+                3 series × 15 reps | Descanso: 60s
+              </div>
+              <div class="exercise-tip">
+                Acostado boca arriba, sube la cadera apretando glúteos; protege
+                la espalda baja.
+              </div>
+            </div>
+          </div>
+          <div class="exercise-card">
+            <img class="exercise-photo" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=82" alt="Plancha abdominal" loading="lazy" />
+            <div class="exercise-info">
+              <h4>5. Plancha Abdominal (Plank)</h4>
+              <div class="exercise-meta">
+                3 series × 20–30 segundos | Descanso: 60s
+              </div>
+              <div class="exercise-tip">
+                Apoya antebrazos y mantén el abdomen firme sin que se hunda la
+                cintura.
+              </div>
+            </div>
+          </div>
+          <div class="exercise-card">
+            <img class="exercise-photo" src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=900&q=82" alt="Caminata a paso firme" loading="lazy" />
+            <div class="exercise-info">
+              <h4>6. Caminata a Paso Firme</h4>
+              <div class="exercise-meta">30 min (Mar/Jue) + 15 min diarios</div>
+              <div class="exercise-tip">
+                Ritmo que te permita hablar sin jadear, pero no cantar.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HORARIO -->
+      <section>
+        <h2 class="section-title">
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          3. Esquema de Tarde y Descanso
+        </h2>
+
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Franja Horaria</th>
+              <th>Actividad Recomendada</th>
+              <th>Beneficio Directo en tus Análisis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="time-cell">3:00 – 4:00 p.m.</td>
+              <td><strong>Comida Principal</strong> (Método del plato).</td>
+              <td>
+                Evita picos pesados de glucosa y reduce el sueño intenso después
+                de comer.
+              </td>
+            </tr>
+            <tr>
+              <td class="time-cell">4:00 – 4:15 p.m.</td>
+              <td><strong>Caminata digestiva de 15 minutos</strong>.</td>
+              <td>
+                Los músculos absorben el azúcar recién ingerida y despejan la
+                mente.
+              </td>
+            </tr>
+            <tr>
+              <td class="time-cell">4:15 – 4:45 p.m.</td>
+              <td><strong>Siesta corta opcional (máx. 20–30 min)</strong>.</td>
+              <td>
+                Refresca sin entrar en sueño profundo ni robar descanso a la
+                noche.
+              </td>
+            </tr>
+            <tr>
+              <td class="time-cell">5:30 – 7:00 p.m.</td>
+              <td>
+                <strong>Tu Rutina de Ejercicio</strong> (Fuerza o cardio).
+              </td>
+              <td>
+                Sustituye las horas de inactividad por quema directa de
+                triglicéridos.
+              </td>
+            </tr>
+            <tr>
+              <td class="time-cell">8:30 – 9:30 p.m.</td>
+              <td><strong>Cena ligera</strong> + apagar pantallas.</td>
+              <td>
+                Evita subidas nocturnas de glucosa y prepara el sueño profundo.
+              </td>
+            </tr>
+            <tr>
+              <td class="time-cell">10:30 p.m. – 6:00 a.m.</td>
+              <td>
+                <strong>Bloque de 7.5 a 8 horas de sueño nocturno.</strong>
+              </td>
+              <td>Baja el cortisol y normaliza la glucosa en ayunas.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="week-steps">
+          <div class="step-box">
+            <strong>Días 1 a 3 (Transición Suave)</strong>
+            Camina 15 min tras comer y baja tu siesta de 3 horas a
+            <strong>90 minutos</strong>.
+          </div>
+          <div class="step-box">
+            <strong>Días 4 a 7 (Ajuste Final)</strong>
+            Recorta la siesta a <strong>30 minutos</strong> y acuéstate 45
+            minutos más temprano.
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        This is for informational purposes only. For medical advice or
+        diagnosis, consult a professional.
+      </footer>
+    </div>
+  </body>
+</html>
