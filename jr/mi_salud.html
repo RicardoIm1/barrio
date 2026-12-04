@@ -32,8 +32,9 @@
         font-family: var(--font-body);
         color: var(--text-main);
         line-height: 1.6;
-        padding: 20px;
+        padding: 22px 28px;
         min-height: 100vh;
+        width: 100%;
         background-color: var(--bg);
         /* FONDO DE GIMNASIO REAL: Luces, hierro, textura */
         background-image:
@@ -43,14 +44,15 @@
             rgba(10, 10, 10, 0.4) 50%,
             rgba(10, 10, 10, 0.9) 100%
           ),
-          url("https://zumbabychristelle.com/assets/hero-zumba-BK2BXDLk.jpg"); /* Gym oscuro, pesas */
+          url("https://p3.hippopx.com/preview/582/913/women-sitting-athletic-wear-industrial-gym-bright-setting-group-posing-fitness-fashion-workout-attire-gym-environment-healthy-lifestyle-female-fitness.jpg"); /* Grupo de mujeres adultas posando en ropa deportiva */
         background-size: cover;
         background-attachment: fixed;
-        background-position: center;
+        background-position: center 35%;
       }
 
       .container {
-        max-width: 1040px;
+        width: 100%;
+        max-width: none;
         margin: 0 auto;
       }
 
@@ -157,7 +159,7 @@
       }
       .grid-2 {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
       }
 
@@ -329,8 +331,12 @@
       /* ===== EJERCICIOS ===== */
       .exercise-card {
         display: flex;
-        align-items: center;
-        gap: 1.5rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        min-width: 0;
+        width: 100%;
+        overflow: hidden;
         background: var(--glass-bg);
         backdrop-filter: blur(20px) saturate(140%);
         -webkit-backdrop-filter: blur(20px) saturate(140%);
@@ -352,6 +358,7 @@
         background: #000;
         border: 1px solid var(--glass-border);
       }
+      .exercise-info { width: 100%; min-width: 0; overflow-wrap: anywhere; }
       .exercise-info h4 {
         font-family: var(--font-heading);
         font-size: 1.5rem;
@@ -389,7 +396,8 @@
         width: 100%;
         aspect-ratio: 16 / 9;
         display: block;
-        flex: 0 0 100%;
+        flex: none;
+        min-width: 0;
         border: 1px solid var(--glass-border);
         border-radius: 9px;
         overflow: hidden;
@@ -405,7 +413,8 @@
         width: 100%;
         min-height: 112px;
         display: flex;
-        flex: 0 0 100%;
+        flex: none;
+        min-width: 0;
         align-items: center;
         justify-content: center;
         gap: 12px;
@@ -527,6 +536,12 @@
         border: 1px solid var(--glass-border);
       }
 
+      @media (max-width: 1100px) {
+        .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 700px) {
+        .grid-2 { grid-template-columns: 1fr; }
+      }
       @media (max-width: 600px) {
         body {
           padding: 12px;
