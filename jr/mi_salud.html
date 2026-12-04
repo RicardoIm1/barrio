@@ -475,6 +475,40 @@
         background: rgba(212,175,55,.22);
         border-color: var(--accent);
       }
+      .exercise-video-link.has-thumbnail {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+        padding: 0;
+        display: block;
+        overflow: hidden;
+        background: #000;
+      }
+      .exercise-video-link.has-thumbnail > img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .25s ease;
+      }
+      .exercise-video-link.has-thumbnail:hover > img {
+        transform: scale(1.035);
+      }
+      .thumbnail-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px;
+        color: #fff;
+        text-align: center;
+        background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,.08) 75%);
+        text-shadow: 0 1px 4px rgba(0,0,0,.9);
+      }
+      .thumbnail-overlay small { display: block; font-size: .7rem; margin-top: 3px; }
+
       .exercise-video-link .play {
         display: inline-grid;
         place-items: center;
@@ -970,7 +1004,7 @@
             </div>
           </div>
           <div class="exercise-card">
-            <a class="exercise-video-link" href="https://app.instructorjp.com/ejercicios/lagartijas" target="_blank" rel="noopener noreferrer" aria-label="Ver demostración en video de lagartijas"><span class="play">▶</span><span>Ver demostración en video<br><small>Lagartijas · técnica multiángulo</small></span></a>
+            <a class="exercise-video-link has-thumbnail" href="https://app.instructorjp.com/ejercicios/lagartijas" target="_blank" rel="noopener noreferrer" aria-label="Ver demostración en video de lagartijas"><img src="https://p2.trrsf.com/image/fget/cf/1200/900/middle/images.terra.com/2022/09/26/1631097843-como-manter-a-motivacao-e-o-foco-no-treino-1.jpg" alt="Persona realizando una lagartija" loading="lazy"><span class="thumbnail-overlay"><span class="play">▶</span><span>Ver demostración<br><small>Lagartijas · técnica multiángulo</small></span></span></a>
             <div class="exercise-info">
               <h4>2. Lagartijas (Push-ups)</h4>
               <div class="exercise-meta">
@@ -995,7 +1029,7 @@
             </div>
           </div>
           <div class="exercise-card">
-            <a class="exercise-video-link" href="https://unpasomas.app/rutina-de-gluteos" target="_blank" rel="noopener noreferrer" aria-label="Ver demostración en video del puente de glúteo"><span class="play">▶</span><span>Ver demostración en video<br><small>Puente de glúteo · nivel principiante</small></span></a>
+            <a class="exercise-video-link has-thumbnail" href="https://unpasomas.app/rutina-de-gluteos" target="_blank" rel="noopener noreferrer" aria-label="Ver demostración en video del puente de glúteo"><img src="https://vz-d922268c-8c7.b-cdn.net/ce8c575b-8a97-4e24-af9a-91237b64a514/thumbnail.jpg" alt="Demostración del puente de glúteo" loading="lazy"><span class="thumbnail-overlay"><span class="play">▶</span><span>Ver demostración<br><small>Puente de glúteo · nivel principiante</small></span></span></a>
             <div class="exercise-info">
               <h4>4. Puente de Glúteo</h4>
               <div class="exercise-meta">
