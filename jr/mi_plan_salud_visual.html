@@ -5,202 +5,249 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mi Plan Visual: Alimentación, Ejercicio y Horarios</title>
     <style>
+      @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+
       :root {
-        --bg: #0a0a0a;
-        --card: #141414;
-        --card-alt: #1a1a1a;
-        --primary: #d4af37; /* dorado CR7 */
-        --primary-light: #2a2510;
-        --accent: #e63946; /* rojo intenso */
-        --accent-light: #2a1013;
-        --blue: #4cc9f0;
-        --blue-light: #0d1f26;
-        --text: #f1f1f1;
-        --muted: #9a9a9a;
-        --border: #2c2c2c;
-        --glow: 0 0 20px rgba(212, 175, 55, 0.15);
+        --bg: #eef3ee;
+        --card: rgba(255, 255, 255, 0.72);
+        --card-solid: #ffffff;
+        --primary: #14532d;
+        --primary-mid: #16a34a;
+        --primary-light: #dcfce7;
+        --accent: #ea580c;
+        --accent-light: #ffedd5;
+        --blue: #0369a1;
+        --blue-light: #e0f2fe;
+        --text: #14261a;
+        --muted: #5b6b60;
+        --border: rgba(20, 83, 45, 0.12);
+        --glass: rgba(255, 255, 255, 0.55);
+        --glass-border: rgba(255, 255, 255, 0.65);
+        --shadow-soft: 0 8px 32px rgba(20, 83, 45, 0.1);
+        --shadow-hover: 0 16px 48px rgba(20, 83, 45, 0.16);
+        --radius: 22px;
       }
+
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
+
       body {
-        font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        background-color: var(--bg);
-        background-image:
-          radial-gradient(
-            circle at 20% 0%,
-            rgba(212, 175, 55, 0.08) 0%,
-            transparent 40%
-          ),
-          radial-gradient(
-            circle at 80% 100%,
-            rgba(230, 57, 70, 0.06) 0%,
-            transparent 40%
-          );
+        font-family:
+          "Plus Jakarta Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
         color: var(--text);
-        line-height: 1.55;
+        line-height: 1.6;
         padding: 20px;
         min-height: 100vh;
+        background-color: var(--bg);
+        /* Fondo de jardín con capa de color para legibilidad */
+        background-image:
+          linear-gradient(
+            180deg,
+            rgba(238, 243, 238, 0.82) 0%,
+            rgba(220, 235, 222, 0.88) 100%
+          ),
+          url("https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
       }
+
       .container {
-        max-width: 1000px;
+        max-width: 1040px;
         margin: 0 auto;
       }
+
+      /* ===== HEADER estilo hero con jardín ===== */
       header {
-        background: linear-gradient(135deg, #111 0%, #1a1a1a 50%, #0d0d0d 100%);
-        color: white;
-        padding: 32px 28px;
-        border-radius: 18px;
-        margin-bottom: 28px;
-        border: 1px solid #2a2a2a;
-        border-left: 5px solid var(--primary);
-        box-shadow:
-          var(--glow),
-          0 10px 30px rgba(0, 0, 0, 0.6);
         position: relative;
+        border-radius: 28px;
+        padding: 44px 32px 32px;
+        margin-bottom: 28px;
         overflow: hidden;
+        color: #fff;
+        background-image:
+          linear-gradient(
+            135deg,
+            rgba(10, 46, 26, 0.78) 0%,
+            rgba(20, 83, 45, 0.55) 60%,
+            rgba(234, 88, 12, 0.35) 100%
+          ),
+          url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+        box-shadow: 0 20px 60px rgba(10, 46, 26, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.18);
       }
-      header::after {
-        content: "CR7";
+      header::before {
+        content: "";
         position: absolute;
-        right: 20px;
-        top: 10px;
-        font-size: 5rem;
-        font-weight: 900;
-        color: rgba(212, 175, 55, 0.06);
-        letter-spacing: -4px;
+        inset: 0;
+        background: radial-gradient(
+          circle at 85% 15%,
+          rgba(255, 255, 255, 0.18),
+          transparent 45%
+        );
         pointer-events: none;
       }
       header h1 {
-        font-size: 1.9rem;
-        margin-bottom: 6px;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        background: linear-gradient(90deg, #fff 0%, var(--primary) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        font-family: "Fraunces", serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
+        line-height: 1.15;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        position: relative;
       }
-      header p {
-        font-size: 1rem;
-        color: var(--muted);
+      header > p {
+        font-size: 1.02rem;
+        color: rgba(255, 255, 255, 0.9);
+        position: relative;
+        max-width: 60ch;
       }
+
       .targets {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
         gap: 12px;
-        margin-top: 20px;
+        margin-top: 24px;
+        position: relative;
       }
       .target-pill {
-        background: #1c1c1c;
-        padding: 12px 14px;
-        border-radius: 10px;
-        font-size: 0.85rem;
-        border: 1px solid #2e2e2e;
-        border-top: 2px solid var(--primary);
-        color: var(--muted);
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        padding: 12px 15px;
+        border-radius: 16px;
+        font-size: 0.8rem;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.6px;
+        color: rgba(255, 255, 255, 0.85);
+        transition:
+          transform 0.25s,
+          background 0.25s;
+      }
+      .target-pill:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.22);
       }
       .target-pill strong {
         display: block;
-        font-size: 1.05rem;
-        color: var(--primary);
-        margin-top: 4px;
+        font-size: 1.12rem;
+        color: #fff;
+        margin-top: 3px;
         text-transform: none;
         letter-spacing: 0;
+        font-weight: 800;
       }
+
+      /* ===== SECCIONES ===== */
       section {
-        margin-bottom: 34px;
+        margin-bottom: 36px;
       }
       .section-title {
-        font-size: 1.4rem;
+        font-family: "Fraunces", serif;
+        font-size: 1.55rem;
+        font-weight: 700;
         color: var(--primary);
-        margin-bottom: 16px;
+        margin-bottom: 18px;
         display: flex;
         align-items: center;
-        gap: 10px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        border-bottom: 2px solid #2a2a2a;
-        padding-bottom: 8px;
+        gap: 12px;
+        letter-spacing: -0.3px;
       }
       .section-title svg {
-        stroke: var(--primary) !important;
+        background: var(--card-solid);
+        padding: 8px;
+        border-radius: 14px;
+        box-shadow: var(--shadow-soft);
+        flex-shrink: 0;
       }
+
       .grid-3 {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 16px;
+        gap: 18px;
       }
       .grid-2 {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 16px;
+        gap: 18px;
       }
+
+      /* ===== TARJETAS GLASS ===== */
       .card {
         background: var(--card);
-        border-radius: 14px;
-        padding: 18px;
-        border: 1px solid var(--border);
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border-radius: var(--radius);
+        padding: 22px;
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-soft);
         transition:
-          transform 0.2s,
-          border-color 0.2s,
-          box-shadow 0.2s;
+          transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.3s;
       }
       .card:hover {
-        border-color: var(--primary);
-        box-shadow:
-          var(--glow),
-          0 6px 20px rgba(0, 0, 0, 0.6);
-        transform: translateY(-2px);
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
       }
       .card-header {
         display: flex;
         align-items: center;
-        gap: 12px;
-        margin-bottom: 12px;
+        gap: 14px;
+        margin-bottom: 16px;
       }
       .card-header h3 {
-        font-size: 1.15rem;
+        font-family: "Fraunces", serif;
+        font-size: 1.28rem;
         color: var(--text);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: -0.3px;
+        line-height: 1.2;
       }
       .badge {
         display: inline-block;
-        padding: 3px 9px;
-        border-radius: 4px;
-        font-size: 0.72rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.68rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 1px;
+        letter-spacing: 0.8px;
+        margin-bottom: 3px;
       }
       .badge-green {
         background: var(--primary-light);
         color: var(--primary);
-        border: 1px solid rgba(212, 175, 55, 0.4);
       }
       .badge-orange {
         background: var(--accent-light);
-        color: #ff6b6b;
-        border: 1px solid rgba(230, 57, 70, 0.4);
+        color: var(--accent);
       }
       .badge-blue {
         background: var(--blue-light);
         color: var(--blue);
-        border: 1px solid rgba(76, 201, 240, 0.4);
       }
 
       .meal-item {
-        background: #101010;
-        border-left: 4px solid var(--primary);
-        padding: 10px 12px;
-        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 14px;
+        padding: 12px 14px;
         margin-bottom: 10px;
+        border-left: 4px solid var(--primary-mid);
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .meal-item:hover {
+        background: rgba(255, 255, 255, 0.9);
+        transform: translateX(3px);
       }
       .meal-item:last-child {
         margin-bottom: 0;
@@ -208,223 +255,267 @@
       .meal-item strong {
         display: block;
         color: var(--primary);
-        font-size: 0.92rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 2px;
       }
       .meal-item span {
-        font-size: 0.92rem;
-        color: #c9c9c9;
+        font-size: 0.9rem;
+        color: var(--muted);
       }
 
+      /* ===== PLATO ===== */
       .plate-box {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 24px;
+        gap: 28px;
         background: var(--card);
-        padding: 22px;
-        border-radius: 16px;
-        border: 1px solid var(--border);
-        border-top: 3px solid var(--primary);
-        margin-bottom: 18px;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        padding: 28px;
+        border-radius: var(--radius);
+        border: 1px solid var(--glass-border);
+        margin-bottom: 20px;
+        box-shadow: var(--shadow-soft);
       }
       .plate-box svg {
-        filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.2));
+        filter: drop-shadow(0 10px 24px rgba(20, 83, 45, 0.18));
+        flex-shrink: 0;
       }
       .plate-legend {
         flex: 1;
         min-width: 240px;
       }
       .plate-legend h4 {
-        font-size: 1.05rem;
-        margin-bottom: 10px;
+        font-family: "Fraunces", serif;
+        font-size: 1.15rem;
+        margin-bottom: 12px;
         color: var(--primary);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
       }
       .legend-row {
         display: flex;
         align-items: center;
-        gap: 10px;
-        margin-bottom: 8px;
-        font-size: 0.95rem;
-        color: #cfcfcf;
+        gap: 11px;
+        margin-bottom: 9px;
+        font-size: 0.93rem;
+        color: var(--muted);
       }
       .legend-row strong {
         color: var(--text);
+        font-weight: 700;
       }
       .dot {
-        width: 14px;
-        height: 14px;
-        border-radius: 3px;
+        width: 15px;
+        height: 15px;
+        border-radius: 6px;
         flex-shrink: 0;
-        box-shadow: 0 0 6px rgba(255, 255, 255, 0.15);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
       }
 
+      /* ===== REGLAS ===== */
       .rules-bar {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 12px;
-        margin-top: 16px;
+        gap: 14px;
+        margin-top: 18px;
       }
       .rule-chip {
-        background: #161616;
-        border: 1px solid #2c2c2c;
-        border-left: 4px solid var(--accent);
-        padding: 14px;
-        border-radius: 10px;
+        background: var(--card);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--glass-border);
+        padding: 16px;
+        border-radius: 18px;
         display: flex;
         align-items: center;
-        gap: 12px;
-        font-size: 0.9rem;
-        color: #cfcfcf;
+        gap: 13px;
+        font-size: 0.88rem;
+        color: var(--muted);
+        box-shadow: var(--shadow-soft);
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .rule-chip:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
       }
       .rule-chip strong {
-        color: #ff6b6b;
+        color: var(--accent);
+        display: block;
       }
       .rule-chip svg {
-        stroke: var(--accent) !important;
         flex-shrink: 0;
       }
 
+      /* ===== EJERCICIOS ===== */
       .exercise-card {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 16px;
         background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 12px;
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
         padding: 16px;
-        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+        box-shadow: var(--shadow-soft);
         transition:
-          border-color 0.2s,
-          box-shadow 0.2s;
+          transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.28s;
       }
       .exercise-card:hover {
-        border-color: var(--blue);
-        box-shadow: 0 0 18px rgba(76, 201, 240, 0.12);
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: var(--shadow-hover);
+      }
+      .exercise-card svg {
+        border-radius: 16px;
+        flex-shrink: 0;
+        box-shadow: 0 8px 20px rgba(3, 105, 161, 0.12);
       }
       .exercise-info h4 {
-        font-size: 1.02rem;
+        font-family: "Fraunces", serif;
+        font-size: 1.08rem;
         color: var(--blue);
         margin-bottom: 3px;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: -0.2px;
       }
       .exercise-meta {
         font-weight: 800;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         color: var(--primary);
         margin-bottom: 5px;
-        letter-spacing: 0.3px;
+        letter-spacing: 0.2px;
       }
       .exercise-tip {
         font-size: 0.84rem;
         color: var(--muted);
       }
 
+      /* ===== TABLA ===== */
       .schedule-table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0;
         background: var(--card);
-        border-radius: 14px;
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border-radius: var(--radius);
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+        border: 1px solid var(--glass-border);
       }
       .schedule-table th {
-        background: linear-gradient(90deg, #1a1a1a, #222);
-        color: var(--primary);
+        background: linear-gradient(135deg, #14532d 0%, #16a34a 100%);
+        color: #fff;
         text-align: left;
-        padding: 14px;
-        font-size: 0.82rem;
+        padding: 15px 16px;
+        font-size: 0.76rem;
         text-transform: uppercase;
         letter-spacing: 1px;
-        border-bottom: 2px solid var(--primary);
+        font-weight: 800;
       }
       .schedule-table td {
-        padding: 13px 14px;
-        border-bottom: 1px solid #222;
-        font-size: 0.9rem;
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(20, 83, 45, 0.08);
+        font-size: 0.89rem;
         vertical-align: middle;
-        color: #d0d0d0;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.35);
+        transition: background 0.2s;
       }
       .schedule-table tr:last-child td {
         border-bottom: none;
       }
-      .schedule-table tr:nth-child(even) {
-        background: #101010;
-      }
-      .schedule-table tr:hover {
-        background: #1a1a1a;
+      .schedule-table tr:hover td {
+        background: rgba(255, 255, 255, 0.7);
       }
       .time-cell {
         font-weight: 800;
         color: var(--primary);
         white-space: nowrap;
-        letter-spacing: 0.3px;
+        letter-spacing: 0.2px;
       }
+
       .week-steps {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 14px;
-        margin-top: 16px;
+        gap: 16px;
+        margin-top: 18px;
       }
       .step-box {
-        background: var(--blue-light);
-        border-left: 4px solid var(--blue);
-        padding: 14px 16px;
-        border-radius: 10px;
+        background: linear-gradient(
+          135deg,
+          rgba(224, 242, 254, 0.9) 0%,
+          rgba(220, 252, 231, 0.9) 100%
+        );
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(3, 105, 161, 0.15);
+        padding: 18px;
+        border-radius: 18px;
         font-size: 0.9rem;
-        color: #cfcfcf;
+        color: var(--muted);
+        box-shadow: var(--shadow-soft);
+        transition: transform 0.25s;
+      }
+      .step-box:hover {
+        transform: translateY(-3px);
       }
       .step-box strong {
         color: var(--blue);
         display: block;
-        margin-bottom: 5px;
+        margin-bottom: 6px;
+        font-size: 0.82rem;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
-        font-size: 0.85rem;
+        letter-spacing: 0.6px;
+        font-weight: 800;
       }
+
       footer {
-        margin-top: 36px;
-        padding-top: 16px;
-        border-top: 1px solid #222;
-        font-size: 0.8rem;
-        color: #6e6e6e;
+        margin-top: 44px;
+        padding: 20px;
+        font-size: 0.78rem;
+        color: var(--muted);
         text-align: center;
-        letter-spacing: 0.3px;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 16px;
+        border: 1px solid var(--glass-border);
       }
+
       @media (max-width: 600px) {
         body {
           padding: 12px;
         }
         header {
-          padding: 24px 18px;
+          padding: 32px 20px 24px;
+          border-radius: 22px;
         }
         header h1 {
-          font-size: 1.4rem;
+          font-size: 1.6rem;
         }
-        header::after {
-          font-size: 3rem;
+        .section-title {
+          font-size: 1.25rem;
         }
         .schedule-table th,
         .schedule-table td {
-          padding: 9px 10px;
-          font-size: 0.82rem;
+          padding: 10px 11px;
+          font-size: 0.8rem;
         }
         .plate-box {
           flex-direction: column;
           align-items: flex-start;
+          padding: 20px;
         }
       }
     </style>
   </head>
   <body>
     <div class="container">
-      <!-- ENCABEZADO -->
+      <!-- HERO -->
       <header>
         <h1>Mi Guía Visual de Salud y Energía</h1>
         <p>Menú práctico, rutina progresiva y nuevo horario vespertino.</p>
@@ -445,15 +536,15 @@
         </div>
       </header>
 
-      <!-- SECCIÓN 1: ALIMENTACIÓN -->
+      <!-- ALIMENTACIÓN -->
       <section>
         <h2 class="section-title">
           <svg
-            width="26"
-            height="26"
+            width="30"
+            height="30"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#d4af37"
+            stroke="#16a34a"
             stroke-width="2"
           >
             <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
@@ -465,11 +556,10 @@
           1. Menú Sencillo (Elige 1 opción por tiempo)
         </h2>
 
-        <!-- MÉTODO DEL PLATO VISUAL -->
         <div class="plate-box">
           <svg
-            width="110"
-            height="110"
+            width="120"
+            height="120"
             viewBox="0 0 120 120"
             aria-label="Método del Plato"
           >
@@ -477,19 +567,19 @@
               cx="60"
               cy="60"
               r="56"
-              fill="#1a1a1a"
-              stroke="#3a3a3a"
+              fill="#ffffff"
+              stroke="#d1e7d8"
               stroke-width="3"
             />
-            <path d="M60,8 A52,52 0 0,0 60,112 Z" fill="#27ae60" />
-            <path d="M60,8 A52,52 0 0,1 112,60 L60,60 Z" fill="#e67e22" />
-            <path d="M112,60 A52,52 0 0,1 60,112 L60,60 Z" fill="#d4af37" />
+            <path d="M60,8 A52,52 0 0,0 60,112 Z" fill="#22c55e" />
+            <path d="M60,8 A52,52 0 0,1 112,60 L60,60 Z" fill="#f97316" />
+            <path d="M112,60 A52,52 0 0,1 60,112 L60,60 Z" fill="#facc15" />
             <line
               x1="60"
               y1="8"
               x2="60"
               y2="112"
-              stroke="#0a0a0a"
+              stroke="#ffffff"
               stroke-width="2.5"
             />
             <line
@@ -497,24 +587,24 @@
               y1="60"
               x2="112"
               y2="60"
-              stroke="#0a0a0a"
+              stroke="#ffffff"
               stroke-width="2.5"
             />
           </svg>
           <div class="plate-legend">
             <h4>Regla del Plato (Comida Principal 3:00–4:00 p.m.)</h4>
             <div class="legend-row">
-              <span class="dot" style="background: #27ae60"></span
+              <span class="dot" style="background: #22c55e"></span
               ><strong>50% Verduras:</strong> Nopales, ensalada verde,
               calabacitas, brócoli.
             </div>
             <div class="legend-row">
-              <span class="dot" style="background: #e67e22"></span
+              <span class="dot" style="background: #f97316"></span
               ><strong>25% Proteína Magra:</strong> Pollo, pescado azul, atún o
               res sin grasa.
             </div>
             <div class="legend-row">
-              <span class="dot" style="background: #d4af37"></span
+              <span class="dot" style="background: #facc15"></span
               ><strong>25% Carbohidrato Complejo:</strong> 2 tortillas de maíz,
               frijoles, lentejas o arroz integral.
             </div>
@@ -522,21 +612,20 @@
         </div>
 
         <div class="grid-3">
-          <!-- DESAYUNOS -->
           <div class="card">
             <div class="card-header">
-              <svg width="42" height="42" viewBox="0 0 64 64">
-                <rect width="64" height="64" rx="12" fill="#2a2510" />
+              <svg width="46" height="46" viewBox="0 0 64 64">
+                <rect width="64" height="64" rx="14" fill="#dcfce7" />
                 <circle
                   cx="32"
                   cy="34"
                   r="18"
-                  fill="#1a1a1a"
-                  stroke="#d4af37"
+                  fill="#ffffff"
+                  stroke="#16a34a"
                   stroke-width="2"
                 />
-                <circle cx="28" cy="32" r="6" fill="#f39c12" />
-                <path d="M36 38 Q42 30 46 38 Z" fill="#27ae60" />
+                <circle cx="28" cy="32" r="6" fill="#f59e0b" />
+                <path d="M36 38 Q42 30 46 38 Z" fill="#16a34a" />
               </svg>
               <div>
                 <span class="badge badge-green">Mañana</span>
@@ -544,36 +633,35 @@
               </div>
             </div>
             <div class="meal-item">
-              <strong>Opción A: Clásico Ligero</strong>
-              <span
+              <strong>Opción A: Clásico Ligero</strong
+              ><span
                 >2 huevos revueltos con espinaca/ejotes + 1 tortilla de maíz + ½
                 aguacate chico.</span
               >
             </div>
             <div class="meal-item">
-              <strong>Opción B: Anti-Colesterol</strong>
-              <span
+              <strong>Opción B: Anti-Colesterol</strong
+              ><span
                 >½ taza de avena cocida (agua o leche sin azúcar) + manzana
                 picada + 1 cda. chía o nueces.</span
               >
             </div>
             <div class="meal-item">
-              <strong>Opción C: Rápido</strong>
-              <span
+              <strong>Opción C: Rápido</strong
+              ><span
                 >2 tostadas horneadas con frijoles machacados (sin manteca),
                 queso panela y pico de gallo.</span
               >
             </div>
           </div>
 
-          <!-- COMIDAS -->
           <div class="card">
             <div class="card-header">
-              <svg width="42" height="42" viewBox="0 0 64 64">
-                <rect width="64" height="64" rx="12" fill="#2a1013" />
-                <ellipse cx="32" cy="36" rx="20" ry="12" fill="#e63946" />
-                <circle cx="24" cy="26" r="7" fill="#27ae60" />
-                <circle cx="38" cy="25" r="6" fill="#2ecc71" />
+              <svg width="46" height="46" viewBox="0 0 64 64">
+                <rect width="64" height="64" rx="14" fill="#ffedd5" />
+                <ellipse cx="32" cy="36" rx="20" ry="12" fill="#ea580c" />
+                <circle cx="24" cy="26" r="7" fill="#16a34a" />
+                <circle cx="38" cy="25" r="6" fill="#22c55e" />
               </svg>
               <div>
                 <span class="badge badge-orange">3:00 – 4:00 p.m.</span>
@@ -581,35 +669,34 @@
               </div>
             </div>
             <div class="meal-item">
-              <strong>Opción A: Pollo y Nopales</strong>
-              <span
+              <strong>Opción A: Pollo y Nopales</strong
+              ><span
                 >Pechuga a la plancha (120–150 g) + ensalada de nopales con
                 aguacate + 2 tortillas de maíz.</span
               >
             </div>
             <div class="meal-item">
-              <strong>Opción B: Pescado con Omega 3</strong>
-              <span
+              <strong>Opción B: Pescado con Omega 3</strong
+              ><span
                 >Filete de salmón, atún o sardina + verduras al vapor + 1 taza
                 de lentejas o frijoles de olla.</span
               >
             </div>
             <div class="meal-item">
-              <strong>Opción C: Picadillo Magro</strong>
-              <span
+              <strong>Opción C: Picadillo Magro</strong
+              ><span
                 >Picadillo de res magra o pavo con zanahoria y chayote +
                 ensalada con aceite de oliva + 2 tostadas horneadas.</span
               >
             </div>
           </div>
 
-          <!-- CENAS -->
           <div class="card">
             <div class="card-header">
-              <svg width="42" height="42" viewBox="0 0 64 64">
-                <rect width="64" height="64" rx="12" fill="#0d1f26" />
-                <path d="M16 34 A16 16 0 0 0 48 34 Z" fill="#4cc9f0" />
-                <circle cx="32" cy="26" r="6" fill="#d4af37" />
+              <svg width="46" height="46" viewBox="0 0 64 64">
+                <rect width="64" height="64" rx="14" fill="#e0f2fe" />
+                <path d="M16 34 A16 16 0 0 0 48 34 Z" fill="#0369a1" />
+                <circle cx="32" cy="26" r="6" fill="#facc15" />
               </svg>
               <div>
                 <span class="badge badge-blue">8:30 – 9:30 p.m.</span>
@@ -617,22 +704,22 @@
               </div>
             </div>
             <div class="meal-item">
-              <strong>Opción A: Fresca</strong>
-              <span
+              <strong>Opción A: Fresca</strong
+              ><span
                 >Ensalada de atún en agua con pepino, jitomate y ¼ aguacate + 1
                 tostada horneada.</span
               >
             </div>
             <div class="meal-item">
-              <strong>Opción B: Calientita</strong>
-              <span
+              <strong>Opción B: Calientita</strong
+              ><span
                 >2 quesadillas en tortilla de maíz con queso panela o requesón +
                 calabacitas salteadas.</span
               >
             </div>
             <div class="meal-item">
-              <strong>Opción C: Dulce Saludable</strong>
-              <span
+              <strong>Opción C: Dulce Saludable</strong
+              ><span
                 >Yogur griego natural sin azúcar + puño de nueces/almendras +
                 fresas o manzana.</span
               >
@@ -640,15 +727,14 @@
           </div>
         </div>
 
-        <!-- REGLAS RÁPIDAS -->
         <div class="rules-bar">
           <div class="rule-chip">
             <svg
-              width="34"
-              height="34"
+              width="36"
+              height="36"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#e63946"
+              stroke="#ea580c"
               stroke-width="2"
             >
               <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
@@ -661,11 +747,11 @@
           </div>
           <div class="rule-chip">
             <svg
-              width="34"
-              height="34"
+              width="36"
+              height="36"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#e63946"
+              stroke="#ea580c"
               stroke-width="2"
             >
               <circle cx="12" cy="12" r="10" />
@@ -678,11 +764,11 @@
           </div>
           <div class="rule-chip">
             <svg
-              width="34"
-              height="34"
+              width="36"
+              height="36"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#e63946"
+              stroke="#ea580c"
               stroke-width="2"
             >
               <path
@@ -697,15 +783,15 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 2: RUTINA DE EJERCICIO -->
+      <!-- EJERCICIO -->
       <section>
         <h2 class="section-title">
           <svg
-            width="26"
-            height="26"
+            width="30"
+            height="30"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#d4af37"
+            stroke="#0369a1"
             stroke-width="2"
           >
             <path d="M6.5 6.5h11v11h-11z" opacity="0" />
@@ -717,45 +803,66 @@
           2. Rutina de Ejercicio Progresivo (Semanas 1 a 4)
         </h2>
 
-        <div class="grid-3" style="margin-bottom: 16px">
-          <div class="card" style="background: #0d1f26; border-color: #1e4a5a">
+        <div class="grid-3" style="margin-bottom: 18px">
+          <div
+            class="card"
+            style="
+              background: rgba(224, 242, 254, 0.75);
+              border-color: rgba(3, 105, 161, 0.25);
+            "
+          >
             <strong
               style="
-                color: #4cc9f0;
+                color: #0369a1;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
+                font-size: 0.82rem;
               "
               >Lun – Mié – Vie</strong
             >
-            <p style="font-size: 0.92rem; color: #cfcfcf">
+            <p style="font-size: 0.92rem; color: var(--muted)">
               <strong>Fuerza Básica (30–40 min):</strong> Activa los músculos
               para absorber glucosa.
             </p>
           </div>
-          <div class="card" style="background: #2a2510; border-color: #4a3f1a">
+          <div
+            class="card"
+            style="
+              background: rgba(220, 252, 231, 0.8);
+              border-color: rgba(22, 163, 74, 0.25);
+            "
+          >
             <strong
               style="
-                color: #d4af37;
+                color: #16a34a;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
+                font-size: 0.82rem;
               "
               >Mar – Jue</strong
             >
-            <p style="font-size: 0.92rem; color: #cfcfcf">
+            <p style="font-size: 0.92rem; color: var(--muted)">
               <strong>Cardio Moderado (30 min):</strong> Caminata a paso firme o
               bici para quemar triglicéridos.
             </p>
           </div>
-          <div class="card" style="background: #2a1013; border-color: #5a2026">
+          <div
+            class="card"
+            style="
+              background: rgba(255, 237, 213, 0.8);
+              border-color: rgba(234, 88, 12, 0.25);
+            "
+          >
             <strong
               style="
-                color: #ff6b6b;
+                color: #ea580c;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
+                font-size: 0.82rem;
               "
               >Todos los Días</strong
             >
-            <p style="font-size: 0.92rem; color: #cfcfcf">
+            <p style="font-size: 0.92rem; color: var(--muted)">
               <strong>Caminata Post-Comida (15 min):</strong> Justo al terminar
               de comer a las 4:00 p.m.
             </p>
@@ -763,14 +870,13 @@
         </div>
 
         <div class="grid-2">
-          <!-- EJERCICIO 1: SENTADILLA -->
           <div class="exercise-card">
-            <svg width="70" height="70" viewBox="0 0 80 80">
-              <rect width="80" height="80" rx="12" fill="#0d1f26" />
-              <circle cx="42" cy="18" r="6" fill="#4cc9f0" />
+            <svg width="72" height="72" viewBox="0 0 80 80">
+              <rect width="80" height="80" rx="14" fill="#e0f2fe" />
+              <circle cx="42" cy="18" r="6" fill="#0369a1" />
               <path
                 d="M42 25 L34 44 L48 44 L46 64"
-                stroke="#4cc9f0"
+                stroke="#0369a1"
                 stroke-width="5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -778,7 +884,7 @@
               />
               <path
                 d="M38 30 L56 32"
-                stroke="#4cc9f0"
+                stroke="#0369a1"
                 stroke-width="4"
                 stroke-linecap="round"
               />
@@ -787,7 +893,7 @@
                 y1="66"
                 x2="60"
                 y2="66"
-                stroke="#3a3a3a"
+                stroke="#94a3b8"
                 stroke-width="3"
               />
             </svg>
@@ -803,17 +909,16 @@
             </div>
           </div>
 
-          <!-- EJERCICIO 2: LAGARTIJAS -->
           <div class="exercise-card">
-            <svg width="70" height="70" viewBox="0 0 80 80">
-              <rect width="80" height="80" rx="12" fill="#0d1f26" />
-              <circle cx="62" cy="34" r="5" fill="#4cc9f0" />
+            <svg width="72" height="72" viewBox="0 0 80 80">
+              <rect width="80" height="80" rx="14" fill="#e0f2fe" />
+              <circle cx="62" cy="34" r="5" fill="#0369a1" />
               <line
                 x1="16"
                 y1="54"
                 x2="58"
                 y2="38"
-                stroke="#4cc9f0"
+                stroke="#0369a1"
                 stroke-width="5"
                 stroke-linecap="round"
               />
@@ -822,7 +927,7 @@
                 y1="40"
                 x2="54"
                 y2="58"
-                stroke="#4cc9f0"
+                stroke="#0369a1"
                 stroke-width="4"
                 stroke-linecap="round"
               />
@@ -831,7 +936,7 @@
                 y1="60"
                 x2="68"
                 y2="60"
-                stroke="#3a3a3a"
+                stroke="#94a3b8"
                 stroke-width="3"
               />
             </svg>
@@ -847,14 +952,13 @@
             </div>
           </div>
 
-          <!-- EJERCICIO 3: ZANCADAS -->
           <div class="exercise-card">
-            <svg width="70" height="70" viewBox="0 0 80 80">
-              <rect width="80" height="80" rx="12" fill="#0d1f26" />
-              <circle cx="40" cy="16" r="6" fill="#4cc9f0" />
+            <svg width="72" height="72" viewBox="0 0 80 80">
+              <rect width="80" height="80" rx="14" fill="#e0f2fe" />
+              <circle cx="40" cy="16" r="6" fill="#0369a1" />
               <path
                 d="M40 23 L40 42 L54 42 L54 62"
-                stroke="#4cc9f0"
+                stroke="#0369a1"
                 stroke-width="5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -862,7 +966,7 @@
               />
               <path
                 d="M40 42 L26 52 L20 62"
-                stroke="#2a8fb5"
+                stroke="#075985"
                 stroke-width="5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -873,7 +977,7 @@
                 y1="64"
                 x2="66"
                 y2="64"
-                stroke="#3a3a3a"
+                stroke="#94a3b8"
                 stroke-width="3"
               />
             </svg>
@@ -888,14 +992,13 @@
             </div>
           </div>
 
-          <!-- EJERCICIO 4: PUENTE DE GLÚTEO -->
           <div class="exercise-card">
-            <svg width="70" height="70" viewBox="0 0 80 80">
-              <rect width="80" height="80" rx="12" fill="#0d1f26" />
-              <circle cx="18" cy="54" r="5" fill="#4cc9f0" />
+            <svg width="72" height="72" viewBox="0 0 80 80">
+              <rect width="80" height="80" rx="14" fill="#e0f2fe" />
+              <circle cx="18" cy="54" r="5" fill="#0369a1" />
               <path
                 d="M23 56 L44 40 L58 58"
-                stroke="#4cc9f0"
+                stroke="#0369a1"
                 stroke-width="5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -906,7 +1009,7 @@
                 y1="60"
                 x2="68"
                 y2="60"
-                stroke="#3a3a3a"
+                stroke="#94a3b8"
                 stroke-width="3"
               />
             </svg>
@@ -922,23 +1025,22 @@
             </div>
           </div>
 
-          <!-- EJERCICIO 5: PLANCHA -->
           <div class="exercise-card">
-            <svg width="70" height="70" viewBox="0 0 80 80">
-              <rect width="80" height="80" rx="12" fill="#0d1f26" />
-              <circle cx="62" cy="42" r="5" fill="#4cc9f0" />
+            <svg width="72" height="72" viewBox="0 0 80 80">
+              <rect width="80" height="80" rx="14" fill="#e0f2fe" />
+              <circle cx="62" cy="42" r="5" fill="#0369a1" />
               <line
                 x1="16"
                 y1="52"
                 x2="56"
                 y2="45"
-                stroke="#4cc9f0"
+                stroke="#0369a1"
                 stroke-width="5"
                 stroke-linecap="round"
               />
               <path
                 d="M54 46 L54 56 L62 56"
-                stroke="#4cc9f0"
+                stroke="#0369a1"
                 stroke-width="4"
                 stroke-linecap="round"
                 fill="none"
@@ -948,7 +1050,7 @@
                 y1="58"
                 x2="68"
                 y2="58"
-                stroke="#3a3a3a"
+                stroke="#94a3b8"
                 stroke-width="3"
               />
             </svg>
@@ -964,28 +1066,27 @@
             </div>
           </div>
 
-          <!-- EJERCICIO 6: CAMINATA -->
           <div class="exercise-card">
-            <svg width="70" height="70" viewBox="0 0 80 80">
-              <rect width="80" height="80" rx="12" fill="#2a2510" />
-              <circle cx="42" cy="16" r="6" fill="#d4af37" />
+            <svg width="72" height="72" viewBox="0 0 80 80">
+              <rect width="80" height="80" rx="14" fill="#dcfce7" />
+              <circle cx="42" cy="16" r="6" fill="#16a34a" />
               <path
                 d="M42 23 L38 42 L50 62"
-                stroke="#d4af37"
+                stroke="#16a34a"
                 stroke-width="5"
                 stroke-linecap="round"
                 fill="none"
               />
               <path
                 d="M38 42 L26 60"
-                stroke="#d4af37"
+                stroke="#16a34a"
                 stroke-width="5"
                 stroke-linecap="round"
                 fill="none"
               />
               <path
                 d="M40 28 L52 38"
-                stroke="#d4af37"
+                stroke="#16a34a"
                 stroke-width="4"
                 stroke-linecap="round"
               />
@@ -994,7 +1095,7 @@
                 y1="64"
                 x2="64"
                 y2="64"
-                stroke="#3a3a3a"
+                stroke="#94a3b8"
                 stroke-width="3"
               />
             </svg>
@@ -1011,15 +1112,15 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 3: NUEVO HORARIO Y REEMPLAZO DE SIESTA -->
+      <!-- HORARIO -->
       <section>
         <h2 class="section-title">
           <svg
-            width="26"
-            height="26"
+            width="30"
+            height="30"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#d4af37"
+            stroke="#16a34a"
             stroke-width="2"
           >
             <circle cx="12" cy="12" r="10" />
