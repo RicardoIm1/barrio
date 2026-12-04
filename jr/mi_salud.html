@@ -167,15 +167,42 @@
         stroke: var(--bg); /* Icono oscuro sobre fondo dorado */
       }
 
-      .grid-3 {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 18px;
-      }
+      /* ===== CARRUSELES DE TARJETAS ===== */
+      .grid-3,
       .grid-2 {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        display: flex;
         gap: 18px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 4px 3px 18px;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 3px;
+        overscroll-behavior-inline: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent) rgba(255,255,255,.10);
+      }
+      .grid-3 > .card {
+        flex: 0 0 calc((100% - 36px) / 3);
+        min-width: 280px;
+        scroll-snap-align: start;
+      }
+      .grid-2 > .exercise-card {
+        flex: 0 0 calc((100% - 36px) / 3);
+        min-width: 280px;
+        scroll-snap-align: start;
+      }
+      .grid-3::-webkit-scrollbar,
+      .grid-2::-webkit-scrollbar { height: 7px; }
+      .grid-3::-webkit-scrollbar-track,
+      .grid-2::-webkit-scrollbar-track {
+        background: rgba(255,255,255,.10);
+        border-radius: 99px;
+      }
+      .grid-3::-webkit-scrollbar-thumb,
+      .grid-2::-webkit-scrollbar-thumb {
+        background: var(--accent);
+        border-radius: 99px;
       }
 
       /* ===== TARJETAS GLASS (Oscuras y profundas) ===== */
@@ -553,10 +580,17 @@
 
       @media (max-width: 1100px) {
         .container { width: 92%; }
-        .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 > .card,
+        .grid-2 > .exercise-card {
+          flex-basis: calc((100% - 18px) / 2);
+        }
       }
       @media (max-width: 700px) {
-        .grid-2 { grid-template-columns: 1fr; }
+        .grid-3 > .card,
+        .grid-2 > .exercise-card {
+          flex-basis: min(86%, 360px);
+          min-width: min(86%, 360px);
+        }
       }
       @media (max-width: 600px) {
         .container { width: 100%; }
@@ -855,7 +889,7 @@
           2. Rutina de Ejercicio (Semanas 1 a 4)
         </h2>
 
-        <div class="grid-3" style="margin-bottom: 2rem">
+        <div class="grid-3" role="region" aria-label="Carrusel de días y tipos de ejercicio" tabindex="0" style="margin-bottom: 2rem">
           <div class="card" style="border-left: 3px solid #27ae60">
             <strong
               style="
