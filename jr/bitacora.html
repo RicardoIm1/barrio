@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bitácora del Conde · El Barrio</title>
+    <title>Mi espacio personal · El Barrio</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
 
@@ -800,6 +800,17 @@
         margin-top: 3rem;
       }
 
+      /* ===== PORTAL PERSONAL ===== */
+      .portal-intro { margin: .2rem 0 1.5rem; color: var(--text-dim); font-size: .95rem; max-width: 760px; }
+      .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 1.2rem; }
+      .portal-card { display: flex; flex-direction: column; min-height: 225px; padding: 1.7rem; border: 1px solid var(--glass-border); border-radius: 26px; background: rgba(255,255,255,.055); color: var(--text-main); text-decoration: none; text-align: left; font: inherit; cursor: pointer; transition: transform .25s, background .25s, border-color .25s; }
+      .portal-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.10); border-color: var(--glass-highlight); }
+      .portal-kicker { color: var(--accent-green); font-size: .68rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: .8rem; }
+      .portal-card h2 { font: italic 400 1.8rem var(--font-serif); margin-bottom: .55rem; }
+      .portal-card p { color: var(--text-dim); font-size: .86rem; line-height: 1.65; }
+      .portal-action { margin-top: auto; padding-top: 1.3rem; color: var(--accent-glow); font-size: .8rem; font-weight: 600; }
+      .portal-note { margin-top: 1.3rem; color: var(--text-dim); font-size: .75rem; opacity: .85; }
+
       /* ===== SCROLLBAR ===== */
       ::-webkit-scrollbar {
         width: 6px;
@@ -886,8 +897,8 @@
     <header>
       <div class="header-top">
         <div>
-          <h1>Bitácora del Conde</h1>
-          <div class="subtitle">El Barrio · Un aviso a la vez</div>
+          <h1>Mi espacio personal</h1>
+          <div class="subtitle">Un solo acceso · Módulos independientes</div>
         </div>
         <div class="header-right">
           <button
@@ -901,7 +912,8 @@
         </div>
       </div>
       <nav>
-        <button data-view="diario" class="active">Diario</button>
+        <button data-view="inicio" class="active">Inicio</button>
+        <button data-view="diario">Finanzas</button>
         <button data-view="mes">Mes</button>
         <button data-view="carta">Carta</button>
         <button data-view="activos">Activos</button>
@@ -920,7 +932,35 @@
 
     <main>
       <!-- DIARIO -->
-      <section id="view-diario" class="view active">
+      <section id="view-inicio" class="view active">
+        <div class="card">
+          <div class="card-title">Tu espacio, en un solo lugar</div>
+          <p class="portal-intro">Accede a tus herramientas personales. Cada módulo conserva su propio sistema de almacenamiento y funcionamiento.</p>
+          <div class="portal-grid">
+            <a class="portal-card" href="mi_salud.html" target="_self">
+              <div class="portal-kicker">Bienestar · Guía</div>
+              <h2>Mi Salud</h2>
+              <p>Consulta tu guía personal de bienestar, hábitos y recursos de referencia.</p>
+              <span class="portal-action">Abrir guía ↗</span>
+            </a>
+            <a class="portal-card" href="https://script.google.com/macros/s/AKfycbwswnoNrx2pUE3Z27jWUUZlkLWv03-nMdI1eL4y8zmd54_kyIQ_R75Kb2lwuVUJrEodGg/exec" target="_self">
+              <div class="portal-kicker">Seguimiento · Registro</div>
+              <h2>Bitácora de salud</h2>
+              <p>Registra hábitos, mediciones personales y resultados de laboratorio.</p>
+              <span class="portal-action">Abrir registro ↗</span>
+            </a>
+            <button class="portal-card" type="button" data-open-finanzas>
+              <div class="portal-kicker">Organización · Proyectos</div>
+              <h2>Bitácora financiera</h2>
+              <p>Continúa con el registro de gastos, ingresos, tiempo, proyectos y balance.</p>
+              <span class="portal-action">Entrar a Finanzas →</span>
+            </button>
+          </div>
+          <p class="portal-note">La guía es estática, el registro de salud utiliza Google Sheets y la bitácora financiera conserva su autenticación y datos en Supabase.</p>
+        </div>
+      </section>
+
+      <section id="view-diario" class="view">
         <div class="card">
           <div class="card-title">Registrar gasto</div>
           <div class="form-row">
@@ -1432,11 +1472,17 @@
           document
             .getElementById("view-" + btn.dataset.view)
             .classList.add("active");
+          const filtroWrap = document.getElementById("filtroProyectoWrap");
+          if (filtroWrap) filtroWrap.style.display = btn.dataset.view === "inicio" ? "none" : "flex";
           if (btn.dataset.view === "mes") renderMes();
           if (btn.dataset.view === "carta") renderCartas();
           if (btn.dataset.view === "sellos") renderSellos();
           if (btn.dataset.view === "balance") renderBalance();
         });
+      });
+
+      document.querySelector("[data-open-finanzas]")?.addEventListener("click", () => {
+        document.querySelector('nav button[data-view="diario"]')?.click();
       });
 
       const filtroEl = document.getElementById("filtroProyecto");
