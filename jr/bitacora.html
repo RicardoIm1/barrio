@@ -5,67 +5,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bitácora del Conde · El Barrio</title>
     <style>
+      @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+
       :root {
-        --bg: #0e0e0c;
-        --bg-soft: #161613;
-        --bg-card: #1c1c18;
-        --border: #2a2a24;
-        --gold: #c9a961;
-        --gold-soft: #8a7544;
-        --jade: #6b8e6b;
-        --text: #d4d0c4;
-        --text-dim: #8a8678;
-        --text-faint: #5a5749;
-        --danger: #a85a4a;
-        --mono: "SF Mono", "JetBrains Mono", "Fira Code", "Consolas", monospace;
-        --serif: "Georgia", "Times New Roman", serif;
+        --bg: #eef3ee;
+        --card: rgba(255, 255, 255, 0.72);
+        --card-solid: #ffffff;
+        --primary: #14532d;
+        --primary-mid: #16a34a;
+        --primary-light: #dcfce7;
+        --accent: #ea580c;
+        --accent-light: #ffedd5;
+        --blue: #0369a1;
+        --blue-light: #e0f2fe;
+        --text: #14261a;
+        --muted: #5b6b60;
+        --border: rgba(20, 83, 45, 0.12);
+        --glass: rgba(255, 255, 255, 0.55);
+        --glass-border: rgba(255, 255, 255, 0.65);
+        --shadow-soft: 0 8px 32px rgba(20, 83, 45, 0.1);
+        --shadow-hover: 0 16px 48px rgba(20, 83, 45, 0.16);
+        --radius: 22px;
+        --danger: #b91c1c;
+        --jade: #15803d;
+        --mono:
+          "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        --serif: "Fraunces", Georgia, serif;
       }
+
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
+
       body {
-        background: var(--bg);
-        color: var(--text);
         font-family: var(--mono);
         font-size: 14px;
         line-height: 1.6;
+        color: var(--text);
         min-height: 100vh;
+        padding: 20px;
+        background-color: var(--bg);
         background-image:
-          radial-gradient(
-            circle at 20% 10%,
-            rgba(201, 169, 97, 0.04) 0%,
-            transparent 50%
+          linear-gradient(
+            180deg,
+            rgba(238, 243, 238, 0.82) 0%,
+            rgba(220, 235, 222, 0.88) 100%
           ),
-          radial-gradient(
-            circle at 80% 90%,
-            rgba(107, 142, 107, 0.03) 0%,
-            transparent 50%
-          );
+          url("https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
         transition: background 1.2s ease;
       }
+
       body.ritual {
         background-image:
-          radial-gradient(
-            circle at 50% 0%,
-            rgba(201, 169, 97, 0.12) 0%,
-            transparent 60%
+          linear-gradient(
+            180deg,
+            rgba(238, 243, 238, 0.75) 0%,
+            rgba(220, 235, 222, 0.82) 100%
           ),
-          radial-gradient(
-            circle at 50% 100%,
-            rgba(107, 142, 107, 0.08) 0%,
-            transparent 60%
-          );
+          url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=80");
       }
+
+      /* ===== HEADER ===== */
       header {
-        border-bottom: 1px solid var(--border);
-        padding: 2rem 2rem 1.5rem;
         position: sticky;
         top: 0;
-        background: rgba(14, 14, 12, 0.95);
-        backdrop-filter: blur(10px);
         z-index: 100;
+        padding: 24px 28px 20px;
+        margin-bottom: 24px;
+        border-radius: 28px;
+        background-image:
+          linear-gradient(
+            135deg,
+            rgba(10, 46, 26, 0.82) 0%,
+            rgba(20, 83, 45, 0.62) 60%,
+            rgba(234, 88, 12, 0.32) 100%
+          ),
+          url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+        color: #fff;
+        box-shadow: 0 20px 60px rgba(10, 46, 26, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+      }
+      header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 28px;
+        background: radial-gradient(
+          circle at 85% 15%,
+          rgba(255, 255, 255, 0.14),
+          transparent 45%
+        );
+        pointer-events: none;
       }
       .header-top {
         display: flex;
@@ -73,116 +112,182 @@
         align-items: baseline;
         flex-wrap: wrap;
         gap: 1rem;
+        position: relative;
       }
       h1 {
         font-family: var(--serif);
-        font-size: 1.6rem;
-        font-weight: normal;
-        color: var(--gold);
-        letter-spacing: 0.02em;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.4px;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
       }
       h1::before {
         content: "§ ";
-        color: var(--gold-soft);
+        color: rgba(255, 255, 255, 0.65);
       }
       .subtitle {
-        font-size: 0.75rem;
-        color: var(--text-dim);
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.88);
+        letter-spacing: 0.04em;
         margin-top: 0.3rem;
       }
       .header-right {
         display: flex;
-        gap: 0.5rem;
+        gap: 0.6rem;
         align-items: center;
+        position: relative;
       }
       .year-badge {
-        font-size: 0.7rem;
-        color: var(--gold-soft);
-        border: 1px solid var(--border);
-        padding: 0.4rem 0.8rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        letter-spacing: 0.06em;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
       }
+
+      /* ===== NAV ===== */
       nav {
         margin-top: 1.2rem;
         display: flex;
-        gap: 0.3rem;
+        gap: 0.4rem;
         flex-wrap: wrap;
+        position: relative;
       }
       nav button {
-        background: transparent;
-        border: 1px solid var(--border);
-        color: var(--text-dim);
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: rgba(255, 255, 255, 0.85);
         font-family: var(--mono);
-        font-size: 0.7rem;
+        font-size: 0.72rem;
+        font-weight: 600;
         padding: 0.5rem 1rem;
+        border-radius: 999px;
         cursor: pointer;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
+        letter-spacing: 0.04em;
         transition: all 0.2s;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
       }
       nav button:hover {
-        color: var(--gold);
-        border-color: var(--gold-soft);
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
       }
       nav button.active {
-        background: var(--gold);
-        color: var(--bg);
-        border-color: var(--gold);
+        background: #fff;
+        color: var(--primary);
+        border-color: #fff;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
       }
+
       .user-info {
-        font-size: 0.65rem;
-        color: var(--text-faint);
-        letter-spacing: 0.1em;
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.8);
+        letter-spacing: 0.03em;
+        position: relative;
       }
       .user-info button {
         background: none;
         border: none;
-        color: var(--danger);
+        color: #fecaca;
         cursor: pointer;
         font-family: var(--mono);
-        font-size: 0.65rem;
+        font-size: 0.72rem;
         text-decoration: underline;
       }
+
+      /* ===== FILTRO ===== */
+      .filtro-proyecto {
+        margin-top: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.85);
+        letter-spacing: 0.04em;
+        position: relative;
+      }
+      .filtro-proyecto label {
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+      .filtro-proyecto select {
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: #fff;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        outline: none;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .filtro-proyecto select option {
+        color: var(--text);
+        background: #fff;
+      }
+      .filtro-proyecto select:focus {
+        border-color: #fff;
+      }
+
+      /* ===== MAIN ===== */
       main {
         max-width: 1100px;
         margin: 0 auto;
-        padding: 2rem;
+        padding: 0 0 2rem;
       }
       .view {
         display: none;
       }
       .view.active {
         display: block;
-        animation: fadeIn 0.3s ease;
+        animation: fadeIn 0.35s ease;
       }
       @keyframes fadeIn {
         from {
           opacity: 0;
-          transform: translateY(5px);
+          transform: translateY(6px);
         }
         to {
           opacity: 1;
           transform: translateY(0);
         }
       }
+
+      /* ===== CARDS ===== */
       .card {
-        background: var(--bg-card);
-        border: 1px solid var(--border);
-        padding: 1.5rem;
+        background: var(--card);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius);
+        padding: 1.6rem;
         margin-bottom: 1.5rem;
+        box-shadow: var(--shadow-soft);
+        transition:
+          transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
       }
       .card-title {
-        font-size: 0.7rem;
-        color: var(--gold-soft);
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        margin-bottom: 1rem;
+        font-family: var(--serif);
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1.1rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        letter-spacing: -0.3px;
       }
       .card-title::after {
         content: "";
@@ -191,96 +296,113 @@
         background: var(--border);
         margin-left: 1rem;
       }
+
+      /* ===== FORMULARIOS ===== */
       .form-row {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 0.8rem;
+        gap: 0.9rem;
         margin-bottom: 1rem;
       }
       .form-group {
         display: flex;
         flex-direction: column;
-        gap: 0.3rem;
+        gap: 0.35rem;
       }
       .form-group label {
-        font-size: 0.65rem;
-        color: var(--text-faint);
-        letter-spacing: 0.1em;
+        font-size: 0.68rem;
+        color: var(--muted);
+        letter-spacing: 0.06em;
         text-transform: uppercase;
+        font-weight: 700;
       }
       input,
       select,
       textarea {
-        background: var(--bg-soft);
+        background: rgba(255, 255, 255, 0.7);
         border: 1px solid var(--border);
         color: var(--text);
         font-family: var(--mono);
-        font-size: 0.85rem;
-        padding: 0.6rem 0.8rem;
+        font-size: 0.88rem;
+        padding: 0.65rem 0.85rem;
+        border-radius: 12px;
         outline: none;
-        transition: border-color 0.2s;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
       }
       input:focus,
       select:focus,
       textarea:focus {
-        border-color: var(--gold-soft);
+        border-color: var(--primary-mid);
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
       }
       textarea {
         resize: vertical;
-        min-height: 80px;
+        min-height: 90px;
       }
+
       .btn {
-        background: transparent;
-        border: 1px solid var(--gold-soft);
-        color: var(--gold);
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-mid) 100%
+        );
+        border: none;
+        color: #fff;
         font-family: var(--mono);
-        font-size: 0.75rem;
-        padding: 0.6rem 1.4rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 0.7rem 1.5rem;
+        border-radius: 999px;
         cursor: pointer;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        transition: all 0.2s;
+        letter-spacing: 0.03em;
+        transition: all 0.25s;
+        box-shadow: 0 4px 14px rgba(20, 83, 45, 0.25);
       }
       .btn:hover {
-        background: var(--gold);
-        color: var(--bg);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(20, 83, 45, 0.35);
       }
       .btn-danger {
-        border-color: var(--danger);
-        color: var(--danger);
+        background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+        box-shadow: 0 4px 14px rgba(185, 28, 28, 0.25);
       }
-      .btn-danger:hover {
-        background: var(--danger);
-        color: var(--bg);
-      }
+
+      /* ===== TABLAS ===== */
       table {
         width: 100%;
-        border-collapse: collapse;
-        font-size: 0.8rem;
-        margin-top: 1rem;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.85rem;
+        margin-top: 0.8rem;
       }
       th {
         text-align: left;
-        font-size: 0.65rem;
-        color: var(--text-faint);
-        letter-spacing: 0.1em;
+        font-size: 0.7rem;
+        color: var(--primary);
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        padding: 0.6rem 0.5rem;
-        border-bottom: 1px solid var(--border);
-        font-weight: normal;
+        padding: 0.7rem 0.6rem;
+        border-bottom: 2px solid var(--border);
+        font-weight: 800;
       }
       td {
-        padding: 0.6rem 0.5rem;
-        border-bottom: 1px solid var(--bg-soft);
-        color: var(--text-dim);
+        padding: 0.65rem 0.6rem;
+        border-bottom: 1px solid rgba(20, 83, 45, 0.08);
+        color: var(--muted);
+        transition: background 0.2s;
       }
       tr:hover td {
-        background: var(--bg-soft);
+        background: rgba(255, 255, 255, 0.55);
         color: var(--text);
       }
       .amount {
-        color: var(--gold);
-        font-weight: 500;
+        color: var(--primary);
+        font-weight: 700;
       }
       .amount-neg {
         color: var(--danger);
@@ -288,65 +410,91 @@
       .amount-pos {
         color: var(--jade);
       }
+
+      /* ===== MÉTRICAS ===== */
       .metrics-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
         gap: 1rem;
       }
       .metric {
-        background: var(--bg-soft);
-        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
         padding: 1.2rem;
         position: relative;
         overflow: hidden;
+        box-shadow: var(--shadow-soft);
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .metric:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
       }
       .metric::before {
         content: "";
         position: absolute;
         top: 0;
         left: 0;
-        width: 3px;
+        width: 4px;
         height: 100%;
-        background: var(--gold-soft);
+        background: linear-gradient(180deg, var(--primary-mid), var(--accent));
       }
       .metric-label {
-        font-size: 0.65rem;
-        color: var(--text-faint);
-        letter-spacing: 0.1em;
+        font-size: 0.68rem;
+        color: var(--muted);
+        letter-spacing: 0.06em;
         text-transform: uppercase;
+        font-weight: 700;
         margin-bottom: 0.5rem;
       }
       .metric-value {
         font-family: var(--serif);
         font-size: 1.8rem;
-        color: var(--gold);
+        color: var(--primary);
         line-height: 1.1;
+        font-weight: 700;
       }
       .metric-unit {
         font-size: 0.75rem;
-        color: var(--text-faint);
+        color: var(--muted);
         margin-left: 0.3rem;
+        font-family: var(--mono);
+        font-weight: 600;
       }
+
+      /* ===== CARTAS ===== */
       .letter {
-        background: var(--bg-soft);
-        border-left: 3px solid var(--gold-soft);
+        background: rgba(255, 255, 255, 0.62);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-left: 4px solid var(--primary-mid);
+        border-radius: 16px;
         padding: 1.5rem;
         font-family: var(--serif);
-        font-size: 0.95rem;
+        font-size: 1rem;
         line-height: 1.8;
         color: var(--text);
         margin-bottom: 1rem;
+        box-shadow: var(--shadow-soft);
       }
       .letter-date {
         font-family: var(--mono);
-        font-size: 0.7rem;
-        color: var(--text-faint);
-        letter-spacing: 0.1em;
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.06em;
         text-transform: uppercase;
+        font-weight: 700;
         margin-bottom: 0.8rem;
       }
+
+      /* ===== PLAN ===== */
       .phase {
-        border-left: 2px solid var(--border);
+        border-left: 3px solid var(--primary-mid);
         padding-left: 1.5rem;
         margin-bottom: 1.5rem;
         position: relative;
@@ -354,95 +502,185 @@
       .phase::before {
         content: "";
         position: absolute;
-        left: -5px;
+        left: -8px;
         top: 0.5rem;
-        width: 8px;
-        height: 8px;
-        background: var(--gold);
+        width: 13px;
+        height: 13px;
+        background: linear-gradient(135deg, var(--primary-mid), var(--accent));
         border-radius: 50%;
+        box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
       }
       .phase-title {
-        font-size: 0.85rem;
-        color: var(--gold);
+        font-family: var(--serif);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--primary);
         margin-bottom: 0.3rem;
       }
       .phase-desc {
-        font-size: 0.8rem;
-        color: var(--text-dim);
-      }
-      footer {
-        text-align: center;
-        padding: 2rem;
-        font-size: 0.7rem;
-        color: var(--text-faint);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        border-top: 1px solid var(--border);
-        margin-top: 3rem;
-      }
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: var(--bg);
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--border);
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: var(--gold-soft);
-      }
-      @media (max-width: 600px) {
-        header {
-          padding: 1.2rem 1rem 1rem;
-        }
-        main {
-          padding: 1rem;
-        }
-        h1 {
-          font-size: 1.2rem;
-        }
-        .metric-value {
-          font-size: 1.4rem;
-        }
-        nav button {
-          font-size: 0.65rem;
-          padding: 0.4rem 0.7rem;
-        }
+        font-size: 0.88rem;
+        color: var(--muted);
       }
 
-      /* LOGIN */
+      /* ===== SELLOS ===== */
+      .sellos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-top: 0.5rem;
+      }
+      .sello {
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 1.2rem 0.8rem;
+        text-align: center;
+        transition: all 0.3s;
+        position: relative;
+        box-shadow: var(--shadow-soft);
+      }
+      .sello:hover {
+        border-color: var(--primary-mid);
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
+      }
+      .sello.obtenido {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.72) 0%,
+          rgba(220, 252, 231, 0.6) 100%
+        );
+        border-color: rgba(22, 163, 74, 0.35);
+      }
+      .sello.pendiente {
+        opacity: 0.55;
+        filter: grayscale(0.4);
+      }
+      .sello-icono {
+        font-family: var(--serif);
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        line-height: 1;
+        min-height: 2.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sello-nombre {
+        font-size: 0.8rem;
+        color: var(--primary);
+        letter-spacing: 0.02em;
+        margin-bottom: 0.3rem;
+        font-weight: 800;
+      }
+      .sello-categoria {
+        font-size: 0.62rem;
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .sello-desc {
+        font-size: 0.7rem;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .sello-fecha {
+        font-size: 0.62rem;
+        color: var(--primary-mid);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-top: 0.6rem;
+        padding-top: 0.6rem;
+        border-top: 1px solid var(--border);
+      }
+      .sello-vacio {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+        padding: 2rem;
+        grid-column: 1 / -1;
+      }
+      .sello-progreso {
+        margin-top: 0.6rem;
+        padding-top: 0.6rem;
+        border-top: 1px solid var(--border);
+      }
+      .sello-progreso-barra {
+        height: 6px;
+        background: rgba(20, 83, 45, 0.1);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .sello-progreso-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary-mid), var(--accent));
+        border-radius: 999px;
+        transition: width 0.5s ease;
+      }
+      .sello-progreso-texto {
+        font-size: 0.62rem;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-top: 0.4rem;
+        text-align: center;
+      }
+      .sello.pendiente .sello-progreso-fill {
+        background: linear-gradient(90deg, #94a3b8, #cbd5e1);
+      }
+
+      /* ===== LOGIN ===== */
       .login-overlay {
         position: fixed;
         inset: 0;
-        background: var(--bg);
+        background-image:
+          linear-gradient(
+            180deg,
+            rgba(238, 243, 238, 0.85) 0%,
+            rgba(220, 235, 222, 0.9) 100%
+          ),
+          url("https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: center;
         display: flex;
         align-items: center;
         justify-content: center;
         z-index: 1000;
+        padding: 20px;
       }
       .login-overlay.hidden {
         display: none;
       }
       .login-box {
-        background: var(--bg-card);
-        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
         padding: 2.5rem;
         width: 100%;
-        max-width: 380px;
+        max-width: 400px;
+        box-shadow: 0 24px 70px rgba(20, 83, 45, 0.25);
       }
       .login-box h2 {
         font-family: var(--serif);
-        color: var(--gold);
-        font-size: 1.3rem;
-        font-weight: normal;
-        margin-bottom: 0.5rem;
+        color: var(--primary);
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+        letter-spacing: -0.3px;
       }
       .login-box p {
-        font-size: 0.75rem;
-        color: var(--text-faint);
+        font-size: 0.82rem;
+        color: var(--muted);
         margin-bottom: 1.5rem;
-        letter-spacing: 0.05em;
       }
       .login-box input {
         width: 100%;
@@ -450,55 +688,63 @@
       }
       .login-box .btn {
         width: 100%;
+        margin-top: 0.3rem;
       }
       .login-msg {
-        font-size: 0.75rem;
+        font-size: 0.78rem;
         color: var(--danger);
         margin-top: 0.8rem;
         min-height: 1.2em;
       }
 
-      /* GRÁFICAS */
+      /* ===== GRÁFICAS ===== */
       .chart-wrap {
         margin-top: 0.8rem;
         max-width: 700px;
       }
       canvas {
         width: 100%;
-        max-height: 140px;
+        max-height: 160px;
         display: block;
       }
 
-      /* MODO CONDE */
+      /* ===== MODO CONDE ===== */
       .ritual-toggle {
-        background: transparent;
-        border: 1px solid var(--border);
-        color: var(--text-faint);
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: rgba(255, 255, 255, 0.85);
         font-family: var(--mono);
-        font-size: 0.65rem;
-        padding: 0.4rem 0.8rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
         cursor: pointer;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
+        letter-spacing: 0.04em;
         transition: all 0.3s;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
       }
       .ritual-toggle:hover {
-        border-color: var(--gold-soft);
-        color: var(--gold);
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
       }
       .ritual-toggle.on {
-        background: var(--gold);
-        color: var(--bg);
-        border-color: var(--gold);
+        background: #fff;
+        color: var(--primary);
+        border-color: #fff;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
       }
+
       .ritual-overlay {
         position: fixed;
         inset: 0;
         background: radial-gradient(
           circle at 50% 50%,
-          rgba(201, 169, 97, 0.15),
-          rgba(14, 14, 12, 0.95)
+          rgba(20, 83, 45, 0.35),
+          rgba(10, 20, 14, 0.92)
         );
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -506,6 +752,7 @@
         opacity: 0;
         pointer-events: none;
         transition: opacity 1s ease;
+        padding: 20px;
       }
       .ritual-overlay.active {
         opacity: 1;
@@ -514,231 +761,125 @@
       .ritual-content {
         text-align: center;
         font-family: var(--serif);
-        color: var(--gold);
+        color: #fff;
         max-width: 500px;
         padding: 2rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 28px;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
       }
       .ritual-content h3 {
         font-size: 1.8rem;
-        font-weight: normal;
+        font-weight: 700;
         margin-bottom: 1rem;
-        letter-spacing: 0.05em;
+        letter-spacing: -0.3px;
       }
       .ritual-content p {
         font-size: 1rem;
-        color: var(--text-dim);
+        color: rgba(255, 255, 255, 0.85);
         line-height: 1.8;
         margin-bottom: 1.5rem;
       }
       .ritual-content .seal {
-        width: 90px;
-        height: 90px;
-        border: 2px solid var(--gold-soft);
+        width: 100px;
+        height: 100px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
         border-radius: 50%;
         margin: 1.5rem auto;
         display: flex;
         align-items: center;
         justify-content: center;
         font-family: var(--serif);
-        font-size: 2rem;
-        color: var(--gold);
-        letter-spacing: 0.05em;
+        font-size: 2.2rem;
+        color: #fff;
         transition: all 0.5s ease;
+        background: rgba(255, 255, 255, 0.08);
       }
-
       body.ritual .ritual-content .seal {
         box-shadow:
-          0 0 20px rgba(201, 169, 97, 0.4),
-          inset 0 0 12px rgba(201, 169, 97, 0.15);
+          0 0 30px rgba(255, 255, 255, 0.3),
+          inset 0 0 16px rgba(255, 255, 255, 0.1);
       }
-
       .ritual-content .ritual-sub {
         font-family: var(--mono);
-        font-size: 0.7rem;
-        color: var(--gold-soft);
-        letter-spacing: 0.15em;
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.65);
+        letter-spacing: 0.08em;
         text-transform: uppercase;
+        font-weight: 700;
         margin-top: 0.5rem;
         min-height: 1em;
       }
 
-      /* SELLOS */
-      .sellos-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 1rem;
-        margin-top: 0.5rem;
-      }
-
-      .sello {
-        background: var(--bg-soft);
-        border: 1px solid var(--border);
-        padding: 1.2rem 0.8rem;
+      /* ===== FOOTER ===== */
+      footer {
         text-align: center;
-        transition: all 0.3s;
-        position: relative;
-        cursor: default;
+        padding: 2rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 16px;
+        border: 1px solid var(--glass-border);
+        margin-top: 2rem;
       }
 
-      .sello:hover {
-        border-color: var(--gold-soft);
-        transform: translateY(-2px);
+      /* ===== SCROLLBAR ===== */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(20, 83, 45, 0.2);
+        border-radius: 999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(20, 83, 45, 0.35);
       }
 
-      .sello.obtenido {
-        border-color: var(--gold-soft);
+      /* Filtro activo */
+      body.filtro-activo .metric::before {
         background: linear-gradient(
           180deg,
-          var(--bg-soft) 0%,
-          rgba(201, 169, 97, 0.06) 100%
+          var(--filtro-color, var(--primary-mid)),
+          var(--accent)
         );
       }
-
-      .sello.pendiente {
-        opacity: 0.4;
-        filter: grayscale(0.5);
-      }
-
-      .sello-icono {
-        font-family: var(--serif);
-        font-size: 2rem;
-        color: var(--gold);
-        margin-bottom: 0.5rem;
-        line-height: 1;
-        min-height: 2.2rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .sello-nombre {
-        font-size: 0.75rem;
-        color: var(--gold);
-        letter-spacing: 0.05em;
-        margin-bottom: 0.3rem;
-        font-weight: 500;
-      }
-
-      .sello-categoria {
-        font-size: 0.6rem;
-        color: var(--text-faint);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        margin-bottom: 0.5rem;
-      }
-
-      .sello-desc {
-        font-size: 0.65rem;
-        color: var(--text-dim);
-        line-height: 1.4;
-      }
-
-      .sello-fecha {
-        font-size: 0.6rem;
-        color: var(--gold-soft);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        margin-top: 0.6rem;
-        padding-top: 0.6rem;
-        border-top: 1px solid var(--border);
-      }
-
-      .sello-vacio {
-        text-align: center;
-        color: var(--text-faint);
-        font-size: 0.8rem;
-        padding: 2rem;
-        grid-column: 1 / -1;
-      }
-
-      body.ritual .sello.obtenido {
-        box-shadow: 0 0 12px rgba(201, 169, 97, 0.15);
-      }
-
-      /* BARRA DE PROGRESO EN SELLOS */
-      .sello-progreso {
-        margin-top: 0.6rem;
-        padding-top: 0.6rem;
-        border-top: 1px solid var(--border);
-      }
-
-      .sello-progreso-barra {
-        height: 4px;
-        background: var(--border);
-        overflow: hidden;
-        position: relative;
-      }
-
-      .sello-progreso-fill {
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          var(--gold-soft) 0%,
-          var(--gold) 100%
-        );
-        transition: width 0.5s ease;
-      }
-
-      .sello-progreso-texto {
-        font-size: 0.6rem;
-        color: var(--text-faint);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        margin-top: 0.4rem;
-        text-align: center;
-      }
-
-      .sello.pendiente .sello-progreso-fill {
-        background: linear-gradient(
-          90deg,
-          var(--text-faint) 0%,
-          var(--text-dim) 100%
-        );
-      }
-
-      /* FILTRO GLOBAL DE PROYECTO */
-      .filtro-proyecto {
-        margin-top: 0.8rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.7rem;
-        color: var(--text-faint);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .filtro-proyecto label {
-        font-size: 0.65rem;
-      }
-
-      .filtro-proyecto select {
-        background: var(--bg-soft);
-        border: 1px solid var(--border);
-        color: var(--text);
-        font-family: var(--mono);
-        font-size: 0.7rem;
-        padding: 0.4rem 0.8rem;
-        outline: none;
-        cursor: pointer;
-        letter-spacing: 0.05em;
-      }
-
-      .filtro-proyecto select:focus {
-        border-color: var(--gold-soft);
-      }
-
-      /* PULIDO: filtro activo */
-      body.filtro-activo .metric::before {
-        background: var(--filtro-color, var(--gold-soft));
-      }
-
       body.filtro-activo header {
-        border-bottom-color: var(--filtro-color, var(--border));
+        border-bottom-color: var(--filtro-color, rgba(255, 255, 255, 0.18));
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 10px;
+        }
+        header {
+          padding: 18px 16px 16px;
+          border-radius: 22px;
+        }
+        h1 {
+          font-size: 1.4rem;
+        }
+        .metric-value {
+          font-size: 1.4rem;
+        }
+        nav button {
+          font-size: 0.66rem;
+          padding: 0.4rem 0.7rem;
+        }
+        .card {
+          padding: 1.2rem;
+        }
       }
     </style>
-    <link rel="stylesheet" href="/css/tipografia-global.css?v=20261106-1">
-</head>
+    <link rel="stylesheet" href="/css/tipografia-global.css?v=20261106-1" />
+  </head>
   <body>
     <!-- LOGIN -->
     <div class="login-overlay" id="loginOverlay">
@@ -758,7 +899,16 @@
           autocomplete="current-password"
         />
         <button class="btn" onclick="authLogin()">Entrar</button>
-        <button class="btn" onclick="authSignup()" style="margin-top: 0.5rem">
+        <button
+          class="btn"
+          onclick="authSignup()"
+          style="
+            margin-top: 0.5rem;
+            background: rgba(20, 83, 45, 0.15);
+            color: var(--primary);
+            box-shadow: none;
+          "
+        >
           Crear cuenta
         </button>
         <div class="login-msg" id="loginMsg"></div>
@@ -793,11 +943,6 @@
           </button>
           <div class="year-badge" id="yearBadge">Año 1 de 15</div>
         </div>
-        <div
-          class="subtitle"
-          id="filtroActivoLabel"
-          style="margin-top: 0.3rem"
-        ></div>
       </div>
       <nav>
         <button data-view="diario" class="active">Diario</button>
@@ -808,7 +953,7 @@
         <button data-view="sellos">Sellos</button>
         <button data-view="balance">Balance</button>
       </nav>
-      <div class="user-info" id="userInfo" style="margin-top: 0.8rem"></div>
+      <div class="user-info" id="userInfo" style="margin-top: 0.9rem"></div>
       <div class="filtro-proyecto" id="filtroProyectoWrap">
         <label>Filtro:</label>
         <select id="filtroProyecto">
@@ -862,8 +1007,8 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Proyecto</label>
-              <select id="gastoProyecto"></select>
+              <label>Proyecto</label
+              ><select id="gastoProyecto"></select>
             </div>
           </div>
           <button class="btn" onclick="addGasto()">+ Registrar gasto</button>
@@ -913,8 +1058,8 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Proyecto</label>
-              <select id="ingresoProyecto"></select>
+              <label>Proyecto</label
+              ><select id="ingresoProyecto"></select>
             </div>
           </div>
           <button class="btn" onclick="addIngreso()">
@@ -957,8 +1102,8 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Proyecto</label>
-              <select id="horaProyecto"></select>
+              <label>Proyecto</label
+              ><select id="horaProyecto"></select>
             </div>
           </div>
           <button class="btn" onclick="addHora()">+ Registrar horas</button>
@@ -968,8 +1113,8 @@
           <div class="card-title">Nota del día</div>
           <div class="form-row">
             <div class="form-group">
-              <label>Proyecto</label>
-              <select id="notaProyecto"></select>
+              <label>Proyecto</label
+              ><select id="notaProyecto"></select>
             </div>
           </div>
           <textarea
@@ -1037,42 +1182,36 @@
             <canvas id="chartGastos" height="180"></canvas>
           </div>
         </div>
-
         <div class="card">
           <div class="card-title">Horas por día (mes actual)</div>
           <div class="chart-wrap">
             <canvas id="chartHoras" height="180"></canvas>
           </div>
         </div>
-
         <div class="card">
           <div class="card-title">Horas por proyecto (mes actual)</div>
           <div class="chart-wrap">
             <canvas id="chartHorasProyecto" height="220"></canvas>
           </div>
         </div>
-
         <div class="card">
           <div class="card-title">Gastos por categoría</div>
           <div class="chart-wrap">
             <canvas id="chartCategorias" height="220"></canvas>
           </div>
         </div>
-
         <div class="card">
           <div class="card-title">Ingresos por día (mes actual)</div>
           <div class="chart-wrap">
             <canvas id="chartIngresos" height="180"></canvas>
           </div>
         </div>
-
         <div class="card">
           <div class="card-title">Ingresos por categoría</div>
           <div class="chart-wrap">
             <canvas id="chartIngresosCat" height="220"></canvas>
           </div>
         </div>
-
         <div class="card">
           <div class="card-title">Horas por categoría</div>
           <div class="chart-wrap">
@@ -1168,24 +1307,18 @@
             </div>
           </div>
         </div>
-
-        <!-- SELLOS DE VIDA -->
         <div class="card">
           <div class="card-title">Sellos de Vida · Obtenidos</div>
           <div id="sellosGridObtenidosVida" class="sellos-grid"></div>
         </div>
-
         <div class="card">
           <div class="card-title">Sellos de Vida · Próximos</div>
           <div id="sellosGridPendientesVida" class="sellos-grid"></div>
         </div>
-
-        <!-- SELLOS DE EL BARRIO -->
         <div class="card">
           <div class="card-title">Sellos de El Barrio · Obtenidos</div>
           <div id="sellosGridObtenidos" class="sellos-grid"></div>
         </div>
-
         <div class="card">
           <div class="card-title">Sellos de El Barrio · Próximos</div>
           <div id="sellosGridPendientes" class="sellos-grid"></div>
@@ -1217,7 +1350,6 @@
             </div>
           </div>
         </div>
-
         <div class="card">
           <div class="card-title">Balance por proyecto</div>
           <table>
@@ -1233,14 +1365,12 @@
             <tbody id="tablaBalance"></tbody>
           </table>
         </div>
-
         <div class="card">
           <div class="card-title">Horas por proyecto (histórico)</div>
           <div class="chart-wrap">
             <canvas id="chartBalanceHoras" height="220"></canvas>
           </div>
         </div>
-
         <div class="card">
           <div class="card-title">Dinero por proyecto (histórico)</div>
           <div class="chart-wrap">
@@ -1260,12 +1390,8 @@
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImduamF1bXBqZXJiYndsa2NneHFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MjQ5ODksImV4cCI6MjEwMzUwMDk4OX0.B6QRJN4gg1NuTmv-RyFBeWQaTmlFUoOYDZlkYaiFUjU";
 
       const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
       let user = null;
 
-      /* ============================================
-         AUTENTICACIÓN
-         ============================================ */
       async function authLogin() {
         const email = document.getElementById("loginEmail").value;
         const password = document.getElementById("loginPassword").value;
@@ -1316,13 +1442,9 @@
         data: { session },
       } = await supabase.auth.getSession();
       if (session) initApp(session.user);
-
       window.authLogin = authLogin;
       window.authSignup = authSignup;
 
-      /* ============================================
-         CACHÉ LOCAL
-         ============================================ */
       let cacheGastos = [],
         cacheHoras = [],
         cacheCartas = [],
@@ -1332,23 +1454,16 @@
         cacheSellos = [],
         cacheProyectos = [];
 
-      /* ============================================
-         FILTRO GLOBAL DE PROYECTO
-         ============================================ */
-      let filtroProyectoId = ""; // "" = todos
+      let filtroProyectoId = "";
 
       function aplicarFiltro(registro) {
         if (!filtroProyectoId) return true;
         return registro.proyecto_id === filtroProyectoId;
       }
-
       function filtrarCache(registros) {
         return registros.filter(aplicarFiltro);
       }
 
-      /* ============================================
-         NAVEGACIÓN
-         ============================================ */
       document.querySelectorAll("nav button").forEach((btn) => {
         btn.addEventListener("click", () => {
           document
@@ -1368,15 +1483,10 @@
         });
       });
 
-      /* ============================================
-         LISTENER DEL FILTRO GLOBAL
-         ============================================ */
       const filtroEl = document.getElementById("filtroProyecto");
       if (filtroEl) {
         filtroEl.addEventListener("change", (e) => {
           filtroProyectoId = e.target.value;
-
-          // Actualizar subtítulo
           const label = document.getElementById("filtroActivoLabel");
           if (filtroProyectoId) {
             const p = proyectoPorId(filtroProyectoId);
@@ -1389,8 +1499,6 @@
             document.body.classList.remove("filtro-activo");
             document.body.style.removeProperty("--filtro-color");
           }
-
-          // Re-renderizar vistas activas
           renderRecientes();
           const vistaActiva = document.querySelector(".view.active")?.id;
           if (vistaActiva === "view-mes") renderMes();
@@ -1400,17 +1508,11 @@
         });
       }
 
-      /* ============================================
-         FECHAS
-         ============================================ */
       const hoy = () => new Date().toISOString().split("T")[0];
       document.getElementById("gastoFecha").value = hoy();
       document.getElementById("horaFecha").value = hoy();
       document.getElementById("ingresoFecha").value = hoy();
 
-      /* ============================================
-         CATÁLOGO DE SELLOS
-         ============================================ */
       const SELLOS = [
         {
           id: "primer_sello",
@@ -1788,14 +1890,10 @@
         },
       ];
 
-      /* ============================================
-         CALCULAR DATOS ACTUALES
-         ============================================ */
       function calcularDatos() {
         const gastos = filtrarCache(cacheGastos);
         const horas = filtrarCache(cacheHoras);
         const ingresos = filtrarCache(cacheIngresos);
-
         const totalGastos = gastos.length;
         const totalHoras = horas.reduce((s, h) => s + Number(h.cantidad), 0);
         const totalGastosMonto = gastos.reduce(
@@ -1803,27 +1901,21 @@
           0,
         );
         const totalCartas = cacheCartas.length;
-
         const totalIngresos = ingresos.length;
         const totalIngresosMonto = ingresos.reduce(
           (s, i) => s + Number(i.monto),
           0,
         );
-
         const usuarios = cacheMetricas?.usuarios || 0;
         const negocios = cacheMetricas?.negocios || 0;
         const mrr = Number(cacheMetricas?.mrr) || 0;
-
         const racha = calcularRacha();
-
         const mes = new Date().toISOString().slice(0, 7);
-
         const proyectosConActividad = new Set();
         [...cacheGastos, ...cacheHoras, ...cacheIngresos].forEach((r) => {
           if (r.proyecto_id) proyectosConActividad.add(r.proyecto_id);
         });
         const proyectosActivos = proyectosConActividad.size;
-
         const proyectosMesSet = new Set();
         [...cacheGastos, ...cacheHoras, ...cacheIngresos]
           .filter((r) => r.fecha && r.fecha.startsWith(mes))
@@ -1831,7 +1923,6 @@
             if (r.proyecto_id) proyectosMesSet.add(r.proyecto_id);
           });
         const proyectosMes = proyectosMesSet.size;
-
         const proyectosConIngresoMesSet = new Set();
         cacheIngresos
           .filter((i) => i.fecha && i.fecha.startsWith(mes))
@@ -1839,7 +1930,6 @@
             if (i.proyecto_id) proyectosConIngresoMesSet.add(i.proyecto_id);
           });
         const proyectosConIngresoMes = proyectosConIngresoMesSet.size;
-
         const gastosMes = cacheGastos
           .filter((g) => g.fecha.startsWith(mes))
           .reduce((s, g) => s + Number(g.monto), 0);
@@ -1847,7 +1937,6 @@
           .filter((i) => i.fecha.startsWith(mes))
           .reduce((s, i) => s + Number(i.monto), 0);
         const balanceMes = ingresosMes - gastosMes;
-
         return {
           totalGastos,
           totalHoras,
@@ -1866,32 +1955,22 @@
         };
       }
 
-      /* ============================================
-         CALCULAR RACHA
-         ============================================ */
       function calcularRacha() {
         const fechas = new Set();
         cacheGastos.forEach((g) => fechas.add(g.fecha));
         cacheHoras.forEach((h) => fechas.add(h.fecha));
-
         if (fechas.size === 0) return 0;
-
         const ordenadas = Array.from(fechas).sort((a, b) => b.localeCompare(a));
-
         const hoyStr = new Date().toISOString().split("T")[0];
         const ayer = new Date(Date.now() - 86400000)
           .toISOString()
           .split("T")[0];
-
         if (ordenadas[0] !== hoyStr && ordenadas[0] !== ayer) return 0;
-
         let racha = 1;
         let actual = new Date(ordenadas[0]);
-
         for (let i = 1; i < ordenadas.length; i++) {
           const anterior = new Date(ordenadas[i]);
           const diffDias = Math.round((actual - anterior) / 86400000);
-
           if (diffDias === 1) {
             racha++;
             actual = anterior;
@@ -1899,55 +1978,39 @@
             break;
           }
         }
-
         return racha;
       }
 
-      /* ============================================
-         VERIFICAR Y DESBLOQUEAR SELLOS
-         ============================================ */
       async function verificarSellos() {
         const datos = calcularDatos();
         const obtenidos = new Set(cacheSellos.map((s) => s.sello_id));
         const nuevos = [];
-
         for (const sello of SELLOS) {
           if (obtenidos.has(sello.id)) continue;
-          if (sello.condicion(datos)) {
-            nuevos.push(sello);
-          }
+          if (sello.condicion(datos)) nuevos.push(sello);
         }
-
         if (nuevos.length === 0) return [];
-
         const inserts = nuevos.map((s) => ({
           user_id: user.id,
           sello_id: s.id,
         }));
-
         const { error } = await supabase.from("sellos").insert(inserts);
         if (error) {
           console.error("Error al guardar sellos:", error.message);
           return [];
         }
-
         const ahora = new Date().toISOString();
         nuevos.forEach((s) => {
           cacheSellos.push({ sello_id: s.id, fecha: ahora });
         });
-
         return nuevos;
       }
 
-      /* ============================================
-         CARGAR SELLOS DESDE SUPABASE
-         ============================================ */
       async function cargarSellos() {
         const { data, error } = await supabase
           .from("sellos")
           .select("*")
           .order("fecha", { ascending: false });
-
         if (error) {
           console.error("Error al cargar sellos:", error.message);
           return;
@@ -1955,16 +2018,12 @@
         cacheSellos = data || [];
       }
 
-      /* ============================================
-         CARGAR PROYECTOS DESDE SUPABASE
-         ============================================ */
       async function cargarProyectos() {
         const { data, error } = await supabase
           .from("proyectos")
           .select("*")
           .eq("activo", true)
           .order("created_at", { ascending: true });
-
         if (error) {
           console.error("Error al cargar proyectos:", error.message);
           return;
@@ -1972,26 +2031,20 @@
         cacheProyectos = data || [];
       }
 
-      /* ============================================
-         POBLAR SELECTORES DE PROYECTO
-         ============================================ */
       function poblarSelectoresProyecto() {
         const opciones = cacheProyectos
           .map((p) => `<option value="${p.id}">${p.nombre}</option>`)
           .join("");
-
         const selectores = [
           "gastoProyecto",
           "horaProyecto",
           "notaProyecto",
           "ingresoProyecto",
         ];
-
         selectores.forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.innerHTML = opciones;
         });
-
         const elBarrio = cacheProyectos.find((p) => p.nombre === "El Barrio");
         if (elBarrio) {
           selectores.forEach((id) => {
@@ -1999,7 +2052,6 @@
             if (el) el.value = elBarrio.id;
           });
         }
-
         const filtro = document.getElementById("filtroProyecto");
         if (filtro) {
           filtro.innerHTML = '<option value="">Todo</option>' + opciones;
@@ -2007,38 +2059,25 @@
         }
       }
 
-      /* ============================================
-         OBTENER PROYECTO POR NOMBRE
-         ============================================ */
       function proyectoPorNombre(nombre) {
         return cacheProyectos.find((p) => p.nombre === nombre);
       }
-
-      /* ============================================
-         OBTENER PROYECTO POR ID
-         ============================================ */
       function proyectoPorId(id) {
         return cacheProyectos.find((p) => p.id === id);
       }
-
       function colorDeProyecto(id) {
         const p = proyectoPorId(id);
-        return p ? p.color : "#5a5749";
+        return p ? p.color : "#5b6b60";
       }
-
       function nombreDeProyecto(id) {
         const p = proyectoPorId(id);
         return p ? p.nombre : "Sin proyecto";
       }
-
       function iconoDeProyecto(id) {
         const p = proyectoPorId(id);
         return p ? p.icono || "·" : "·";
       }
 
-      /* ============================================
-         CARGAR TODO
-         ============================================ */
       async function cargarTodo() {
         const [g, h, c, m, n, i] = await Promise.all([
           supabase
@@ -2069,11 +2108,9 @@
         cacheMetricas = m.data || null;
         cacheNotas = n.data || [];
         cacheIngresos = i.data || [];
-
         await cargarSellos();
         await cargarProyectos();
         poblarSelectoresProyecto();
-
         renderRecientes();
         if (cacheMetricas) {
           document.getElementById("metUsuarios").value = cacheMetricas.usuarios;
@@ -2083,9 +2120,6 @@
         renderActivos();
       }
 
-      /* ============================================
-         GASTOS
-         ============================================ */
       async function addGasto() {
         const fecha = document.getElementById("gastoFecha").value;
         const concepto = document.getElementById("gastoConcepto").value.trim();
@@ -2093,23 +2127,23 @@
         const monto = parseFloat(document.getElementById("gastoMonto").value);
         const recurrente = document.getElementById("gastoRecurrente").value;
         const proyecto_id = document.getElementById("gastoProyecto").value;
-
         if (!fecha || !concepto || isNaN(monto)) {
           alert("Completa fecha, concepto y monto.");
           return;
         }
-
-        const { error } = await supabase.from("gastos").insert([
-          {
-            user_id: user.id,
-            fecha,
-            concepto,
-            categoria,
-            monto,
-            recurrente,
-            proyecto_id: proyecto_id || null,
-          },
-        ]);
+        const { error } = await supabase
+          .from("gastos")
+          .insert([
+            {
+              user_id: user.id,
+              fecha,
+              concepto,
+              categoria,
+              monto,
+              recurrente,
+              proyecto_id: proyecto_id || null,
+            },
+          ]);
         if (error) {
           alert(error.message);
           return;
@@ -2117,17 +2151,11 @@
         document.getElementById("gastoConcepto").value = "";
         document.getElementById("gastoMonto").value = "";
         await cargarTodo();
-
         const nuevos = await verificarSellos();
-        if (nuevos.length > 0) {
-          await ritualSellos(nuevos);
-        }
+        if (nuevos.length > 0) await ritualSellos(nuevos);
       }
       window.addGasto = addGasto;
 
-      /* ============================================
-         HORAS
-         ============================================ */
       async function addHora() {
         const fecha = document.getElementById("horaFecha").value;
         const cantidad = parseFloat(
@@ -2136,22 +2164,22 @@
         const actividad = document.getElementById("horaActividad").value.trim();
         const categoria = document.getElementById("horaCategoria").value;
         const proyecto_id = document.getElementById("horaProyecto").value;
-
         if (!fecha || isNaN(cantidad) || !actividad) {
           alert("Completa fecha, horas y actividad.");
           return;
         }
-
-        const { error } = await supabase.from("horas").insert([
-          {
-            user_id: user.id,
-            fecha,
-            cantidad,
-            actividad,
-            categoria,
-            proyecto_id: proyecto_id || null,
-          },
-        ]);
+        const { error } = await supabase
+          .from("horas")
+          .insert([
+            {
+              user_id: user.id,
+              fecha,
+              cantidad,
+              actividad,
+              categoria,
+              proyecto_id: proyecto_id || null,
+            },
+          ]);
         if (error) {
           alert(error.message);
           return;
@@ -2159,17 +2187,11 @@
         document.getElementById("horaActividad").value = "";
         document.getElementById("horaCantidad").value = "";
         await cargarTodo();
-
         const nuevos = await verificarSellos();
-        if (nuevos.length > 0) {
-          await ritualSellos(nuevos);
-        }
+        if (nuevos.length > 0) await ritualSellos(nuevos);
       }
       window.addHora = addHora;
 
-      /* ============================================
-         INGRESOS
-         ============================================ */
       async function addIngreso() {
         const fecha = document.getElementById("ingresoFecha").value;
         const concepto = document
@@ -2179,23 +2201,23 @@
         const monto = parseFloat(document.getElementById("ingresoMonto").value);
         const recurrente = document.getElementById("ingresoRecurrente").value;
         const proyecto_id = document.getElementById("ingresoProyecto").value;
-
         if (!fecha || !concepto || isNaN(monto)) {
           alert("Completa fecha, concepto y monto.");
           return;
         }
-
-        const { error } = await supabase.from("ingresos").insert([
-          {
-            user_id: user.id,
-            fecha,
-            concepto,
-            categoria,
-            monto,
-            recurrente,
-            proyecto_id: proyecto_id || null,
-          },
-        ]);
+        const { error } = await supabase
+          .from("ingresos")
+          .insert([
+            {
+              user_id: user.id,
+              fecha,
+              concepto,
+              categoria,
+              monto,
+              recurrente,
+              proyecto_id: proyecto_id || null,
+            },
+          ]);
         if (error) {
           alert(error.message);
           return;
@@ -2203,29 +2225,25 @@
         document.getElementById("ingresoConcepto").value = "";
         document.getElementById("ingresoMonto").value = "";
         await cargarTodo();
-
         const nuevos = await verificarSellos();
-        if (nuevos.length > 0) {
-          await ritualSellos(nuevos);
-        }
+        if (nuevos.length > 0) await ritualSellos(nuevos);
       }
       window.addIngreso = addIngreso;
 
-      /* ============================================
-         NOTA
-         ============================================ */
       async function saveNota() {
         const texto = document.getElementById("notaDia").value.trim();
         const proyecto_id = document.getElementById("notaProyecto").value;
         if (!texto) return;
-        const { error } = await supabase.from("notas").insert([
-          {
-            user_id: user.id,
-            fecha: hoy(),
-            texto,
-            proyecto_id: proyecto_id || null,
-          },
-        ]);
+        const { error } = await supabase
+          .from("notas")
+          .insert([
+            {
+              user_id: user.id,
+              fecha: hoy(),
+              texto,
+              proyecto_id: proyecto_id || null,
+            },
+          ]);
         if (error) {
           alert(error.message);
           return;
@@ -2236,39 +2254,41 @@
       }
       window.saveNota = saveNota;
 
-      /* ============================================
-         RECIENTES
-         ============================================ */
       function renderRecientes() {
         const gastos = filtrarCache(cacheGastos);
         const ingresos = filtrarCache(cacheIngresos);
         const horas = filtrarCache(cacheHoras);
-
         const items = [
-          ...gastos.slice(0, 5).map((g) => ({
-            fecha: g.fecha,
-            tipo: "Gasto",
-            detalle: g.concepto,
-            proyecto: g.proyecto_id,
-            valor: "-$" + g.monto,
-            clase: "amount-neg",
-          })),
-          ...ingresos.slice(0, 5).map((i) => ({
-            fecha: i.fecha,
-            tipo: "Ingreso",
-            detalle: i.concepto,
-            proyecto: i.proyecto_id,
-            valor: "+$" + i.monto,
-            clase: "amount-pos",
-          })),
-          ...horas.slice(0, 5).map((h) => ({
-            fecha: h.fecha,
-            tipo: "Horas",
-            detalle: h.actividad,
-            proyecto: h.proyecto_id,
-            valor: h.cantidad + " hrs",
-            clase: "amount",
-          })),
+          ...gastos
+            .slice(0, 5)
+            .map((g) => ({
+              fecha: g.fecha,
+              tipo: "Gasto",
+              detalle: g.concepto,
+              proyecto: g.proyecto_id,
+              valor: "-$" + g.monto,
+              clase: "amount-neg",
+            })),
+          ...ingresos
+            .slice(0, 5)
+            .map((i) => ({
+              fecha: i.fecha,
+              tipo: "Ingreso",
+              detalle: i.concepto,
+              proyecto: i.proyecto_id,
+              valor: "+$" + i.monto,
+              clase: "amount-pos",
+            })),
+          ...horas
+            .slice(0, 5)
+            .map((h) => ({
+              fecha: h.fecha,
+              tipo: "Horas",
+              detalle: h.actividad,
+              proyecto: h.proyecto_id,
+              valor: h.cantidad + " hrs",
+              clase: "amount",
+            })),
         ]
           .sort((a, b) => b.fecha.localeCompare(a.fecha))
           .slice(0, 10);
@@ -2277,24 +2297,16 @@
           .map((i) => {
             const color = colorDeProyecto(i.proyecto);
             const icono = iconoDeProyecto(i.proyecto);
-            return `
-    <tr>
-      <td>${i.fecha}</td>
-      <td>
-        <span style="color: ${color}; margin-right: 0.4rem;">${icono}</span>
-        ${i.tipo}
-      </td>
-      <td>${i.detalle}</td>
-      <td class="${i.clase}">${i.valor}</td>
-    </tr>
-  `;
+            return `<tr>
+            <td>${i.fecha}</td>
+            <td><span style="color:${color}; margin-right:0.4rem;">${icono}</span>${i.tipo}</td>
+            <td>${i.detalle}</td>
+            <td class="${i.clase}">${i.valor}</td>
+          </tr>`;
           })
           .join("");
       }
 
-      /* ============================================
-         MES + GRÁFICAS
-         ============================================ */
       function renderMes() {
         const mes = new Date().toISOString().slice(0, 7);
         const gastos = filtrarCache(cacheGastos).filter((g) =>
@@ -2306,13 +2318,11 @@
         const ingresos = filtrarCache(cacheIngresos).filter((i) =>
           i.fecha.startsWith(mes),
         );
-
         const totalGasto = gastos.reduce((s, g) => s + Number(g.monto), 0);
         const totalHoras = horas.reduce((s, h) => s + Number(h.cantidad), 0);
         const totalIngreso = ingresos.reduce((s, i) => s + Number(i.monto), 0);
         const utilidad = totalIngreso - totalGasto;
         const valorTiempo = totalHoras * 150;
-
         document.getElementById("mGasto").textContent =
           "$" + totalGasto.toFixed(0);
         document.getElementById("mHoras").innerHTML =
@@ -2325,14 +2335,13 @@
           "$" + valorTiempo.toFixed(0);
         document.getElementById("mInversion").textContent =
           "$" + (totalGasto + valorTiempo).toFixed(0);
-
         const utilidadEl = document.getElementById("mUtilidad");
         utilidadEl.style.color =
           utilidad >= 0 ? "var(--jade)" : "var(--danger)";
 
-        dibujarLineas("chartGastos", gastos, "monto", mes, "#c9a961");
-        dibujarLineas("chartHoras", horas, "cantidad", mes, "#6b8e6b");
-        dibujarLineas("chartIngresos", ingresos, "monto", mes, "#6b8e6b");
+        dibujarLineas("chartGastos", gastos, "monto", mes, "#ea580c");
+        dibujarLineas("chartHoras", horas, "cantidad", mes, "#16a34a");
+        dibujarLineas("chartIngresos", ingresos, "monto", mes, "#16a34a");
 
         const catGasto = {};
         gastos.forEach((g) => {
@@ -2373,7 +2382,6 @@
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         ctx.scale(dpr, dpr);
-
         const diasMes = new Date(
           new Date().getFullYear(),
           new Date().getMonth() + 1,
@@ -2384,16 +2392,13 @@
           const dia = parseInt(d.fecha.split("-")[2]) - 1;
           porDia[dia] += Number(d[campo]);
         });
-
         const max = Math.max(...porDia, 1);
         const padX = 30,
           padY = 20;
         const graphW = w - padX * 2,
           graphH = h - padY * 2;
-
         ctx.clearRect(0, 0, w, h);
-
-        ctx.strokeStyle = "#2a2a24";
+        ctx.strokeStyle = "rgba(20,83,45,0.10)";
         ctx.lineWidth = 1;
         for (let i = 0; i <= 4; i++) {
           const y = padY + (graphH / 4) * i;
@@ -2402,9 +2407,9 @@
           ctx.lineTo(w - padX, y);
           ctx.stroke();
         }
-
         ctx.strokeStyle = color;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 2.5;
+        ctx.lineJoin = "round";
         ctx.beginPath();
         porDia.forEach((v, i) => {
           const x = padX + (graphW / (diasMes - 1)) * i;
@@ -2412,19 +2417,17 @@
           i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
         });
         ctx.stroke();
-
         ctx.fillStyle = color;
         porDia.forEach((v, i) => {
           if (v === 0) return;
           const x = padX + (graphW / (diasMes - 1)) * i;
           const y = padY + graphH - (v / max) * graphH;
           ctx.beginPath();
-          ctx.arc(x, y, 2, 0, Math.PI * 2);
+          ctx.arc(x, y, 3, 0, Math.PI * 2);
           ctx.fill();
         });
-
-        ctx.fillStyle = "#5a5749";
-        ctx.font = "10px monospace";
+        ctx.fillStyle = "#5b6b60";
+        ctx.font = "11px sans-serif";
         ctx.fillText(max.toFixed(0), 5, padY + 4);
         ctx.fillText("0", 5, padY + graphH + 4);
       }
@@ -2438,32 +2441,27 @@
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         ctx.scale(dpr, dpr);
-
         const entries = Object.entries(datos).sort((a, b) => b[1] - a[1]);
         const total = entries.reduce((s, [, v]) => s + v, 0);
-
         ctx.clearRect(0, 0, w, h);
-
         if (total === 0) {
-          ctx.fillStyle = "#5a5749";
-          ctx.font = "12px monospace";
+          ctx.fillStyle = "#5b6b60";
+          ctx.font = "13px sans-serif";
           ctx.fillText("Sin datos este mes.", 20, h / 2);
           return;
         }
-
         const colores = [
-          "#c9a961",
-          "#6b8e6b",
-          "#a85a4a",
-          "#8a7544",
-          "#5a5749",
-          "#d4d0c4",
+          "#16a34a",
+          "#ea580c",
+          "#0369a1",
+          "#65a30d",
+          "#0d9488",
+          "#ca8a04",
         ];
         const cx = h / 2,
           cy = h / 2,
           r = h / 2 - 10;
         let angulo = -Math.PI / 2;
-
         entries.forEach(([cat, val], i) => {
           const slice = (val / total) * Math.PI * 2;
           ctx.beginPath();
@@ -2474,16 +2472,15 @@
           ctx.fill();
           angulo += slice;
         });
-
-        ctx.font = "11px monospace";
+        ctx.font = "12px sans-serif";
         entries.forEach(([cat, val], i) => {
-          const y = 20 + i * 18;
+          const y = 20 + i * 20;
           ctx.fillStyle = colores[i % colores.length];
-          ctx.fillRect(h + 20, y - 8, 10, 10);
-          ctx.fillStyle = "#d4d0c4";
+          ctx.fillRect(h + 20, y - 9, 11, 11);
+          ctx.fillStyle = "#14261a";
           ctx.fillText(
             `${cat}: $${val.toFixed(0)} (${((val / total) * 100).toFixed(0)}%)`,
-            h + 38,
+            h + 40,
             y,
           );
         });
@@ -2498,28 +2495,22 @@
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         ctx.scale(dpr, dpr);
-
         const entries = Object.entries(datos).sort((a, b) => b[1] - a[1]);
         const total = entries.reduce((s, [, v]) => s + v, 0);
-
         ctx.clearRect(0, 0, w, h);
-
         if (total === 0) {
-          ctx.fillStyle = "#5a5749";
-          ctx.font = "12px monospace";
+          ctx.fillStyle = "#5b6b60";
+          ctx.font = "13px sans-serif";
           ctx.fillText("Sin datos este mes.", 20, h / 2);
           return;
         }
-
         const cx = h / 2,
           cy = h / 2,
           r = h / 2 - 10;
         let angulo = -Math.PI / 2;
-
-        entries.forEach(([nombre, val], i) => {
+        entries.forEach(([nombre, val]) => {
           const proyecto = cacheProyectos.find((p) => p.nombre === nombre);
-          const color = proyecto ? proyecto.color : "#5a5749";
-
+          const color = proyecto ? proyecto.color : "#5b6b60";
           const slice = (val / total) * Math.PI * 2;
           ctx.beginPath();
           ctx.moveTo(cx, cy);
@@ -2529,27 +2520,22 @@
           ctx.fill();
           angulo += slice;
         });
-
-        ctx.font = "11px monospace";
+        ctx.font = "12px sans-serif";
         entries.forEach(([nombre, val], i) => {
           const proyecto = cacheProyectos.find((p) => p.nombre === nombre);
-          const color = proyecto ? proyecto.color : "#5a5749";
-
-          const y = 20 + i * 18;
+          const color = proyecto ? proyecto.color : "#5b6b60";
+          const y = 20 + i * 20;
           ctx.fillStyle = color;
-          ctx.fillRect(h + 20, y - 8, 10, 10);
-          ctx.fillStyle = "#d4d0c4";
+          ctx.fillRect(h + 20, y - 9, 11, 11);
+          ctx.fillStyle = "#14261a";
           ctx.fillText(
             `${nombre}: ${val.toFixed(1)} hrs (${((val / total) * 100).toFixed(0)}%)`,
-            h + 38,
+            h + 40,
             y,
           );
         });
       }
 
-      /* ============================================
-         CARTAS
-         ============================================ */
       async function saveCarta() {
         const texto = document.getElementById("cartaTexto").value.trim();
         if (!texto) return;
@@ -2562,12 +2548,8 @@
         }
         document.getElementById("cartaTexto").value = "";
         await cargarTodo();
-
         const nuevos = await verificarSellos();
-        if (nuevos.length > 0) {
-          await ritualSellos(nuevos);
-        }
-
+        if (nuevos.length > 0) await ritualSellos(nuevos);
         ritual(
           "Carta sellada",
           "Tu mensaje ha sido enviado al conde del futuro.",
@@ -2580,19 +2562,16 @@
           cacheCartas
             .map(
               (c) => `
-    <div class="letter">
-      <div class="letter-date">${c.fecha}</div>
-      <div>${c.texto.replace(/\n/g, "<br>")}</div>
-    </div>
-  `,
+          <div class="letter">
+            <div class="letter-date">${c.fecha}</div>
+            <div>${c.texto.replace(/\n/g, "<br>")}</div>
+          </div>
+        `,
             )
             .join("") ||
           '<div class="card">Aún no has sellado ninguna carta.</div>';
       }
 
-      /* ============================================
-         MÉTRICAS
-         ============================================ */
       async function saveMetricas() {
         const payload = {
           user_id: user.id,
@@ -2610,12 +2589,8 @@
         }
         cacheMetricas = payload;
         renderActivos();
-
         const nuevos = await verificarSellos();
-        if (nuevos.length > 0) {
-          await ritualSellos(nuevos);
-        }
-
+        if (nuevos.length > 0) await ritualSellos(nuevos);
         ritual(
           "Métricas actualizadas",
           "El estado del patrimonio ha sido registrado.",
@@ -2626,16 +2601,13 @@
       function renderActivos() {
         const m = cacheMetricas || {};
         document.getElementById("tablaActivos").innerHTML = `
-    <tr><td>El Barrio</td><td>${m.usuarios || 0} usuarios · ${m.negocios || 0} negocios · MRR $${m.mrr || 0}</td></tr>
-    <tr><td>Portafolio jr/</td><td>—</td></tr>
-    <tr><td>Proyecto Mimi</td><td>—</td></tr>
-    <tr><td>Retreat</td><td>—</td></tr>
-  `;
+          <tr><td>El Barrio</td><td>${m.usuarios || 0} usuarios · ${m.negocios || 0} negocios · MRR $${m.mrr || 0}</td></tr>
+          <tr><td>Portafolio jr/</td><td>—</td></tr>
+          <tr><td>Proyecto Mimi</td><td>—</td></tr>
+          <tr><td>Retreat</td><td>—</td></tr>
+        `;
       }
 
-      /* ============================================
-         PLAN
-         ============================================ */
       const PLAN = [
         [
           "Año 1 · Tracción",
@@ -2662,15 +2634,11 @@
       ];
       document.getElementById("planList").innerHTML = PLAN.map(
         ([t, d]) => `
-  <div class="phase"><div class="phase-title">${t}</div><div class="phase-desc">${d}</div></div>
-`,
+        <div class="phase"><div class="phase-title">${t}</div><div class="phase-desc">${d}</div></div>
+      `,
       ).join("");
 
-      /* ============================================
-         MODO CONDE
-         ============================================ */
       let modoConde = localStorage.getItem("modoConde") === "on";
-
       function toggleRitual() {
         modoConde = !modoConde;
         localStorage.setItem("modoConde", modoConde ? "on" : "off");
@@ -2679,13 +2647,9 @@
           .classList.toggle("on", modoConde);
         document.body.classList.toggle("ritual", modoConde);
       }
-
       document.getElementById("ritualToggle").classList.toggle("on", modoConde);
       document.body.classList.toggle("ritual", modoConde);
 
-      /* ============================================
-         RITUAL (mensajes simples)
-         ============================================ */
       function ritual(titulo, texto, sub = "") {
         if (!modoConde) return;
         const overlay = document.getElementById("ritualOverlay");
@@ -2697,12 +2661,8 @@
         setTimeout(() => overlay.classList.remove("active"), 2200);
       }
 
-      /* ============================================
-         RITUAL DE SELLO (con icono y secuencia)
-         ============================================ */
       async function ritualSellos(nuevos) {
         if (nuevos.length === 0) return;
-
         if (!modoConde) {
           console.log(
             "Sellos desbloqueados:",
@@ -2710,49 +2670,36 @@
           );
           return;
         }
-
         const overlay = document.getElementById("ritualOverlay");
         const titleEl = document.getElementById("ritualTitle");
         const textEl = document.getElementById("ritualText");
         const subEl = document.getElementById("ritualSub");
         const sealEl = document.getElementById("ritualSeal");
-
         for (const sello of nuevos) {
           titleEl.textContent = "Sello desbloqueado";
           textEl.textContent = sello.mensaje;
           subEl.textContent = `${sello.categoria} · ${sello.nombre}`;
           sealEl.textContent = sello.icono;
-
           overlay.classList.add("active");
-
           await new Promise((resolve) => setTimeout(resolve, 2800));
-
           overlay.classList.remove("active");
-
           await new Promise((resolve) => setTimeout(resolve, 400));
         }
-
         sealEl.textContent = "§";
         subEl.textContent = "";
       }
-
       window.toggleRitual = toggleRitual;
 
-      /* ============================================
-         RENDER SALÓN DE SELLOS
-         ============================================ */
       function renderSellos() {
         const datos = calcularDatos();
         const obtenidos = new Set(cacheSellos.map((s) => s.sello_id));
         const mapaFechas = new Map(
           cacheSellos.map((s) => [s.sello_id, s.fecha]),
         );
-
         const total = SELLOS.length;
         const obtenidosCount = cacheSellos.length;
         const porcentaje =
           total > 0 ? Math.round((obtenidosCount / total) * 100) : 0;
-
         document.getElementById("sellosObtenidos").textContent = obtenidosCount;
         document.getElementById("sellosTotales").textContent = total;
         document.getElementById("sellosProgreso").innerHTML =
@@ -2767,67 +2714,57 @@
         const gridObtenidosVida = document.getElementById(
           "sellosGridObtenidosVida",
         );
-        if (gridObtenidosVida) {
+        if (gridObtenidosVida)
           gridObtenidosVida.innerHTML = renderSellosGrid(
             obtenidosVida,
             mapaFechas,
             "obtenido",
           );
-        }
 
         const obtenidosBarrio = sellosBarrio.filter((s) => obtenidos.has(s.id));
         const gridObtenidosBarrio = document.getElementById(
           "sellosGridObtenidos",
         );
-        if (gridObtenidosBarrio) {
+        if (gridObtenidosBarrio)
           gridObtenidosBarrio.innerHTML = renderSellosGrid(
             obtenidosBarrio,
             mapaFechas,
             "obtenido",
           );
-        }
 
         const pendientesVida = sellosVida
           .filter((s) => !obtenidos.has(s.id))
           .map((s) => ({ ...s, progreso: progresoSello(s, datos) }))
           .sort((a, b) => b.progreso - a.progreso)
           .slice(0, 6);
-
         const gridPendientesVida = document.getElementById(
           "sellosGridPendientesVida",
         );
-        if (gridPendientesVida) {
+        if (gridPendientesVida)
           gridPendientesVida.innerHTML = renderSellosGrid(
             pendientesVida,
             mapaFechas,
             "pendiente",
           );
-        }
 
         const pendientesBarrio = sellosBarrio
           .filter((s) => !obtenidos.has(s.id))
           .map((s) => ({ ...s, progreso: progresoSello(s, datos) }))
           .sort((a, b) => b.progreso - a.progreso)
           .slice(0, 6);
-
         const gridPendientesBarrio = document.getElementById(
           "sellosGridPendientes",
         );
-        if (gridPendientesBarrio) {
+        if (gridPendientesBarrio)
           gridPendientesBarrio.innerHTML = renderSellosGrid(
             pendientesBarrio,
             mapaFechas,
             "pendiente",
           );
-        }
       }
 
-      /* ============================================
-         RENDER BALANCE
-         ============================================ */
       function renderBalance() {
         const mes = new Date().toISOString().slice(0, 7);
-
         const ingresosMes = filtrarCache(cacheIngresos).filter((i) =>
           i.fecha.startsWith(mes),
         );
@@ -2837,7 +2774,6 @@
         const horasMes = filtrarCache(cacheHoras).filter((h) =>
           h.fecha.startsWith(mes),
         );
-
         const totalIngresos = ingresosMes.reduce(
           (s, i) => s + Number(i.monto),
           0,
@@ -2845,7 +2781,6 @@
         const totalGastos = gastosMes.reduce((s, g) => s + Number(g.monto), 0);
         const totalHoras = horasMes.reduce((s, h) => s + Number(h.cantidad), 0);
         const utilidad = totalIngresos - totalGastos;
-
         document.getElementById("balIngresos").textContent =
           "$" + totalIngresos.toFixed(0);
         document.getElementById("balGastos").textContent =
@@ -2857,8 +2792,7 @@
         document.getElementById("balHoras").innerHTML =
           totalHoras.toFixed(1) + '<span class="metric-unit">hrs</span>';
 
-        const proyectos = cacheProyectos;
-        const filas = proyectos
+        const filas = cacheProyectos
           .map((p) => {
             const horasP = horasMes
               .filter((h) => h.proyecto_id === p.id)
@@ -2870,26 +2804,16 @@
               .filter((g) => g.proyecto_id === p.id)
               .reduce((s, g) => s + Number(g.monto), 0);
             const utilidadP = ingresosP - gastosP;
-
             if (horasP === 0 && ingresosP === 0 && gastosP === 0) return "";
-
-            return `
-      <tr>
-        <td>
-          <span style="color: ${p.color}; margin-right: 0.4rem;">${p.icono || "·"}</span>
-          ${p.nombre}
-        </td>
-        <td>${horasP.toFixed(1)}</td>
-        <td class="amount-pos">$${ingresosP.toFixed(0)}</td>
-        <td class="amount-neg">$${gastosP.toFixed(0)}</td>
-        <td class="${utilidadP >= 0 ? "amount-pos" : "amount-neg"}">
-          ${utilidadP >= 0 ? "$" : "-$"}${Math.abs(utilidadP).toFixed(0)}
-        </td>
-      </tr>
-    `;
+            return `<tr>
+            <td><span style="color:${p.color}; margin-right:0.4rem;">${p.icono || "·"}</span>${p.nombre}</td>
+            <td>${horasP.toFixed(1)}</td>
+            <td class="amount-pos">$${ingresosP.toFixed(0)}</td>
+            <td class="amount-neg">$${gastosP.toFixed(0)}</td>
+            <td class="${utilidadP >= 0 ? "amount-pos" : "amount-neg"}">${utilidadP >= 0 ? "$" : "-$"}${Math.abs(utilidadP).toFixed(0)}</td>
+          </tr>`;
           })
           .join("");
-
         document.getElementById("tablaBalance").innerHTML =
           filas || '<tr><td colspan="5">Sin datos este mes.</td></tr>';
 
@@ -2915,17 +2839,12 @@
         dibujarPastelConColores("chartBalanceDinero", dineroPorProyecto);
       }
 
-      /* ============================================
-         RENDER DE UNA GRILLA DE SELLOS
-         ============================================ */
       function renderSellosGrid(lista, mapaFechas, tipo) {
         if (lista.length === 0) {
-          if (tipo === "obtenido") {
+          if (tipo === "obtenido")
             return '<div class="sello-vacio">Aún no has desbloqueado ningún sello en este grupo.</div>';
-          }
           return '<div class="sello-vacio">No hay sellos pendientes en este grupo.</div>';
         }
-
         return lista
           .map((s) => {
             if (tipo === "obtenido") {
@@ -2937,43 +2856,33 @@
                     year: "numeric",
                   })
                 : "";
-              return `
-      <div class="sello obtenido" title="${s.descripcion}">
-        <div class="sello-icono">${s.icono}</div>
-        <div class="sello-nombre">${s.nombre}</div>
-        <div class="sello-categoria">${s.categoria}</div>
-        <div class="sello-desc">${s.descripcion}</div>
-        <div class="sello-fecha">${fechaStr}</div>
-      </div>
-    `;
+              return `<div class="sello obtenido" title="${s.descripcion}">
+              <div class="sello-icono">${s.icono}</div>
+              <div class="sello-nombre">${s.nombre}</div>
+              <div class="sello-categoria">${s.categoria}</div>
+              <div class="sello-desc">${s.descripcion}</div>
+              <div class="sello-fecha">${fechaStr}</div>
+            </div>`;
             } else {
               const progreso = Math.round(s.progreso);
-              return `
-      <div class="sello pendiente" title="${s.descripcion}">
-        <div class="sello-icono">${s.icono}</div>
-        <div class="sello-nombre">${s.nombre}</div>
-        <div class="sello-categoria">${s.categoria}</div>
-        <div class="sello-desc">${s.descripcion}</div>
-        <div class="sello-progreso">
-          <div class="sello-progreso-barra">
-            <div class="sello-progreso-fill" style="width: ${progreso}%"></div>
-          </div>
-          <div class="sello-progreso-texto">${progreso}%</div>
-        </div>
-      </div>
-    `;
+              return `<div class="sello pendiente" title="${s.descripcion}">
+              <div class="sello-icono">${s.icono}</div>
+              <div class="sello-nombre">${s.nombre}</div>
+              <div class="sello-categoria">${s.categoria}</div>
+              <div class="sello-desc">${s.descripcion}</div>
+              <div class="sello-progreso">
+                <div class="sello-progreso-barra"><div class="sello-progreso-fill" style="width:${progreso}%"></div></div>
+                <div class="sello-progreso-texto">${progreso}%</div>
+              </div>
+            </div>`;
             }
           })
           .join("");
       }
 
-      /* ============================================
-         PROGRESO HACIA UN SELLO
-         ============================================ */
       function progresoSello(sello, datos) {
         const id = sello.id;
         const pct = (actual, meta) => Math.min(100, (actual / meta) * 100);
-
         if (id === "primer_sello") {
           const g = datos.totalGastos >= 1 ? 50 : 0;
           const h = datos.totalHoras >= 1 ? 50 : 0;
@@ -2983,28 +2892,23 @@
         if (id === "mes_de_gobierno") return pct(datos.racha, 30);
         if (id === "trimestre_de_hierro") return pct(datos.racha, 90);
         if (id === "ano_del_conde") return pct(datos.racha, 365);
-
         if (id === "primer_peso") return pct(datos.totalGastosMonto, 1);
         if (id === "mil_pesos") return pct(datos.totalGastosMonto, 1000);
         if (id === "diez_mil") return pct(datos.totalGastosMonto, 10000);
         if (id === "cien_mil") return pct(datos.totalGastosMonto, 100000);
-
         if (id === "primera_hora") return pct(datos.totalHoras, 1);
         if (id === "cien_horas") return pct(datos.totalHoras, 100);
         if (id === "mil_horas") return pct(datos.totalHoras, 1000);
         if (id === "diez_mil_horas") return pct(datos.totalHoras, 10000);
-
         if (id === "primera_carta") return pct(datos.totalCartas, 1);
         if (id === "tres_cartas") return pct(datos.totalCartas, 3);
         if (id === "doce_cartas") return pct(datos.totalCartas, 12);
-
         if (id === "primeros_50") return pct(datos.usuarios, 50);
         if (id === "primeros_100") return pct(datos.usuarios, 100);
         if (id === "primer_negocio") return pct(datos.negocios, 1);
         if (id === "diez_negocios") return pct(datos.negocios, 10);
         if (id === "mrr_de_mil") return pct(datos.mrr, 1000);
         if (id === "mrr_de_diez_mil") return pct(datos.mrr, 10000);
-
         if (id === "primer_ingreso") return pct(datos.totalIngresos, 1);
         if (id === "mil_ingresos") return pct(datos.totalIngresosMonto, 1000);
         if (id === "diez_mil_ingresos")
@@ -3015,10 +2919,11 @@
           if (datos.totalIngresosMonto < 1 || datos.totalGastosMonto < 1)
             return 0;
           if (datos.balanceMes >= 0) return 100;
-          const ratio = datos.totalIngresosMonto / datos.totalGastosMonto;
-          return Math.min(99, ratio * 100);
+          return Math.min(
+            99,
+            (datos.totalIngresosMonto / datos.totalGastosMonto) * 100,
+          );
         }
-
         if (id === "vida_primer_paso") {
           const total =
             datos.totalGastos + datos.totalHoras + datos.totalIngresos;
@@ -3037,32 +2942,28 @@
           if (datos.totalIngresosMonto < 1 || datos.totalGastosMonto < 1)
             return 0;
           if (datos.balanceMes >= 0) return 100;
-          const ratio = datos.totalIngresosMonto / datos.totalGastosMonto;
-          return Math.min(99, ratio * 100);
+          return Math.min(
+            99,
+            (datos.totalIngresosMonto / datos.totalGastosMonto) * 100,
+          );
         }
         if (id === "vida_diversificacion_ingresos")
           return pct(datos.proyectosConIngresoMes, 3);
-
         return 0;
       }
 
-      /* ============================================
-         DEBUG: EXPOSICIÓN GLOBAL
-         ============================================ */
       window.resetSellos = async () => {
         await supabase.from("sellos").delete().eq("user_id", user.id);
         await cargarTodo();
         const nuevos = await verificarSellos();
         await ritualSellos(nuevos);
       };
-
       window.cargarTodo = cargarTodo;
       window.verificarSellos = verificarSellos;
       window.ritualSellos = ritualSellos;
     </script>
-    
-  
-  <script src="/common/consentimiento.js?v=20261106-3" defer></script>
-  <script src="/js/metricas-trafico.js?v=20261106-4" defer></script>
-</body>
+
+    <script src="/common/consentimiento.js?v=20261106-3" defer></script>
+    <script src="/js/metricas-trafico.js?v=20261106-4" defer></script>
+  </body>
 </html>
