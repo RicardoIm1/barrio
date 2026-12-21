@@ -37,7 +37,7 @@
         <div class="header-acciones" id="header-acciones">
             <div class="user-area" id="user-area" style="display:none;">
                 <span class="user-name" id="user-name"></span>
-                <a href="#" id="cerrar-sesion" class="btn-logout" aria-label="Cerrar sesión" title="Cerrar sesión">↪ <span class="btn-text">Cerrar sesión</span></a>
+                <a href="#" id="cerrar-sesion" class="btn-logout" aria-label="Cerrar sesión" title="Cerrar sesión"><span class="btn-text">Cerrar Sesión</span></a>
             </div>
             <a href="/login.html" id="login-link" class="btn-login">🔑 <span class="btn-text">Iniciar sesión</span></a>
             <nav class="header-menu-links" aria-label="Información de El Barrio">
@@ -194,8 +194,8 @@
                         let nombreCorto = nombreMostrar;
                         if (ancho <= 340) nombreCorto = partesNombre[0] || 'Usuario';
                         else if (ancho <= 420 && partesNombre.length > 1) nombreCorto = partesNombre[0] + ' ' + partesNombre[1].charAt(0) + '.';
-                        menuUserLabel.textContent = nombreCorto;
-                        menuUserLabel.title = nombreMostrar;
+                        menuUserLabel.textContent = `Panel de ${nombreCorto}`;
+                        menuUserLabel.title = `Panel de ${nombreMostrar}`;
                     };
                     menuToggle.classList.add('has-auth-user');
                     actualizarNombreMenu();
@@ -205,9 +205,9 @@
                     }
                 }
                 if (userNameSpan) {
-                    userNameSpan.textContent = `👋 ${nombreMostrar}`;
+                    userNameSpan.textContent = `Panel de ${nombreMostrar}`;
                     userNameSpan.classList.add('admin-link');
-                    userNameSpan.title = 'Abrir panel de administración';
+                    userNameSpan.title = `Abrir panel de administración de ${nombreMostrar}`;
                     userNameSpan.setAttribute('role', 'link');
                     userNameSpan.setAttribute('tabindex', '0');
                     userNameSpan.onclick = function (e) { e.preventDefault(); e.stopPropagation(); window.location.href = '/admin.html'; };
