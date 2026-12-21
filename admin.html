@@ -2612,11 +2612,22 @@
                 background:linear-gradient(180deg,rgba(27,43,56,.02) 20%,rgba(27,43,56,.78) 100%)!important;
                 text-align:left!important;
             }
-            #tab-usuarios .usuario-monograma {
-                position:absolute; inset:0; display:grid; place-items:center;
-                color:rgba(44,62,80,.22); font-size:clamp(38px,10vw,58px);
-                line-height:1; font-weight:750; letter-spacing:-.08em;
-                user-select:none; pointer-events:none;
+            #tab-usuarios .tabla-admin tbody tr td:nth-child(2) .usuario-monograma {
+                position:absolute!important;
+                top:15px!important; left:50%!important; right:auto!important; bottom:auto!important;
+                transform:translateX(-50%)!important;
+                display:grid!important; place-items:center!important;
+                width:76px!important; height:76px!important;
+                border:3px solid rgba(255,255,255,.88)!important;
+                border-radius:24px!important;
+                background:linear-gradient(145deg,#f5b042 0%,#e67e22 100%)!important;
+                color:#243746!important;
+                font-size:31px!important; line-height:1!important;
+                font-weight:850!important; letter-spacing:-.07em!important;
+                text-shadow:0 1px 0 rgba(255,255,255,.18);
+                box-shadow:0 9px 22px rgba(25,43,58,.24),0 0 0 5px rgba(255,255,255,.14)!important;
+                opacity:1!important; visibility:visible!important;
+                user-select:none; pointer-events:none; z-index:2!important;
             }
             #tab-usuarios .usuario-card-nombre {
                 position:relative; z-index:1; display:block;
