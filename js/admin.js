@@ -1000,11 +1000,15 @@ function actualizarFilaAvisoAdmin(aviso) {
 
   console.log(`✅ Acceso concedido como: ${usuario.rol} - ${usuario.email}`);
 
+  const etiquetaPublicaciones = document.querySelector('#admin-tabs [data-tab="lista"] .filtro-label');
+  const tabUsuarios = document.getElementById("tab-usuarios-btn");
+
   if (usuario.rol === "admin") {
-    const tabUsuarios = document.getElementById("tab-usuarios-btn");
-    if (tabUsuarios) tabUsuarios.style.display = "block";
+    if (tabUsuarios) tabUsuarios.style.display = "inline-flex";
+    if (etiquetaPublicaciones) etiquetaPublicaciones.textContent = "Publicaciones";
     console.log("👥 Pestaña de usuarios visible para admin");
   } else {
+    if (etiquetaPublicaciones) etiquetaPublicaciones.textContent = "Mis Publicaciones";
     console.log("👤 Usuario normal: solo verá sus propios avisos");
   }
 })();
