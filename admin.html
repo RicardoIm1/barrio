@@ -2166,8 +2166,8 @@
         .eb-admin-modal-head {
             position:relative; isolation:isolate; overflow:hidden;
             display:flex; align-items:center; justify-content:space-between; gap:12px;
-            min-height:72px; margin:0 0 14px!important; padding:15px 18px!important;
-            border:0!important; border-radius:14px 14px 10px 10px;
+            min-height:76px; margin:0 0 14px!important; padding:17px 20px!important;
+            border:0!important; border-radius:0;
             background:linear-gradient(180deg,#101b33 0%,#1d3152 62%,#405a78 100%);
             color:#fff; box-sizing:border-box;
             transition:background 1600ms cubic-bezier(.22,.61,.36,1);
@@ -2181,11 +2181,12 @@
             background-image:radial-gradient(circle at 8% 24%,#fff 0 1px,transparent 1.7px),radial-gradient(circle at 17% 68%,#dceaff 0 1px,transparent 1.8px),radial-gradient(circle at 29% 31%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 43% 73%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 54% 22%,#dceaff 0 1px,transparent 1.8px),radial-gradient(circle at 68% 52%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 78% 19%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 91% 65%,#dceaff 0 1px,transparent 1.8px);
         }
         .eb-admin-modal-head:after {
-            inset:auto -8% -28px -8%; height:65px; opacity:.25;
-            background:radial-gradient(ellipse at 16% 65%,#d9e4ef 0 13%,transparent 14%),radial-gradient(ellipse at 25% 50%,#d9e4ef 0 17%,transparent 18%),radial-gradient(ellipse at 71% 62%,#d9e4ef 0 16%,transparent 17%),radial-gradient(ellipse at 91% 70%,#d9e4ef 0 14%,transparent 15%);
+            inset:auto -8% -28px -8%; height:76px; opacity:.25;
+            background:radial-gradient(ellipse at 16% 65%,#d9e4ef 0 13%,transparent 14%),radial-gradient(ellipse at 25% 50%,#d9e4ef 0 17%,transparent 18%),radial-gradient(ellipse at 35% 70%,#d9e4ef 0 14%,transparent 15%),radial-gradient(ellipse at 71% 62%,#d9e4ef 0 16%,transparent 17%),radial-gradient(ellipse at 82% 48%,#d9e4ef 0 18%,transparent 19%),radial-gradient(ellipse at 91% 70%,#d9e4ef 0 14%,transparent 15%);
             filter:blur(2px);
         }
         .eb-admin-modal-head>* {position:relative;z-index:1}
+        .eb-admin-modal-head h2,.eb-admin-modal-subtitle {text-shadow:0 1px 3px rgba(10,25,40,.42)}
         .eb-admin-modal-head-copy {min-width:0;flex:1}
         .eb-admin-modal-head h2 {margin:0!important;color:#fff!important;font-size:1.12rem!important;font-weight:750;letter-spacing:-.02em}
         .eb-admin-modal-subtitle {display:block;margin-top:4px;color:rgba(239,245,249,.82);font-size:.75rem;letter-spacing:.2px}
