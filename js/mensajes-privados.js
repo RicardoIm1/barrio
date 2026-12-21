@@ -96,6 +96,18 @@
       .eb-chat-head-copy{min-width:0;flex:1}
       .eb-chat-head strong{display:block;font-size:15px;font-weight:700;letter-spacing:.1px}
       .eb-chat-head small{display:block;margin-top:4px;color:rgba(239,245,249,.76);font-size:11px;letter-spacing:.2px}
+      /* Contraste adaptativo del encabezado según la luz del cielo */
+      .eb-chat-head strong,.eb-chat-head small{text-shadow:0 1px 3px rgba(10,25,40,.42)}
+      .eb-chat-modal[data-cielo="dia"] .eb-chat-head{color:#173247}
+      .eb-chat-modal[data-cielo="dia"] .eb-chat-head strong{color:#173247;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+      .eb-chat-modal[data-cielo="dia"] .eb-chat-head small{color:#29485d;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+      .eb-chat-modal[data-cielo="dia"] .eb-chat-close{border-color:rgba(23,50,71,.35);background:rgba(255,255,255,.48);color:#173247}
+      .eb-chat-modal[data-cielo="dia"] .eb-chat-close:hover{background:rgba(255,255,255,.78);border-color:rgba(23,50,71,.58)}
+      .eb-chat-modal[data-cielo="dia"] .eb-chat-back{border-color:rgba(23,50,71,.32);background:rgba(255,255,255,.48);color:#173247}
+      .eb-chat-modal[data-cielo="amanecer"] .eb-chat-head small,.eb-chat-modal[data-cielo="atardecer"] .eb-chat-head small{color:#fff;text-shadow:0 1px 2px rgba(12,25,43,.9),0 0 5px rgba(12,25,43,.65)}
+      .eb-chat-modal[data-cielo="amanecer"] .eb-chat-head strong,.eb-chat-modal[data-cielo="atardecer"] .eb-chat-head strong{text-shadow:0 1px 3px rgba(12,25,43,.75)}
+      .eb-chat-modal[data-cielo="amanecer"] .eb-chat-back,.eb-chat-modal[data-cielo="atardecer"] .eb-chat-back{border-color:rgba(255,255,255,.42);background:rgba(20,35,55,.42);color:#fff}
+
       .eb-chat-close{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
       .eb-chat-close:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.48);transform:rotate(90deg)}
       .eb-chat-back{padding:7px 10px;border:1px solid rgba(245,176,66,.35);border-radius:999px;background:rgba(245,176,66,.10);color:#f5c36f;font-size:12px;font-weight:700;cursor:pointer}
