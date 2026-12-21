@@ -1685,15 +1685,16 @@
     <!-- MODAL EDITAR - PONER ESTO ANTES DE CUALQUIER SCRIPT QUE LO USE -->
     <div id="modal-editar"
         style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; padding: 16px; max-height: 80vh; margin: 6rem 0 4rem 0;">
-        <div
+        <div class="eb-admin-modal-panel"
             style="background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%); width: 100%; max-width: 650px; border-radius: 32px; padding: 24px 20px; max-height: 85vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);">
 
-            <div
-                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #eef2ff; padding-bottom: 16px;">
-                <h2 style="margin: 0; font-size: 1.5rem;">✏️ Editar aviso</h2>
-                <button id="cerrar-modal" class="modal-cerrar"
-                    style="background: #f1f5f9; border: none; font-size: 22px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;">✕</button>
-            </div>
+            <header class="eb-admin-modal-head">
+                <div class="eb-admin-modal-head-copy">
+                    <h2>✏️ Editar aviso</h2>
+                    <small class="eb-admin-modal-subtitle">Edición de publicación</small>
+                </div>
+                <button id="cerrar-modal" class="modal-cerrar eb-admin-modal-close" aria-label="Cerrar">✕</button>
+            </header>
 
             <form id="form-editar">
                 <input type="hidden" id="edit-id">
@@ -2165,6 +2166,62 @@
                 margin-bottom: 8px !important;
             }
         }
+        /* Encabezados gemelos para los modales administrativos. */
+        .eb-admin-modal-head {
+            position:relative; isolation:isolate; overflow:hidden;
+            display:flex; align-items:center; justify-content:space-between; gap:12px;
+            min-height:72px; margin:0 0 14px!important; padding:15px 18px!important;
+            border:0!important; border-radius:14px 14px 10px 10px;
+            background:linear-gradient(180deg,#101b33 0%,#1d3152 62%,#405a78 100%);
+            color:#fff; box-sizing:border-box;
+            transition:background 1600ms cubic-bezier(.22,.61,.36,1);
+        }
+        .eb-admin-modal-head:before,.eb-admin-modal-head:after {
+            content:""; position:absolute; pointer-events:none; z-index:0;
+            transition:opacity 1400ms ease;
+        }
+        .eb-admin-modal-head:before {
+            inset:0; opacity:.9;
+            background-image:radial-gradient(circle at 8% 24%,#fff 0 1px,transparent 1.7px),radial-gradient(circle at 17% 68%,#dceaff 0 1px,transparent 1.8px),radial-gradient(circle at 29% 31%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 43% 73%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 54% 22%,#dceaff 0 1px,transparent 1.8px),radial-gradient(circle at 68% 52%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 78% 19%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 91% 65%,#dceaff 0 1px,transparent 1.8px);
+        }
+        .eb-admin-modal-head:after {
+            inset:auto -8% -28px -8%; height:65px; opacity:.25;
+            background:radial-gradient(ellipse at 16% 65%,#d9e4ef 0 13%,transparent 14%),radial-gradient(ellipse at 25% 50%,#d9e4ef 0 17%,transparent 18%),radial-gradient(ellipse at 71% 62%,#d9e4ef 0 16%,transparent 17%),radial-gradient(ellipse at 91% 70%,#d9e4ef 0 14%,transparent 15%);
+            filter:blur(2px);
+        }
+        .eb-admin-modal-head>* {position:relative;z-index:1}
+        .eb-admin-modal-head-copy {min-width:0;flex:1}
+        .eb-admin-modal-head h2 {margin:0!important;color:#fff!important;font-size:1.12rem!important;font-weight:750;letter-spacing:-.02em}
+        .eb-admin-modal-subtitle {display:block;margin-top:4px;color:rgba(239,245,249,.82);font-size:.75rem;letter-spacing:.2px}
+        .eb-admin-modal-close {
+            display:grid!important;place-items:center;flex:0 0 36px;width:36px!important;height:36px!important;
+            min-height:36px!important;padding:0!important;border:1px solid rgba(255,255,255,.28)!important;
+            border-radius:50%!important;background:rgba(255,255,255,.09)!important;color:#fff!important;
+            font-size:19px!important;line-height:1;cursor:pointer;box-shadow:none!important;
+            transition:background .18s,border-color .18s,transform .18s;
+        }
+        .eb-admin-modal-close:hover {background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.5)!important;transform:rotate(90deg)}
+        .eb-admin-modal-panel[data-cielo="dia"] .eb-admin-modal-head {background:linear-gradient(180deg,#9fc8e2 0%,#d4e6ed 72%,#edf1ef 100%);color:#173247}
+        .eb-admin-modal-panel[data-cielo="amanecer"] .eb-admin-modal-head {background:linear-gradient(180deg,#586d91 0%,#d59b9a 58%,#f4d2ad 100%)}
+        .eb-admin-modal-panel[data-cielo="atardecer"] .eb-admin-modal-head {background:linear-gradient(180deg,#354567 0%,#a86d83 57%,#f0b98d 100%)}
+        .eb-admin-modal-panel[data-cielo="noche"] .eb-admin-modal-head {background:linear-gradient(180deg,#101b33 0%,#1d3152 62%,#405a78 100%)}
+        .eb-admin-modal-panel[data-cielo="dia"] .eb-admin-modal-head:before {opacity:.12}
+        .eb-admin-modal-panel[data-cielo="amanecer"] .eb-admin-modal-head:before,.eb-admin-modal-panel[data-cielo="atardecer"] .eb-admin-modal-head:before {opacity:.5}
+        .eb-admin-modal-panel[data-cielo="noche"] .eb-admin-modal-head:before {opacity:.95}
+        .eb-admin-modal-panel[data-cielo="dia"] .eb-admin-modal-head:after {opacity:.3}
+        .eb-admin-modal-panel[data-cielo="dia"] .eb-admin-modal-head h2 {color:#173247!important;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+        .eb-admin-modal-panel[data-cielo="dia"] .eb-admin-modal-subtitle {color:#29485d;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+        .eb-admin-modal-panel[data-cielo="dia"] .eb-admin-modal-close {border-color:rgba(23,50,71,.35)!important;background:rgba(255,255,255,.48)!important;color:#173247!important}
+        .eb-admin-modal-panel[data-cielo="dia"] .eb-admin-modal-close:hover {background:rgba(255,255,255,.78)!important;border-color:rgba(23,50,71,.58)!important}
+        .eb-admin-modal-panel[data-cielo="amanecer"] .eb-admin-modal-subtitle,.eb-admin-modal-panel[data-cielo="atardecer"] .eb-admin-modal-subtitle {color:#fff;text-shadow:0 1px 2px rgba(12,25,43,.9),0 0 5px rgba(12,25,43,.65)}
+        #modal-editar > .eb-admin-modal-panel {scrollbar-width:none}
+        #modal-editar > .eb-admin-modal-panel::-webkit-scrollbar,#form-editar::-webkit-scrollbar,#modal-ficha-usuario .fu-panel::-webkit-scrollbar {display:none;width:0;height:0}
+        #form-editar,#modal-ficha-usuario .fu-panel {scrollbar-width:none; -ms-overflow-style:none}
+        #modal-ficha-usuario .fu-head.eb-admin-modal-head {margin:0 0 14px!important;padding:15px 18px!important}
+        #modal-ficha-usuario .fu-head h2 {font-size:1.12rem!important;color:inherit}
+        #modal-ficha-usuario .fu-head .fu-sub {margin-top:4px;color:inherit;opacity:.84;font-size:.75rem}
+        @media(prefers-reduced-motion:reduce){.eb-admin-modal-head,.eb-admin-modal-head:before,.eb-admin-modal-head:after,.eb-admin-modal-close{transition:none!important}}
+
     </style>
 
     <style>
