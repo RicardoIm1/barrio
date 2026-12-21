@@ -1819,7 +1819,7 @@ console.log("✅ Script de administración cargado - Conectado a API real");
     }
     ["fu-total","fu-activos","fu-vistas","fu-positivos","fu-negativos","fu-comentarios","fu-interacciones"].forEach(function(k){document.getElementById(k).textContent="…";});
     document.getElementById("fu-avisos").innerHTML='<tr><td colspan="6" class="fu-muted">Cargando estadísticas…</td></tr>';
-    modal.style.display="flex";document.body.style.overflow="hidden";
+    modal.style.display="flex";actualizarCieloModalesAdmin();document.body.style.overflow="hidden";
     try {
       const client=typeof window.getSupabaseClient==="function"?await window.getSupabaseClient():null;
       if(!client)throw new Error("No está disponible la conexión con Supabase.");
