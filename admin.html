@@ -2496,6 +2496,228 @@
             width: auto !important;
             flex: 0 0 auto !important;
         }
+
+        /* Avisos en móvil: cada registro conserva sus datos, pero adopta formato de card. */
+        @media (max-width: 680px) {
+            #tab-lista .admin-tabla-wrapper {
+                max-height: none !important;
+                overflow: visible !important;
+                padding: 2px 1px 8px;
+            }
+
+            #tab-lista .tabla-admin {
+                display: block !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                border: 0 !important;
+                border-collapse: separate !important;
+                border-spacing: 0 !important;
+                table-layout: auto !important;
+            }
+
+            #tab-lista .tabla-admin thead {
+                display: none !important;
+            }
+
+            #tab-lista .tabla-admin tbody {
+                display: flex !important;
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+
+            #tab-lista .tabla-admin tbody tr {
+                display: grid !important;
+                grid-template-columns: 58px minmax(0, 1fr);
+                grid-template-rows: auto auto auto;
+                align-items: center;
+                gap: 5px 11px;
+                width: 100%;
+                margin: 0 !important;
+                padding: 12px !important;
+                box-sizing: border-box;
+                border: 1px solid #e3ebf1 !important;
+                border-radius: 15px !important;
+                background: #fff !important;
+                box-shadow: 0 3px 12px rgba(44, 62, 80, .055) !important;
+                cursor: pointer;
+                transform: none !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr:nth-child(even) {
+                background: #fff !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr:hover,
+            #tab-lista .tabla-admin tbody tr:hover td {
+                background: #fff !important;
+                box-shadow: 0 3px 12px rgba(44, 62, 80, .055) !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr td {
+                display: block !important;
+                min-width: 0;
+                width: auto !important;
+                padding: 0 !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                color: #435466;
+                font-size: 12px !important;
+                line-height: 1.4;
+                overflow-wrap: anywhere;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(1) {
+                grid-column: 1;
+                grid-row: 1 / span 2;
+                align-self: start;
+                text-align: left !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(1) img {
+                display: block;
+                width: 58px !important;
+                height: 58px !important;
+                max-width: 58px;
+                border-radius: 11px !important;
+                object-fit: cover;
+                background: #eef3f6;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(2) {
+                grid-column: 2;
+                grid-row: 1;
+                align-self: end;
+                text-align: left !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(2) strong {
+                display: -webkit-box;
+                overflow: hidden;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+                color: #263f52;
+                font-size: 13px;
+                line-height: 1.35;
+                font-weight: 700;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(2) div {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 3px 6px;
+                margin-top: 5px !important;
+                color: #718092;
+                font-size: 10px !important;
+                line-height: 1.4;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(2) span[title] {
+                display: inline-flex;
+                padding: 0 !important;
+                background: transparent !important;
+                font-size: 10px;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(2) small {
+                display: inline-block;
+                margin-top: 4px !important;
+                color: #718092;
+                font-size: 10px;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(3) {
+                grid-column: 2;
+                grid-row: 2;
+                align-self: start;
+                color: #718092;
+                font-size: 10px !important;
+                text-align: left !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(3) strong {
+                color: #506579;
+                font-size: 10px;
+                font-weight: 600;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(3) small {
+                font-size: 10px;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(4) {
+                grid-column: 1;
+                grid-row: 3;
+                justify-self: start;
+                text-align: left !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(4) .select-estado {
+                width: auto !important;
+                max-width: 100% !important;
+                min-height: 32px;
+                padding: 5px 8px !important;
+                border: 1px solid #dce5ec !important;
+                border-radius: 9px;
+                background: #f7fafc;
+                color: #40566a;
+                font-size: 10px !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(5) {
+                grid-column: 2;
+                grid-row: 3;
+                justify-self: end;
+                text-align: right !important;
+            }
+
+            #tab-lista .tabla-admin.sin-acciones tbody tr td:nth-child(4) {
+                grid-column: 1 / -1;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(5) .acciones-botones {
+                display: flex !important;
+                justify-content: flex-end !important;
+                align-items: center !important;
+                gap: 6px !important;
+                width: auto !important;
+                margin: 0 !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(5) .accion-icono {
+                width: 31px !important;
+                min-width: 31px !important;
+                height: 31px !important;
+                border-radius: 10px !important;
+                font-size: 14px !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr td[colspan] {
+                grid-column: 1 / -1;
+                padding: 12px !important;
+                text-align: center !important;
+            }
+        }
+
+        @media (max-width: 380px) {
+            #tab-lista .tabla-admin tbody tr {
+                grid-template-columns: 50px minmax(0, 1fr);
+                gap: 5px 9px;
+                padding: 10px !important;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(1) img {
+                width: 50px !important;
+                height: 50px !important;
+                max-width: 50px;
+            }
+
+            #tab-lista .tabla-admin tbody tr td:nth-child(2) strong {
+                font-size: 12px;
+            }
+        }
+
     </style>
 
     <!-- Inclusión de tus archivos JavaScript -->
