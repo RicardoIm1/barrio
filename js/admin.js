@@ -2055,7 +2055,7 @@ async function comprimirVideoEnNavegador(file, elementos) {
   if (file.size <= 5 * 1024 * 1024 && !resolucionAlta) return file;
 
   if (!("MediaRecorder" in window) || !HTMLCanvasElement.prototype.captureStream) {
-    throw new Error("Este video supera 10 MB y tu navegador no ofrece compresión compatible. En iPhone, selecciona 'Más compatible' en Ajustes > Cámara > Formatos y vuelve a grabar, o reduce el video a menos de 10 MB.");
+    throw new Error("Tu navegador no ofrece compresión de video compatible. Si el archivo ya pesa menos de 10 MB se conservará; de lo contrario, reduce su tamaño y vuelve a intentarlo.");
   }
 
   const url = URL.createObjectURL(file);
