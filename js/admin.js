@@ -1643,7 +1643,7 @@ console.log("✅ Script de administración cargado - Conectado a API real");
     st.id="estilos-modal-ficha-usuario";
     st.textContent = '.fila-usuario-detalle{cursor:pointer}.fila-usuario-detalle:focus-visible{outline:2px solid #4a90a4;outline-offset:2px}'+
       '#modal-ficha-usuario{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:clamp(8px,2vh,22px);box-sizing:border-box;background:rgba(12,24,38,.72);backdrop-filter:blur(10px)}'+
-      '#modal-ficha-usuario .fu-panel{width:min(100%,760px);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:linear-gradient(145deg,#fff,#f4f7fb);color:#263849;border:1px solid #fff;border-radius:17px;box-shadow:0 18px 55px rgba(8,20,35,.28);padding:18px 20px}'+
+      '#modal-ficha-usuario .fu-panel{width:min(100%,760px);max-width:760px;max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:linear-gradient(145deg,#fff,#f4f7fb);color:#263849;border:1px solid #fff;border-radius:17px;box-shadow:0 18px 55px rgba(8,20,35,.28);padding:18px 20px;scrollbar-width:none;-ms-overflow-style:none}'+
       '#modal-ficha-usuario .fu-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;background:#fff;border-bottom:1px solid #e2eaf1}'+
       '#modal-ficha-usuario .fu-head h2{margin:0;font-size:1.4rem;color:#24384b}#modal-ficha-usuario .fu-sub{margin:5px 0 0;color:#657789;font-size:.85rem;overflow-wrap:anywhere}'+
       '#modal-ficha-usuario .fu-close{border:0;border-radius:50%;width:38px;height:38px;flex:0 0 38px;cursor:pointer;background:#eaf0f5;color:#34495e;font-size:20px}'+
@@ -1661,7 +1661,7 @@ console.log("✅ Script de administración cargado - Conectado a API real");
       '#modal-ficha-usuario .fu-close{min-width:44px;padding:.5rem 1rem;font-size:20px}#modal-ficha-usuario .fu-close:hover{background:#f4f8fa;border-color:#bdcfd9;color:#243746;transform:translateY(-1px)}'+
       '#modal-ficha-usuario .fu-admin-actions button:focus-visible,#modal-ficha-usuario .fu-close:focus-visible{outline:3px solid rgba(52,152,219,.32);outline-offset:2px}'+
       '#modal-ficha-usuario .fu-admin-actions button:disabled{opacity:.56;cursor:not-allowed;transform:none;box-shadow:none}'+
-      '@media(max-width:620px){#modal-ficha-usuario .fu-fields,#modal-ficha-usuario .fu-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#modal-ficha-usuario .fu-panel{border-radius:14px;padding:14px}}@media(max-width:380px){#modal-ficha-usuario .fu-fields{grid-template-columns:1fr}#modal-ficha-usuario .fu-admin-grid{grid-template-columns:1fr}}';
+      '@media(max-width:620px){#modal-ficha-usuario{padding:8px}#modal-ficha-usuario .fu-fields,#modal-ficha-usuario .fu-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#modal-ficha-usuario .fu-panel{width:100%;max-width:100%;max-height:calc(100dvh - 16px);border-radius:14px;padding:14px}}@media(max-width:380px){#modal-ficha-usuario .fu-fields{grid-template-columns:1fr}#modal-ficha-usuario .fu-admin-grid{grid-template-columns:1fr}}';
     document.head.appendChild(st);
     const modal=document.createElement("div"); modal.id="modal-ficha-usuario";
     modal.innerHTML='<section class="fu-panel eb-admin-modal-panel" role="dialog" aria-modal="true" aria-labelledby="fu-titulo">'+
