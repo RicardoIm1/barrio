@@ -1627,6 +1627,16 @@ console.log("✅ Script de administración cargado - Conectado a API real");
     const d=new Date(v);
     return Number.isNaN(d.getTime())?esc(v):d.toLocaleString("es-MX",{timeZone:"America/Bahia_Banderas",dateStyle:"medium",timeStyle:"short"});
   };
+  function actualizarCieloModalesAdmin() {
+    const partes=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Bahia_Banderas",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+    const valores=Object.fromEntries(partes.map(p=>[p.type,p.value]));
+    const hora=Number(valores.hour)+Number(valores.minute)/60;
+    const cielo=hora>=6&&hora<9?"amanecer":hora>=9&&hora<17?"dia":hora>=17&&hora<20?"atardecer":"noche";
+    document.querySelectorAll("#modal-editar > .eb-admin-modal-panel,#modal-ficha-usuario .fu-panel").forEach(panel=>{panel.dataset.cielo=cielo;});
+  }
+  actualizarCieloModalesAdmin();
+  window.setInterval(actualizarCieloModalesAdmin,60000);
+
   function asegurarModal() {
     if (document.getElementById("modal-ficha-usuario")) return;
     const st=document.createElement("style");
@@ -1654,8 +1664,8 @@ console.log("✅ Script de administración cargado - Conectado a API real");
       '@media(max-width:620px){#modal-ficha-usuario .fu-fields,#modal-ficha-usuario .fu-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#modal-ficha-usuario .fu-panel{border-radius:14px;padding:14px}}@media(max-width:380px){#modal-ficha-usuario .fu-fields{grid-template-columns:1fr}#modal-ficha-usuario .fu-admin-grid{grid-template-columns:1fr}}';
     document.head.appendChild(st);
     const modal=document.createElement("div"); modal.id="modal-ficha-usuario";
-    modal.innerHTML='<section class="fu-panel" role="dialog" aria-modal="true" aria-labelledby="fu-titulo">'+
-      '<header class="fu-head"><div><h2 id="fu-titulo">Ficha del usuario</h2><p id="fu-subtitulo" class="fu-sub"></p></div><button type="button" class="fu-close" id="fu-cerrar" aria-label="Cerrar ficha">×</button></header>'+
+    modal.innerHTML='<section class="fu-panel eb-admin-modal-panel" role="dialog" aria-modal="true" aria-labelledby="fu-titulo">'+
+      '<header class="fu-head eb-admin-modal-head"><div class="eb-admin-modal-head-copy"><h2 id="fu-titulo">Ficha del usuario</h2><p id="fu-subtitulo" class="fu-sub"></p></div><button type="button" class="fu-close eb-admin-modal-close" id="fu-cerrar" aria-label="Cerrar ficha">×</button></header>'+
       '<section class="fu-section"><h3>Datos del usuario</h3><div id="fu-datos" class="fu-fields"><div class="fu-muted">Cargando datos…</div></div></section>'+
       '<section class="fu-section" id="fu-admin-edit" hidden><h3>Administración del perfil</h3><form id="fu-admin-form" class="fu-admin-form">'+
       '<div class="fu-admin-grid"><label>Rol<select name="rol"><option value="usuario">Usuario</option><option value="admin">Administrador</option></select></label>'+
