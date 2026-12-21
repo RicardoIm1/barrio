@@ -1423,8 +1423,6 @@
       #form-aviso .grupo-botones { justify-content:flex-end; margin-top:3px; gap:9px; }
       #form-aviso .boton { min-height:36px; padding:8px 15px; border-radius:7px!important; font-size:.8rem; box-shadow:none; }
       #form-aviso .boton:hover { transform:translateY(-1px); box-shadow:none; }
-      #form-aviso #btn-seleccionar-imagen,
-      #form-aviso #btn-seleccionar-video { border-radius:7px!important; }
       #form-aviso #vista-previa-multimedia { margin-top:7px!important; }
       @media(max-width:700px) {
         #form-aviso { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
@@ -1548,9 +1546,9 @@
                 <!-- ========== NUEVA SECCIÓN: ARCHIVO MULTIMEDIA ========== -->
                 <div class="campo">
                     <label>🎬 Subir imagen o video</label>
-                    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
-                        <button type="button" id="btn-seleccionar-imagen" class="boton edit-media-btn edit-media-image">📷 <span>Seleccionar imagen</span></button>
-                        <button type="button" id="btn-seleccionar-video" class="boton edit-media-btn edit-media-video">▶ <span>Seleccionar video</span></button>
+                    <div style="display: flex; gap: 10px; margin: 10px 0;">
+                        <button type="button" id="btn-seleccionar-imagen" class="edit-media-btn edit-media-image">📷 <span>Seleccionar imagen</span></button>
+                        <button type="button" id="btn-seleccionar-video" class="edit-media-btn edit-media-video">▶ <span>Seleccionar video</span></button>
                     </div>
                     <input type="file" id="archivo-multimedia" accept="image/*,video/*" style="display: none;">
                     <div id="vista-previa-multimedia" style="margin-top: 12px; text-align: center;"></div>
@@ -3256,7 +3254,7 @@
       }
 
 
-      /* Los controles multimedia del alta reutilizan el mismo diseño del editor. */
+      /* Alta y edición comparten exactamente la misma geometría y acabado multimedia. */
       #form-aviso .edit-media-btn{
         display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;gap:9px!important;
         min-width:0!important;min-height:48px!important;padding:11px 13px!important;
