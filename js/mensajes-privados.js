@@ -251,6 +251,8 @@
   function abrirModal() {
     asegurarModal();
     modal.hidden = false;
+    const botonRegreso = modal.querySelector('.eb-chat-back');
+    if (botonRegreso) botonRegreso.hidden = !peerActual;
     iniciarAtmosferaModal();
     document.body.style.overflow = 'hidden';
   }
