@@ -227,8 +227,7 @@
     background: linear-gradient(180deg, #586d91 0%, #d59b9a 58%, #f4d2ad 100%) !important;
 }
 .header[data-cielo="atardecer"] {
-    background: linear-gradient(180deg, #354567 0%, #a86d83 57%, #f0b98d 100%) !important;
-}
+    background: linear-gradient(180deg, #354567 0%, #a86d83 57%, #f0b98d 100%) !important;}
 .header[data-cielo="noche"] {
     background: linear-gradient(180deg, #101b33 0%, #1d3152 62%, #405a78 100%) !important;
 }
@@ -457,8 +456,7 @@
   .aviso-card.tarjeta-moderna:has(> .aviso-imagen) .card-preview-moderno,
   .aviso-card.tarjeta-moderna:has(> .aviso-video) .card-preview-moderno {
     position: relative !important;
-    z-index: 6 !important;
-    display: block !important;
+    z-index: 6 !important;    display: block !important;
     color: #fff !important;
     opacity: 1 !important;
     visibility: visible !important;
@@ -686,5 +684,13 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .aviso-card.tarjeta-moderna .card-contenido-moderno {
     padding: 22px 22px 38px !important;
+  }
+}
+
+/* Superficie ligeramente translúcida para tarjetas de texto.
+   Las tarjetas con imagen o video conservan su tratamiento visual actual. */
+@media (min-width: 768px) {
+  .aviso-card.tarjeta-moderna:not(:has(> .aviso-imagen)):not(:has(> .aviso-video)) {
+    background-color: rgba(255, 255, 255, 0.92) !important;
   }
 }
