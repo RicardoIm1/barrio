@@ -1644,9 +1644,9 @@ console.log("✅ Script de administración cargado - Conectado a API real");
     st.textContent = '.fila-usuario-detalle{cursor:pointer}.fila-usuario-detalle:focus-visible{outline:2px solid #4a90a4;outline-offset:2px}'+
       '#modal-ficha-usuario{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:clamp(8px,2vh,22px);box-sizing:border-box;background:rgba(12,24,38,.72);backdrop-filter:blur(10px)}'+
       '#modal-ficha-usuario .fu-panel{width:min(100%,760px);max-width:760px;max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:linear-gradient(145deg,#fff,#f4f7fb);color:#263849;border:1px solid #fff;border-radius:17px;box-shadow:0 18px 55px rgba(8,20,35,.28);padding:18px 20px;scrollbar-width:none;-ms-overflow-style:none}'+
-      '#modal-ficha-usuario .fu-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;background:#fff;border-bottom:1px solid #e2eaf1}'+
-      '#modal-ficha-usuario .fu-head h2{margin:0;font-size:1.4rem;color:#24384b}#modal-ficha-usuario .fu-sub{margin:5px 0 0;color:#657789;font-size:.85rem;overflow-wrap:anywhere}'+
-      '#modal-ficha-usuario .fu-close{border:0;border-radius:50%;width:38px;height:38px;flex:0 0 38px;cursor:pointer;background:#eaf0f5;color:#34495e;font-size:20px}'+
+      '#modal-ficha-usuario .fu-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:0;background:transparent;border:0}'+
+      '#modal-ficha-usuario .fu-head h2{margin:0;font-size:15px;color:inherit}#modal-ficha-usuario .fu-sub{margin:4px 0 0;color:inherit;opacity:.84;font-size:11px;letter-spacing:.2px;overflow-wrap:anywhere}'+
+      '#modal-ficha-usuario .fu-close{width:35px;height:35px;flex:0 0 35px;cursor:pointer;font-size:20px;line-height:1}'+
       '#modal-ficha-usuario .fu-section{margin-top:13px}#modal-ficha-usuario .fu-section h3{margin:0 0 8px;font-size:.88rem;color:#2c465c}'+
       '#modal-ficha-usuario .fu-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#modal-ficha-usuario .fu-field{min-width:0;padding:8px 10px;border:1px solid #e3eaf1;border-radius:9px;background:#fff}'+
       '#modal-ficha-usuario .fu-label{display:block;color:#7b8b9a;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}#modal-ficha-usuario .fu-value{display:block;font-size:.88rem;font-weight:600;overflow-wrap:anywhere}'+
@@ -1717,7 +1717,7 @@ console.log("✅ Script de administración cargado - Conectado a API real");
     document.head.appendChild(st);
     const modal=document.createElement("div"); modal.id="modal-ficha-usuario";
     modal.innerHTML='<section class="fu-panel eb-admin-modal-panel" role="dialog" aria-modal="true" aria-labelledby="fu-titulo">'+
-      '<header class="fu-head eb-admin-modal-head"><div class="eb-admin-modal-head-copy"><h2 id="fu-titulo">Ficha del usuario</h2><p id="fu-subtitulo" class="fu-sub"></p></div><button type="button" class="fu-close eb-admin-modal-close" id="fu-cerrar" aria-label="Cerrar ficha">×</button></header>'+
+      '<header class="fu-head eb-admin-modal-head"><div class="eb-admin-modal-head-copy"><h2 id="fu-titulo">Ficha del usuario</h2><p id="fu-subtitulo" class="fu-sub eb-admin-modal-subtitle"></p></div><button type="button" class="fu-close eb-admin-modal-close" id="fu-cerrar" aria-label="Cerrar ficha">×</button></header>'+
       '<section class="fu-section"><h3>Datos del usuario</h3><div id="fu-datos" class="fu-fields"><div class="fu-muted">Cargando datos…</div></div></section>'+
       '<section class="fu-section" id="fu-admin-edit" hidden><h3>Administración del perfil</h3><form id="fu-admin-form" class="fu-admin-form">'+
       '<div class="fu-admin-grid"><label>Rol<select name="rol"><option value="usuario">Usuario</option><option value="admin">Administrador</option></select></label>'+
