@@ -2506,7 +2506,7 @@
     <script src="/js/auth.js?v=20261106-2"></script>
     <script src="/js/api.js?v=20261221-media1"></script>
     <script src="/js/ui.js?v=20261110-1"></script>
-    <script src="/js/admin.js?v=20261221-media2"></script>
+    <script src="/js/admin.js?v=20261221-modalpro1"></script>
     <script src="/js/estadisticas-usuario.js?v=20261110-2"></script>
     <script src="/js/mensajes-privados.js?v=20261221-2"></script>
     <!-- Acciones de avisos gestionadas únicamente por admin.js para evitar botones duplicados. -->
@@ -2838,112 +2838,143 @@
 
 
     <style id="admin-modales-gemelos-ajustes">
-      /* Geometría común: ambos paneles comparten ancho, altura y respiración. */
-      #modal-editar {
-        padding:clamp(8px,2vh,22px)!important;
-        box-sizing:border-box!important;
+      /* Sistema de modales: una sola geometría, scroll interno y controles táctiles. */
+      #modal-editar,#modal-ficha-usuario{
+        position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;
+        max-height:none!important;margin:0!important;padding:clamp(12px,2.4vh,24px)!important;
+        box-sizing:border-box!important;overflow:hidden!important;align-items:center!important;justify-content:center!important;
+        background:rgba(12,24,38,.72)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+        overscroll-behavior:contain;
       }
-      #modal-editar > .eb-admin-modal-panel {
-        display:flex!important;flex-direction:column!important;
-        width:min(100%,760px)!important;max-width:760px!important;
-        max-height:calc(100dvh - 32px)!important;min-height:0!important;
-        margin:0!important;padding:18px 20px!important;box-sizing:border-box!important;
-        border-radius:17px!important;overflow:hidden!important;
+      #modal-editar>.eb-admin-modal-panel,#modal-ficha-usuario .fu-panel{
+        display:flex!important;flex-direction:column!important;min-width:0!important;width:min(100%,760px)!important;max-width:760px!important;
+        max-height:min( min(900px, calc(100dvh - 40px)), 900px)!important;min-height:0!important;margin:0!important;
+        padding:20px!important;box-sizing:border-box!important;overflow:hidden!important;
+        border:1px solid rgba(255,255,255,.78)!important;border-radius:22px!important;
+        background:linear-gradient(145deg,#fff 0%,#f5f8fc 100%)!important;color:#263849!important;
+        box-shadow:0 24px 80px rgba(8,20,35,.30)!important;
       }
-      #modal-editar > .eb-admin-modal-panel > .eb-admin-modal-head,
-      #modal-ficha-usuario .fu-panel > .fu-head {
-        flex:0 0 auto!important;display:flex!important;align-items:center!important;
-        justify-content:space-between!important;gap:12px!important;
-        min-height:72px!important;margin:0 0 14px!important;padding:15px 18px!important;
-        border:0!important;border-radius:14px 14px 10px 10px!important;
+      #modal-editar>.eb-admin-modal-panel>.eb-admin-modal-head,
+      #modal-ficha-usuario .fu-panel>.fu-head{
+        position:relative!important;top:auto!important;z-index:2!important;flex:0 0 auto!important;
+        display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+        min-height:64px!important;margin:0 0 14px!important;padding:13px 16px!important;
+        border:0!important;border-radius:15px!important;
       }
-      #modal-editar > .eb-admin-modal-panel > .eb-admin-modal-head h2,
-      #modal-ficha-usuario .fu-panel > .fu-head h2 {
-        margin:0!important;color:#fff!important;font-size:1.12rem!important;font-weight:750!important;
+      #modal-editar .eb-admin-modal-head-copy,#modal-ficha-usuario .fu-head>div{min-width:0!important}
+      #modal-editar .eb-admin-modal-head h2,#modal-ficha-usuario .fu-head h2{
+        margin:0!important;font-size:1.08rem!important;line-height:1.25!important;letter-spacing:-.02em!important;overflow-wrap:anywhere;
       }
-      #modal-editar > .eb-admin-modal-panel[data-cielo="dia"] > .eb-admin-modal-head h2,
-      #modal-ficha-usuario .fu-panel[data-cielo="dia"] > .fu-head h2 {color:#173247!important}
-      #modal-editar > .eb-admin-modal-panel[data-cielo="dia"] > .eb-admin-modal-head .eb-admin-modal-subtitle,
-      #modal-ficha-usuario .fu-panel[data-cielo="dia"] > .fu-head .fu-sub {color:#29485d!important}
-      #form-editar {
-        flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
-        scrollbar-width:none!important;-ms-overflow-style:none!important;
+      #modal-editar .eb-admin-modal-subtitle,#modal-ficha-usuario .fu-sub{display:block!important;margin:4px 0 0!important;font-size:.76rem!important;line-height:1.35!important;overflow-wrap:anywhere}
+      #modal-editar .eb-admin-modal-close,#modal-ficha-usuario .fu-close{
+        display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-height:42px!important;
+        padding:0!important;border-radius:50%!important;font-size:20px!important;line-height:1!important;cursor:pointer;
       }
-      #form-editar::-webkit-scrollbar,
-      #modal-editar > .eb-admin-modal-panel::-webkit-scrollbar,
-      #modal-ficha-usuario .fu-panel::-webkit-scrollbar {display:none!important;width:0!important;height:0!important}
-      #modal-ficha-usuario .fu-panel {
-        width:min(100%,760px)!important;max-width:760px!important;
-        max-height:calc(100dvh - 32px)!important;padding:18px 20px!important;
-        border-radius:17px!important;overflow:auto!important;box-sizing:border-box!important;
-        scrollbar-width:none!important;-ms-overflow-style:none!important;
+      #form-editar{
+        display:block!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;min-width:0!important;
+        overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+        padding:2px 4px 6px 1px!important;box-sizing:border-box!important;scrollbar-width:none!important;-ms-overflow-style:none!important;
       }
-      #modal-ficha-usuario .fu-panel > .fu-head .fu-sub {margin:4px 0 0!important;font-size:.75rem!important}
-      #modal-ficha-usuario .fu-close.eb-admin-modal-close {
-        display:grid!important;place-items:center!important;flex:0 0 36px!important;
-        width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;
-        border:1px solid rgba(255,255,255,.28)!important;border-radius:50%!important;
-        background:rgba(255,255,255,.09)!important;color:#fff!important;
-        font-size:19px!important;line-height:1!important;box-shadow:none!important;
+      #form-editar::-webkit-scrollbar,#modal-editar>.eb-admin-modal-panel::-webkit-scrollbar,
+      #modal-ficha-usuario .fu-panel::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+      #form-editar>div{min-width:0!important;max-width:100%!important;margin-bottom:13px!important;box-sizing:border-box!important}
+      #form-editar label{display:block!important;margin-bottom:6px!important;color:#35495c!important;font-size:.82rem!important;font-weight:650!important;line-height:1.35!important}
+      #form-editar input:not([type=checkbox]):not([type=hidden]),#form-editar textarea,#form-editar select{
+        display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;
+        padding:11px 13px!important;border:1px solid #d7e1eb!important;border-radius:12px!important;
+        box-sizing:border-box!important;background:#fff!important;color:#24384b!important;font:inherit!important;font-size:16px!important;
+        box-shadow:inset 0 1px 2px rgba(25,50,70,.035)!important;
       }
-      #modal-ficha-usuario .fu-panel[data-cielo="dia"] > .fu-head .fu-close {
-        border-color:rgba(23,50,71,.35)!important;background:rgba(255,255,255,.48)!important;color:#173247!important;
+      #form-editar textarea{min-height:112px!important;resize:vertical!important;line-height:1.5!important}
+      #form-editar input:focus,#form-editar textarea:focus,#form-editar select:focus{
+        outline:none!important;border-color:#7da5bd!important;box-shadow:0 0 0 3px rgba(80,125,157,.14)!important;
       }
-      @media(max-width:620px) {
-        #modal-editar {padding:8px!important}
-        #modal-editar > .eb-admin-modal-panel,
-        #modal-ficha-usuario .fu-panel {
-          width:100%!important;max-width:100%!important;
-          max-height:calc(100dvh - 16px)!important;
-          padding:14px!important;border-radius:14px!important;
+      #form-editar .edit-grid-contacto-fecha{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;margin:0 0 13px!important}
+      #form-editar .edit-campo-compacto{min-width:0!important}
+      #form-editar .edit-checks-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:12px 0!important}
+      #form-editar .edit-checks-row>label{
+        display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;min-height:44px!important;
+        margin:0!important;padding:9px 12px!important;border:1px solid #f0e2d2!important;border-radius:12px!important;box-sizing:border-box!important;
+      }
+      #form-editar .edit-checks-row input[type=checkbox]{flex:0 0 18px!important;width:18px!important;height:18px!important;margin:0!important}
+      #edit-vista-previa{max-width:100%!important;overflow:hidden!important}
+      #edit-vista-previa img,#edit-vista-previa video{display:block!important;max-width:100%!important;max-height:190px!important;margin:8px auto!important;object-fit:contain!important;border-radius:12px!important}
+      #form-editar .edit-modal-actions{
+        position:sticky!important;bottom:-6px!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+        gap:12px!important;margin:12px -4px -6px -1px!important;padding:12px 4px 8px 1px!important;
+        border-top:1px solid #e5ebf1!important;background:linear-gradient(180deg,rgba(247,249,252,.94),#f5f8fc 35%)!important;
+      }
+      #form-editar .edit-modal-actions-main{display:flex!important;gap:9px!important;margin-left:auto!important}
+      #form-editar .edit-modal-actions button,#modal-ficha-usuario .fu-admin-actions button{
+        display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;
+        padding:11px 18px!important;border:1px solid transparent!important;border-radius:999px!important;
+        font:700 .84rem/1.2 system-ui,sans-serif!important;white-space:normal!important;text-align:center!important;cursor:pointer!important;
+        transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important;
+      }
+      #form-editar .edit-btn-save,#modal-ficha-usuario .fu-admin-actions button{
+        background:#f5b042!important;border-color:#f5b042!important;color:#243746!important;box-shadow:0 6px 17px rgba(0,0,0,.12)!important;
+      }
+      #form-editar .edit-btn-cancel{background:#fff!important;border-color:#dbe3ea!important;color:#405264!important}
+      #form-editar .edit-btn-delete{background:#fff1ef!important;border-color:#f1d2cd!important;color:#a94b42!important}
+      #form-editar .edit-modal-actions button:active,#modal-ficha-usuario .fu-admin-actions button:active{transform:scale(.985)!important}
+      #form-editar button:focus-visible,#modal-ficha-usuario button:focus-visible{outline:3px solid rgba(52,152,219,.32)!important;outline-offset:2px!important}
+      /* Ficha de usuario: contenido fluido, sin forzar anchuras internas. */
+      #modal-ficha-usuario .fu-panel{overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:none!important}
+      #modal-ficha-usuario .fu-section{min-width:0!important}
+      #modal-ficha-usuario .fu-fields,#modal-ficha-usuario .fu-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+      #modal-ficha-usuario .fu-field,#modal-ficha-usuario .fu-stat{min-width:0!important;overflow-wrap:anywhere!important}
+      #modal-ficha-usuario .fu-value{overflow-wrap:anywhere!important;word-break:break-word!important}
+      #modal-ficha-usuario .fu-box{min-width:0!important;max-width:100%!important;overflow:hidden!important}
+      #modal-ficha-usuario .fu-chart{max-width:100%!important}
+      #modal-ficha-usuario .fu-table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important}
+      #modal-ficha-usuario .fu-table{min-width:560px!important}
+      #modal-ficha-usuario .fu-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      #modal-ficha-usuario .fu-admin-form select{min-width:0!important;max-width:100%!important;font-size:16px!important}
+      #modal-ficha-usuario .fu-categorias{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      #modal-ficha-usuario .fu-admin-actions{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:10px!important}
+      @media(max-width:700px){
+        #modal-editar,#modal-ficha-usuario{align-items:stretch!important;justify-content:stretch!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important}
+        #modal-editar>.eb-admin-modal-panel,#modal-ficha-usuario .fu-panel{
+          width:100%!important;max-width:none!important;height:100%!important;max-height:100%!important;min-height:0!important;
+          padding:10px 14px calc(12px + env(safe-area-inset-bottom))!important;border:0!important;border-radius:0!important;
         }
-        #modal-editar > .eb-admin-modal-panel > .eb-admin-modal-head,
-        #modal-ficha-usuario .fu-panel > .fu-head {
-          min-height:66px!important;padding:13px 14px!important;margin-bottom:12px!important;
+        #modal-editar>.eb-admin-modal-panel>.eb-admin-modal-head,#modal-ficha-usuario .fu-panel>.fu-head{
+          min-height:58px!important;margin:0 0 12px!important;padding:10px 12px!important;border-radius:13px!important;
         }
+        #form-editar{padding:1px 1px 5px!important}
+        #form-editar>div{margin-bottom:11px!important}
+        #form-editar .edit-grid-contacto-fecha{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+        #form-editar textarea{min-height:100px!important}
+        #form-editar .edit-modal-actions{margin-top:10px!important;gap:8px!important}
+        #form-editar .edit-modal-actions-main{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;width:100%!important}
+        #form-editar .edit-modal-actions button{min-width:0!important;width:100%!important;padding:11px 9px!important;font-size:.8rem!important}
+        #form-editar .edit-modal-actions .edit-btn-delete{flex:0 0 auto!important}
+        #modal-ficha-usuario .fu-fields,#modal-ficha-usuario .fu-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+        #modal-ficha-usuario .fu-panel>.fu-head{position:sticky!important;top:-10px!important;background:inherit!important}
+        #modal-ficha-usuario .fu-box{padding:11px!important;margin-top:10px!important}
+        #modal-ficha-usuario .fu-admin-actions{align-items:stretch!important;flex-direction:column!important}
+        #modal-ficha-usuario .fu-admin-actions button{width:100%!important}
       }
-      @media(prefers-reduced-motion:reduce) {
-        .eb-admin-modal-head,.eb-admin-modal-head:before,.eb-admin-modal-head:after,.eb-admin-modal-close {transition:none!important}
+      @media(max-width:390px){
+        #modal-editar>.eb-admin-modal-panel,#modal-ficha-usuario .fu-panel{padding-left:11px!important;padding-right:11px!important}
+        #form-editar .edit-checks-row{grid-template-columns:1fr!important}
+        #form-editar .edit-modal-actions{align-items:stretch!important;flex-direction:column-reverse!important}
+        #form-editar .edit-modal-actions-main{grid-template-columns:1fr 1fr!important}
+        #form-editar .edit-modal-actions .edit-btn-delete{width:100%!important}
+        #modal-ficha-usuario .fu-fields{grid-template-columns:1fr!important}
+        #modal-ficha-usuario .fu-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+        #modal-ficha-usuario .fu-admin-grid,#modal-ficha-usuario .fu-categorias{grid-template-columns:1fr!important}
       }
-
-      /* Formularios principales: adaptación móvil real, sin desbordamientos. */
-      #modal-editar {padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))!important}
-      #modal-editar > .eb-admin-modal-panel {width:min(100%,680px)!important;max-width:680px!important}
-      #form-editar {width:100%;min-width:0;box-sizing:border-box}
-      #form-editar > div,#form-editar .edit-grid-contacto-fecha,#form-editar .edit-campo-compacto {min-width:0;max-width:100%;box-sizing:border-box}
-      #form-editar input,#form-editar textarea,#form-editar select {min-width:0;max-width:100%;font-size:16px!important}
-      #edit-vista-previa {max-width:100%;overflow:hidden}
-      #edit-vista-previa img,#edit-vista-previa video {max-width:100%;height:auto;object-fit:contain}
-      #form-editar .edit-modal-actions {flex-wrap:wrap}
-      @media(max-width:620px) {
-        #modal-editar {align-items:stretch!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important}
-        #modal-editar > .eb-admin-modal-panel {width:100%!important;max-width:none!important;height:100%!important;max-height:100dvh!important;min-height:0!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;border-radius:0!important;border-left:0!important;border-right:0!important}
-        #modal-editar > .eb-admin-modal-panel > .eb-admin-modal-head {min-height:58px!important;margin-bottom:9px!important;padding:10px 12px!important;border-radius:12px!important}
-        #modal-editar > .eb-admin-modal-panel > .eb-admin-modal-head h2 {font-size:1rem!important}
-        #form-editar {padding:2px 1px 8px!important}
-        #form-editar > div {margin-bottom:9px!important}
-        #form-editar label {font-size:.78rem!important}
-        #form-editar input:not([type=checkbox]):not([type=hidden]),#form-editar textarea {padding:10px!important;border-radius:10px!important}
-        #form-editar .edit-grid-contacto-fecha {grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
-        #form-editar .edit-campo-compacto label {min-height:0!important}
-        #form-editar .edit-checks-row {grid-template-columns:repeat(2,minmax(0,1fr))!important}
-        #form-editar .edit-modal-actions {position:sticky;bottom:-8px;z-index:3;display:flex;flex-direction:column-reverse;gap:8px;margin:10px -1px 0;padding:10px 1px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(245,248,252,.92),#f5f8fc 28%);border-top:1px solid #e1e8ef}
-        #form-editar .edit-modal-actions-main {display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:0!important}
-        #form-editar .edit-modal-actions button {width:100%;min-width:0;min-height:46px;padding:10px 8px!important;font-size:.78rem!important}
-        #form-editar .edit-modal-actions .edit-btn-delete {width:100%}
+      @media(max-height:560px) and (max-width:900px){
+        #modal-editar>.eb-admin-modal-panel,#modal-ficha-usuario .fu-panel{padding-top:7px!important}
+        #modal-editar>.eb-admin-modal-panel>.eb-admin-modal-head,#modal-ficha-usuario .fu-panel>.fu-head{min-height:48px!important;padding:7px 10px!important;margin-bottom:8px!important}
+        #form-editar textarea{min-height:72px!important}
+        #edit-vista-previa img,#edit-vista-previa video{max-height:90px!important}
       }
-      @media(max-width:360px) {
-        #modal-editar > .eb-admin-modal-panel {padding-left:9px!important;padding-right:9px!important}
-        #form-editar .edit-checks-row {grid-template-columns:1fr!important}
-        #form-editar .edit-modal-actions-main {grid-template-columns:1fr}
+      @media(prefers-reduced-motion:reduce){
+        #modal-editar *,#modal-ficha-usuario *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
       }
-      @media(max-height:520px) and (max-width:900px) {
-        #modal-editar > .eb-admin-modal-panel {padding-top:7px!important}
-        #modal-editar > .eb-admin-modal-panel > .eb-admin-modal-head {min-height:48px!important;padding:7px 10px!important}
-        #form-editar #edit-contenido {min-height:58px!important}
-        #edit-vista-previa img,#edit-vista-previa video {max-height:72px!important}
-      }
-    </style>
+    </style>yle>
 
 </body>
 </html>
