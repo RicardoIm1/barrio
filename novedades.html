@@ -5,162 +5,223 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2c3e50">
   <title>Novedades | El Barrio</title>
-  <meta name="description" content="Descubre los mensajes privados, las alertas push y cómo instalar El Barrio en tu teléfono.">
+  <meta name="description" content="Conoce las herramientas de El Barrio: mensajes privados, notificaciones y acceso desde tu teléfono.">
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/css/estilo.css">
   <link rel="stylesheet" href="/css/index2.css">
   <script src="/common/header-atmosfera.js" defer></script>
   <link rel="stylesheet" href="/css/tipografia-global.css?v=20261106-1">
   <style>
-    .info-page{max-width:980px;margin:2.2rem auto 3.5rem;padding:0 1rem;color:#34495e}
-    .info-hero{position:relative;overflow:hidden;padding:clamp(1.6rem,4vw,2.8rem);border-radius:23px;color:#fff;background:linear-gradient(130deg,#243b4d 0%,#2c6175 58%,#367e86 100%);box-shadow:0 14px 34px rgba(31,65,75,.14)}
-    .info-hero:after{content:"";position:absolute;width:250px;height:250px;right:-75px;top:-105px;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 55px rgba(255,255,255,.025)}
-    .info-kicker{position:relative;margin:0 0 .65rem;text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;opacity:.82}
-    .info-hero h1{position:relative;margin:0 0 .7rem;font-size:clamp(1.9rem,4vw,2.65rem);line-height:1.12}
-    .info-hero p{position:relative;max-width:720px;margin:0;line-height:1.7;color:rgba(255,255,255,.9)}
-    .novedad-card{margin-top:1.25rem;padding:clamp(1.2rem,3vw,1.9rem);background:#fff;border:1px solid #e6ebef;border-radius:19px;box-shadow:0 8px 24px rgba(30,50,65,.055)}
-    .novedad-meta{color:#28718b;font-size:.73rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
-    .novedad-card h2{margin:.48rem 0 .65rem;color:#2c3e50;font-size:clamp(1.2rem,2.5vw,1.48rem)}
-    .novedad-card h3{margin:1.2rem 0 .45rem;color:#34495e;font-size:1rem}
-    .novedad-card p,.novedad-card li{color:#596875;line-height:1.7;font-size:.95rem}
-    .novedad-card p{margin:.55rem 0}
-    .novedad-card ul,.novedad-card ol{padding-left:1.25rem;margin:.55rem 0}
-    .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:1.1rem}
-    .feature{padding:1rem;border:1px solid #e7edf1;border-radius:14px;background:linear-gradient(145deg,#fbfcfd,#f5f8fa)}
-    .feature strong{display:block;margin-bottom:.35rem;color:#34495e}
-    .feature p{margin:0;font-size:.88rem}
-    .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1rem}
-    .step-panel{padding:1.1rem;border:1px solid #e4ebef;border-radius:15px;background:#f9fbfc}
-    .step-panel h3{display:flex;align-items:center;gap:8px;margin:0 0 .65rem;font-size:1rem}
-    .step-panel h3 span{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:50%;background:#e6f0f4;color:#2d687d;font-size:.8rem}
-    .step-panel ol{padding-left:1.2rem;margin:.4rem 0}
-    .step-panel li{margin:.35rem 0;font-size:.9rem}
-    .mini-note{margin-top:1rem;padding:1rem 1.1rem;border-left:3px solid #d4a043;border-radius:0 12px 12px 0;background:#fff9ed;color:#655b48;font-size:.9rem;line-height:1.65}
-    .privacy-note{border-left-color:#7dacbf;background:#f1f7fa;color:#526675}
-    .novedad-links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
-    .novedad-links a{display:inline-flex;align-items:center;padding:.68rem 1rem;border-radius:30px;background:#edf4f7;color:#245c73;text-decoration:none;font-weight:700;font-size:.88rem;transition:background .18s}
-    .novedad-links a:hover{background:#dcecf2}
-    .faq{margin-top:.7rem;border-top:1px solid #e8edf0}
-    .faq details{padding:.85rem 0;border-bottom:1px solid #e8edf0}
-    .faq summary{color:#34495e;font-weight:700;cursor:pointer;line-height:1.5}
-    .faq details p{margin:.6rem 0 0}
-    .info-footnote{margin:1.35rem .2rem 0;color:#82909b;text-align:center;font-size:.82rem;line-height:1.6}
-    @media(max-width:640px){.info-page{margin:1.2rem auto 2.5rem}.feature-grid,.steps{grid-template-columns:1fr}.novedad-card{border-radius:16px}.info-hero{border-radius:18px}}
+    .novedades-page{--ink:#2c3e50;--muted:#687887;--line:#e3eaf0;--blue:#2c7da0;--teal:#2b7a78;--gold:#d4a043;width:min(1080px,calc(100% - 32px));margin:2rem auto 4rem;color:var(--ink)}
+    .news-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);align-items:center;gap:2rem;padding:clamp(1.6rem,5vw,3.3rem);border-radius:27px;color:#fff;background:linear-gradient(125deg,#243746 0%,#2c5b70 58%,#2b7a6c 100%);box-shadow:0 18px 48px rgba(35,58,73,.16)}
+    .news-hero:after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-115px;top:-160px;border:1px solid rgba(255,255,255,.17);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+    .news-kicker{margin:0 0 .8rem;color:#d7e8ed;font-size:.73rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+    .news-hero h1{max-width:650px;margin:0 0 .9rem;color:#fff;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:-.035em}
+    .news-hero-copy{max-width:650px;margin:0;color:rgba(255,255,255,.88);font-size:1.02rem;line-height:1.75}
+    .news-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.45rem}
+    .news-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.72rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:800;transition:transform .2s,background .2s}
+    .news-btn:hover{transform:translateY(-2px)}
+    .news-btn-main{background:#f5b042;color:#243746;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+    .news-btn-soft{color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
+    .hero-orbit{display:grid;place-items:center;min-height:210px}
+    .orbit-card{position:relative;width:min(100%,260px);padding:17px;border:1px solid rgba(255,255,255,.23);border-radius:21px;background:rgba(255,255,255,.11);backdrop-filter:blur(12px);transform:rotate(3deg);box-shadow:0 16px 38px rgba(0,0,0,.13)}
+    .orbit-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.2);font-size:.72rem;font-weight:800;color:#e5f1f2}
+    .orbit-dot{width:8px;height:8px;border-radius:50%;background:#f5b042;box-shadow:0 0 0 5px rgba(245,176,66,.16)}
+    .orbit-message{display:flex;gap:10px;align-items:center;padding:12px 0 2px}
+    .orbit-icon{display:grid;place-items:center;width:43px;height:43px;flex:none;border-radius:13px;background:rgba(255,255,255,.16);font-size:1.25rem}
+    .orbit-lines{flex:1}.orbit-lines i{display:block;height:7px;margin:6px 0;border-radius:8px;background:rgba(255,255,255,.65)}.orbit-lines i:last-child{width:62%;background:rgba(255,255,255,.28)}
+    .news-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0 2.4rem;padding:.65rem;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 7px 22px rgba(44,62,80,.045)}
+    .news-nav a{padding:.55rem .8rem;border-radius:10px;color:#526575;font-size:.82rem;font-weight:800;text-decoration:none}.news-nav a:hover{background:#eef5f7;color:#236b87}
+    .news-section{margin-top:2.8rem;scroll-margin-top:22px}
+    .section-head{max-width:760px;margin-bottom:1.2rem}.section-eyebrow{margin:0 0 .45rem;color:var(--teal);font-size:.72rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+    .section-head h2{margin:0;color:var(--ink);font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.025em}
+    .section-head>p:last-child{margin:.65rem 0 0;color:var(--muted);line-height:1.7}
+    .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+    .feature-card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:.85rem;padding:1.1rem;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#fff,#fbfcfd);box-shadow:0 7px 20px rgba(44,62,80,.035)}
+    .feature-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#edf5f7;font-size:1.2rem}
+    .feature-card strong{display:block;margin:.08rem 0 .3rem;color:var(--ink);font-size:.94rem}.feature-card p{margin:0;color:var(--muted);font-size:.87rem;line-height:1.6}
+    .step-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+    .step-card{display:grid;grid-template-columns:42px minmax(0,1fr);gap:.85rem;padding:1.15rem;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 7px 20px rgba(44,62,80,.035)}
+    .step-no{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#2c7da0,#2b7a78);color:#fff;font-weight:850;box-shadow:0 6px 14px rgba(44,125,160,.18)}
+    .step-card h3{margin:.1rem 0 .4rem;color:var(--ink);font-size:1rem}.step-card p{margin:.3rem 0;color:var(--muted);font-size:.89rem;line-height:1.65}
+    .step-card a,.news-inline{color:#236b87;font-weight:800;text-decoration:none}.step-card a:hover,.news-inline:hover{text-decoration:underline}
+    .install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .install-card{position:relative;overflow:hidden;padding:1.35rem;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#fff,#f8fafb)}
+    .install-head{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}.device-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#eaf2f6;font-size:1.45rem}
+    .install-head h3{margin:0;color:var(--ink);font-size:1.1rem}.install-head p{margin:.2rem 0 0;color:var(--muted);font-size:.8rem}
+    .install-card ol{padding-left:1.25rem;margin:.4rem 0}.install-card li{padding-left:.2rem;margin:.55rem 0;color:#596875;font-size:.88rem;line-height:1.62}
+    .install-tip{margin-top:1rem;padding:.85rem .95rem;border-radius:13px;background:#eef5f7;color:#526675;font-size:.83rem;line-height:1.6}
+    .note{display:flex;gap:.85rem;align-items:flex-start;margin-top:1rem;padding:1rem 1.1rem;border:1px solid #f0e2c3;border-radius:15px;background:#fffaf0;color:#67583b}
+    .note-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:#f8edcf;font-size:1rem}.note p{margin:0;font-size:.88rem;line-height:1.65}
+    .note-blue{border-color:#dce9ef;background:#f1f7fa;color:#526675}.note-blue .note-icon{background:#e1edf2}
+    .check-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1rem;margin:.7rem 0 0;padding:0;list-style:none}
+    .check-list li{position:relative;padding:.15rem 0 .15rem 1.45rem;color:var(--muted);font-size:.9rem;line-height:1.6}.check-list li:before{content:"✓";position:absolute;left:0;top:.1rem;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e8f2ed;color:#2b7a2b;font-size:.72rem;font-weight:900}
+    .faq{margin-top:.5rem;border-top:1px solid var(--line)}.faq details{padding:.9rem .1rem;border-bottom:1px solid var(--line)}.faq summary{color:var(--ink);font-weight:800;cursor:pointer;line-height:1.5}.faq details p{margin:.6rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.65}
+    .news-links{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.15rem}.news-links a{display:inline-flex;align-items:center;padding:.65rem .95rem;border:1px solid #dce7ec;border-radius:999px;background:#f2f7f9;color:#285f75;text-decoration:none;font-size:.85rem;font-weight:800}.news-links a:hover{background:#e4f0f4}
+    .news-end{margin-top:2.8rem;padding:clamp(1.5rem,4vw,2.3rem);border:1px solid #dce9e8;border-radius:22px;background:linear-gradient(125deg,#eef6f5,#f5f8fa);text-align:center}
+    .news-end h2{margin:0 0 .55rem;color:var(--ink);font-size:clamp(1.5rem,3vw,2rem)}.news-end p{max-width:650px;margin:.5rem auto 1.15rem;color:var(--muted);line-height:1.7}
+    .news-end .news-btn-soft{color:var(--ink);border-color:#d2e0e5;background:#fff}
+    .news-foot{margin:1.1rem 0 0;color:#7a8994;text-align:center;font-size:.77rem;line-height:1.55}
+    @media(max-width:760px){.news-hero{grid-template-columns:1fr}.hero-orbit{display:none}}
+    @media(max-width:620px){.novedades-page{width:calc(100% - 22px);margin:1rem auto 2.5rem}.feature-grid,.step-grid,.install-grid,.check-list{grid-template-columns:1fr}.news-hero{border-radius:21px}.news-nav{gap:.2rem}.news-nav a{padding:.5rem .58rem;font-size:.76rem}.feature-card,.step-card{padding:1rem}}
+    @media(prefers-reduced-motion:reduce){.news-btn{transition:none}.news-btn:hover{transform:none}}
   </style>
 </head>
 <body>
   <div id="header-container"></div>
-  <main class="info-page">
-    <section class="info-hero">
-      <p class="info-kicker">El Barrio · Actualizaciones</p>
-      <h1>Más cerca, incluso cuando no estás mirando.</h1>
-      <p>Ahora puedes conversar directamente con otras personas conectadas y recibir alertas de El Barrio en tu teléfono. Aquí te contamos cómo aprovechar estas herramientas y cómo instalar la plataforma como una app.</p>
+
+  <main class="novedades-page">
+    <section class="news-hero">
+      <div>
+        <p class="news-kicker">El Barrio · Novedades y herramientas</p>
+        <h1>Más cerca de tu comunidad, estés donde estés.</h1>
+        <p class="news-hero-copy">Conoce las herramientas que hacen más fácil participar: conversa en privado, recibe notificaciones y lleva El Barrio en la pantalla de tu teléfono. Te explicamos cómo usar cada función, paso a paso.</p>
+        <div class="news-actions">
+          <a class="news-btn news-btn-main" href="#mensajeria">Conocer las funciones <span aria-hidden="true">→</span></a>
+          <a class="news-btn news-btn-soft" href="#instalar">Instalar en mi teléfono</a>
+        </div>
+      </div>
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit-card">
+          <div class="orbit-top"><span>EL BARRIO</span><span class="orbit-dot"></span></div>
+          <div class="orbit-message"><span class="orbit-icon">💬</span><div class="orbit-lines"><i></i><i></i></div></div>
+          <div class="orbit-message"><span class="orbit-icon">🔔</span><div class="orbit-lines"><i></i><i></i></div></div>
+          <div class="orbit-message"><span class="orbit-icon">📲</span><div class="orbit-lines"><i></i><i></i></div></div>
+        </div>
+      </div>
     </section>
 
-    <article class="novedad-card" id="mensajeria">
-      <div class="novedad-meta">Nueva función · Mensajería privada</div>
-      <h2>Habla directamente con quien está conectado</h2>
-      <p>¿Viste un aviso que te interesa o quieres ponerte en contacto con alguien de la comunidad? En El Barrio ya puedes iniciar una conversación privada con otro usuario que aparezca conectado en ese momento.</p>
-      <div class="feature-grid">
-        <div class="feature"><strong>Conversaciones entre dos personas</strong><p>Los mensajes solo son visibles para quien los envía y quien los recibe.</p></div>
-        <div class="feature"><strong>Usuarios conectados ahora</strong><p>Desde tu panel puedes seleccionar a una persona disponible e iniciar el chat.</p></div>
-        <div class="feature"><strong>Formato y emojis</strong><p>Da formato al texto con negritas, cursivas, subrayado, tachado y listas sencillas. También puedes enviar emojis.</p></div>
-        <div class="feature"><strong>Contador de mensajes nuevos</strong><p>El botón «Mis mensajes» muestra cuántos mensajes tienes pendientes de leer.</p></div>
-      </div>
-      <h3>¿Cómo iniciar un mensaje?</h3>
-      <ol>
-        <li>Inicia sesión en El Barrio.</li>
-        <li>Entra a tu panel de administración y localiza «Usuarios conectados ahora».</li>
-        <li>Selecciona el nombre de la persona con quien deseas conversar.</li>
-        <li>Escribe tu mensaje, agrega formato o emojis y pulsa «Enviar».</li>
-        <li>Para volver a una conversación anterior, abre «Mis mensajes».</li>
-      </ol>
-      <p><strong>Importante:</strong> la mensajería está disponible únicamente para usuarios con sesión iniciada. Para comenzar una conversación nueva, la otra persona debe aparecer conectada.</p>
-    </article>
+    <nav class="news-nav" aria-label="Secciones de novedades">
+      <a href="#mensajeria">Mensajes privados</a>
+      <a href="#notificaciones">Notificaciones</a>
+      <a href="#instalar">Instalar El Barrio</a>
+      <a href="#ayuda">Preguntas frecuentes</a>
+    </nav>
 
-    <article class="novedad-card">
-      <div class="novedad-meta">Mantente al tanto · Notificaciones push</div>
-      <h2>El Barrio puede avisarte aunque no tengas la página abierta</h2>
-      <p>Las alertas push permiten que el navegador o la app instalada muestre una notificación cuando El Barrio envía un aviso. Así puedes enterarte de novedades sin tener que entrar constantemente a revisar la página.</p>
-      <div class="feature-grid">
-        <div class="feature"><strong>Te mantienen al día</strong><p>Recibe avisos relevantes de la actividad de El Barrio directamente en tu dispositivo.</p></div>
-        <div class="feature"><strong>Acceso directo</strong><p>Al tocar una notificación puedes abrir El Barrio y consultar el contenido relacionado.</p></div>
-        <div class="feature"><strong>Menos revisiones manuales</strong><p>No necesitas mantener la página abierta para que el dispositivo pueda mostrar una alerta push.</p></div>
-        <div class="feature"><strong>Tú decides</strong><p>Las notificaciones dependen del permiso que otorgues al navegador o a la app instalada. Puedes cambiarlo desde los ajustes del dispositivo.</p></div>
+    <section class="news-section" id="mensajeria">
+      <div class="section-head">
+        <p class="section-eyebrow">Nueva función · Mensajería privada</p>
+        <h2>Conversa directamente con otros vecinos</h2>
+        <p>¿Viste un aviso que te interesa o quieres ponerte en contacto con alguien de la comunidad? Puedes iniciar una conversación privada con otro usuario que aparezca conectado.</p>
       </div>
-      <div class="mini-note">Las alertas push son distintas de los mensajes privados. Activar las notificaciones de El Barrio no significa que recibirás una alerta push por cada mensaje del chat. La entrega también depende de la conexión, los permisos y los ajustes de ahorro de batería del dispositivo.</div>
-    </article>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">🔒</span><div><strong>Conversaciones privadas</strong><p>Los mensajes son visibles para quien los envía y quien los recibe.</p></div></article>
+        <article class="feature-card"><span class="feature-icon">🟢</span><div><strong>Personas conectadas</strong><p>Desde tu panel puedes identificar a usuarios disponibles e iniciar un chat.</p></div></article>
+        <article class="feature-card"><span class="feature-icon">✍️</span><div><strong>Texto con formato</strong><p>Usa negritas, cursivas, subrayado, tachado y listas sencillas. También puedes enviar emojis.</p></div></article>
+        <article class="feature-card"><span class="feature-icon">💬</span><div><strong>Mensajes pendientes</strong><p>El botón «Mis mensajes» muestra cuántos mensajes tienes pendientes de leer.</p></div></article>
+      </div>
+      <div class="section-head" style="margin-top:1.7rem;margin-bottom:.8rem"><h2 style="font-size:1.25rem">Cómo iniciar una conversación</h2></div>
+      <div class="step-grid">
+        <article class="step-card"><span class="step-no">01</span><div><h3>Inicia sesión</h3><p>Entra a El Barrio con tu correo y contraseña. La mensajería requiere una cuenta activa.</p></div></article>
+        <article class="step-card"><span class="step-no">02</span><div><h3>Abre tu panel</h3><p>Busca el apartado «Usuarios conectados ahora» en el área de administración.</p></div></article>
+        <article class="step-card"><span class="step-no">03</span><div><h3>Elige a la persona</h3><p>Selecciona el nombre de quien aparece conectado y con quien deseas conversar.</p></div></article>
+        <article class="step-card"><span class="step-no">04</span><div><h3>Escribe y envía</h3><p>Redacta tu mensaje, agrega formato o emojis si quieres y pulsa «Enviar».</p></div></article>
+        <article class="step-card"><span class="step-no">05</span><div><h3>Regresa cuando quieras</h3><p>Para continuar una conversación anterior, abre «Mis mensajes».</p></div></article>
+      </div>
+      <div class="note"><span class="note-icon">ℹ️</span><p><strong>Ten en cuenta:</strong> para iniciar una conversación nueva, la otra persona debe aparecer conectada. La mensajería está disponible para usuarios que hayan iniciado sesión.</p></div>
+    </section>
 
-    <article class="novedad-card">
-      <div class="novedad-meta">Guía rápida · Instala El Barrio en tu teléfono</div>
-      <h2>Agrega El Barrio a tu pantalla de inicio</h2>
-      <p>El Barrio es una aplicación web progresiva (PWA). Puedes agregarla a la pantalla de inicio para abrirla en una ventana propia, sin tener que buscar la dirección cada vez. Para recibir notificaciones push en iPhone o iPad, es necesario agregar primero la web a la pantalla de inicio y abrirla desde su icono.</p>
-      <div class="steps">
-        <section class="step-panel">
-          <h3><span>iOS</span> iPhone y iPad</h3>
+    <section class="news-section" id="notificaciones">
+      <div class="section-head">
+        <p class="section-eyebrow">Mantente al tanto · Notificaciones push</p>
+        <h2>Recibe avisos de El Barrio en tu dispositivo</h2>
+        <p>Las notificaciones push permiten que tu navegador o la aplicación instalada muestre una alerta cuando El Barrio envía una notificación. Así puedes enterarte de novedades sin entrar constantemente a revisar la página.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">🔔</span><div><strong>Te mantienen al día</strong><p>Recibe notificaciones de la actividad de El Barrio directamente en tu dispositivo.</p></div></article>
+        <article class="feature-card"><span class="feature-icon">↗️</span><div><strong>Acceso directo</strong><p>Al tocar una notificación puedes abrir El Barrio y consultar el contenido relacionado.</p></div></article>
+        <article class="feature-card"><span class="feature-icon">📭</span><div><strong>No necesitas dejar la página abierta</strong><p>Las alertas push están diseñadas para llegar aunque no estés navegando en el sitio.</p></div></article>
+        <article class="feature-card"><span class="feature-icon">⚙️</span><div><strong>Tú decides</strong><p>Necesitas conceder permiso. Puedes cambiarlo o retirarlo desde los ajustes de tu dispositivo.</p></div></article>
+      </div>
+      <div class="note note-blue"><span class="note-icon">🔎</span><p><strong>Mensajes y notificaciones no son lo mismo.</strong> Activar las notificaciones de El Barrio no significa que recibirás una alerta push por cada mensaje del chat. La entrega también depende de la conexión, los permisos y los ajustes de ahorro de batería del dispositivo.</p></div>
+    </section>
+
+    <section class="news-section" id="instalar">
+      <div class="section-head">
+        <p class="section-eyebrow">Guía rápida · Instala El Barrio</p>
+        <h2>Lleva El Barrio a la pantalla de inicio de tu teléfono</h2>
+        <p>El Barrio es una aplicación web progresiva (PWA). Puedes agregarla a tu pantalla de inicio para abrirla desde su propio icono, sin tener que escribir la dirección cada vez.</p>
+      </div>
+      <div class="install-grid">
+        <article class="install-card">
+          <div class="install-head"><span class="device-icon"></span><div><h3>iPhone y iPad</h3><p>Usa Safari · iOS/iPadOS 16.4 o posterior para push</p></div></div>
           <ol>
-            <li>Abre <strong>Safari</strong> y entra a <a href="https://elbarrio.me">elbarrio.me</a>.</li>
-            <li>Toca el botón <strong>Compartir</strong> (cuadro con flecha hacia arriba).</li>
-            <li>Desplázate y selecciona <strong>Agregar a pantalla de inicio</strong>.</li>
-            <li>Si aparece la opción, activa <strong>Abrir como app web</strong>. Después toca <strong>Agregar</strong>.</li>
+            <li>Abre <strong>Safari</strong> y visita <a class="news-inline" href="https://elbarrio.me">elbarrio.me</a>.</li>
+            <li>Toca <strong>Compartir</strong>, el icono del cuadro con una flecha hacia arriba.</li>
+            <li>Desplázate por las opciones y selecciona <strong>Agregar a pantalla de inicio</strong>.</li>
+            <li>Si aparece, activa <strong>Abrir como app web</strong> y toca <strong>Agregar</strong>.</li>
             <li>Busca el icono de El Barrio en tu pantalla de inicio y ábrelo desde ahí.</li>
-            <li>Inicia sesión. Cuando El Barrio solicite permiso para enviarte notificaciones, selecciona <strong>Permitir</strong>.</li>
+            <li>Inicia sesión. Si aparece la solicitud de notificaciones, selecciona <strong>Permitir</strong>.</li>
           </ol>
-          <p><strong>Requisito:</strong> las notificaciones web en iOS/iPadOS están disponibles desde la versión 16.4 y requieren que la web esté agregada a la pantalla de inicio.</p>
-        </section>
-        <section class="step-panel">
-          <h3><span>Android</span> Teléfonos y tabletas</h3>
+          <div class="install-tip"><strong>Importante:</strong> en iPhone y iPad, las notificaciones web requieren agregar primero el sitio a la pantalla de inicio y abrirlo desde su icono. Esta función está disponible desde iOS/iPadOS 16.4.</div>
+        </article>
+        <article class="install-card">
+          <div class="install-head"><span class="device-icon">🤖</span><div><h3>Android</h3><p>Usa Chrome · Teléfonos y tabletas</p></div></div>
           <ol>
-            <li>Abre <strong>Chrome</strong> y visita <a href="https://elbarrio.me">elbarrio.me</a>.</li>
+            <li>Abre <strong>Chrome</strong> y visita <a class="news-inline" href="https://elbarrio.me">elbarrio.me</a>.</li>
             <li>Toca el menú de los tres puntos (⋮), en la parte superior.</li>
             <li>Selecciona <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla principal</strong>, según lo que muestre tu dispositivo.</li>
             <li>Confirma la instalación y abre El Barrio desde el nuevo icono.</li>
             <li>Inicia sesión. Si aparece la solicitud de notificaciones, toca <strong>Permitir</strong>.</li>
           </ol>
-          <p>Los nombres de las opciones pueden variar ligeramente según la marca del teléfono y la versión de Android o Chrome.</p>
-        </section>
+          <div class="install-tip">Los nombres de las opciones pueden variar ligeramente según la marca del teléfono y la versión de Android o Chrome.</div>
+        </article>
       </div>
-      <h3>Si no aparece la solicitud de notificaciones</h3>
-      <ul>
+      <div class="section-head" style="margin-top:1.8rem;margin-bottom:.5rem"><h2 style="font-size:1.25rem">¿No aparece la solicitud de notificaciones?</h2></div>
+      <ul class="check-list">
         <li>Comprueba que abriste El Barrio desde el icono instalado, especialmente en iPhone o iPad.</li>
         <li>Revisa que las notificaciones estén permitidas para Safari o para la app web de El Barrio, según el sistema.</li>
         <li>En Android, revisa los permisos de notificación de Chrome o de la app instalada.</li>
         <li>Si antes elegiste «No permitir», cambia el permiso desde los ajustes del navegador o del dispositivo.</li>
         <li>Verifica que no estén activos modos que silencien notificaciones, como No molestar o algún modo de concentración.</li>
       </ul>
-      <div class="mini-note privacy-note">La instalación es gratuita y no descarga una app desde una tienda. Solo agrega un acceso de El Barrio a tu pantalla de inicio. Puedes quitarlo cuando quieras. Las notificaciones no sustituyen la consulta directa de la plataforma.</div>
-    </article>
+      <div class="note note-blue"><span class="note-icon">📲</span><p><strong>La instalación es gratuita.</strong> No descargas una app desde una tienda: agregas El Barrio a tu pantalla de inicio. Puedes quitarlo cuando quieras. Las notificaciones no sustituyen la consulta directa de la plataforma.</p></div>
+    </section>
 
-    <article class="novedad-card">
-      <div class="novedad-meta">Un par de recomendaciones</div>
-      <h2>Haz que la comunidad funcione mejor</h2>
-      <ul>
-        <li><strong>Mantén tu sesión iniciada</strong> cuando quieras consultar quién está conectado o utilizar los mensajes privados.</li>
-        <li><strong>Activa las alertas</strong> si quieres enterarte de novedades sin revisar El Barrio a cada rato.</li>
-        <li><strong>Comparte información útil y clara</strong>: una ubicación aproximada, horarios y datos concretos ayudan a que los avisos sean más útiles.</li>
-        <li><strong>Cuida tus datos personales</strong>: evita enviar contraseñas, datos bancarios o información sensible por mensajería.</li>
-        <li><strong>Consulta el aviso de privacidad</strong> para conocer el tratamiento de tus datos y los canales de contacto.</li>
+    <section class="news-section">
+      <div class="section-head">
+        <p class="section-eyebrow">Pequeños hábitos, mejor comunidad</p>
+        <h2>Recomendaciones para aprovechar El Barrio</h2>
+      </div>
+      <ul class="check-list">
+        <li>Mantén tu sesión iniciada cuando quieras consultar quién está conectado o utilizar los mensajes privados.</li>
+        <li>Activa las alertas si quieres enterarte de novedades sin revisar El Barrio a cada rato.</li>
+        <li>Comparte información útil y clara: ubicación aproximada, horarios y datos concretos.</li>
+        <li>Evita enviar contraseñas, datos bancarios o información sensible por mensajería.</li>
+        <li>Consulta el aviso de privacidad para conocer el tratamiento de tus datos y los canales de contacto.</li>
       </ul>
-      <div class="novedad-links">
+      <div class="news-links">
         <a href="/index.html">Explorar avisos</a>
         <a href="/como-funciona.html">Cómo funciona El Barrio</a>
         <a href="/privacidad.html">Aviso de privacidad</a>
       </div>
-    </article>
+    </section>
 
-    <article class="novedad-card">
-      <div class="novedad-meta">Preguntas frecuentes</div>
-      <h2>Antes de empezar</h2>
+    <section class="news-section" id="ayuda">
+      <div class="section-head">
+        <p class="section-eyebrow">Resolvemos tus dudas</p>
+        <h2>Preguntas frecuentes</h2>
+      </div>
       <div class="faq">
         <details><summary>¿Necesito instalar El Barrio para consultar avisos?</summary><p>No. Puedes navegar desde el navegador. Agregarlo a la pantalla de inicio es opcional, aunque es necesario en iPhone o iPad para recibir notificaciones push web.</p></details>
         <details><summary>¿Puedo escribirle a cualquier persona?</summary><p>La mensajería privada está disponible para usuarios autenticados. Para iniciar una conversación nueva, selecciona a alguien que aparezca en la lista de usuarios conectados.</p></details>
         <details><summary>¿Las notificaciones llegan si cierro El Barrio?</summary><p>Las notificaciones push están diseñadas para mostrarse aunque no tengas la página abierta. Su entrega depende de los permisos del dispositivo, la conexión y las restricciones de batería o del sistema operativo.</p></details>
         <details><summary>¿Puedo desactivar las alertas?</summary><p>Sí. Puedes retirar el permiso de notificaciones desde los ajustes del navegador o del dispositivo. Seguirás pudiendo entrar a El Barrio manualmente.</p></details>
       </div>
-    </article>
+    </section>
 
-    <p class="info-footnote">El Barrio sigue evolucionando. Iremos documentando aquí las herramientas nuevas y los cambios importantes para que sepas qué puedes hacer y cómo aprovecharlo.</p>
+    <section class="news-end">
+      <p class="section-eyebrow">El Barrio te respalda</p>
+      <h2>Ya conoces las herramientas. Ahora úsalas.</h2>
+      <p>Explora los avisos, conversa con tu comunidad y mantente al tanto de lo que sucede cerca de ti.</p>
+      <div class="news-actions" style="justify-content:center">
+        <a class="news-btn news-btn-main" href="/index.html">Explorar El Barrio</a>
+        <a class="news-btn news-btn-soft" href="/como-funciona.html">Ver guía de uso</a>
+      </div>
+    </section>
+    <p class="news-foot">El Barrio sigue evolucionando. Aquí documentamos sus herramientas y cambios importantes para que sepas qué puedes hacer y cómo aprovecharlo.</p>
   </main>
+
   <div id="footer-container"></div>
   <script src="/js/api.js?v=20261106-6"></script>
   <script src="/js/ui.js?v=20261110-1"></script>
