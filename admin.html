@@ -1549,10 +1549,8 @@
                 <div class="campo">
                     <label>🎬 Subir imagen o video</label>
                     <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
-                        <button type="button" id="btn-seleccionar-imagen" class="boton"
-                            style="background: #2c7da0; flex:1;">📸 Seleccionar imagen</button>
-                        <button type="button" id="btn-seleccionar-video" class="boton"
-                            style="background: #5a6e7c; flex:1;">🎥 Seleccionar video</button>
+                        <button type="button" id="btn-seleccionar-imagen" class="boton edit-media-btn edit-media-image">📷 <span>Seleccionar imagen</span></button>
+                        <button type="button" id="btn-seleccionar-video" class="boton edit-media-btn edit-media-video">▶ <span>Seleccionar video</span></button>
                     </div>
                     <input type="file" id="archivo-multimedia" accept="image/*,video/*" style="display: none;">
                     <div id="vista-previa-multimedia" style="margin-top: 12px; text-align: center;"></div>
@@ -3255,6 +3253,23 @@
         html body #modal-ficha-usuario .fu-panel > .fu-section{
           margin-left:15px!important;margin-right:15px!important;
         }
+      }
+
+
+      /* Los controles multimedia del alta reutilizan el mismo diseño del editor. */
+      #form-aviso .edit-media-btn{
+        display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+        min-width:0!important;min-height:48px!important;padding:11px 13px!important;
+        border:1px solid #d6e2eb!important;border-radius:13px!important;
+        color:#29465a!important;font:650 .86rem/1.2 system-ui,sans-serif!important;
+        cursor:pointer!important;box-shadow:0 3px 10px rgba(35,60,80,.07)!important;
+        transition:background .16s ease,border-color .16s ease,transform .16s ease!important;
+      }
+      #form-aviso .edit-media-image{background:#edf5fa!important}
+      #form-aviso .edit-media-video{background:#f1f3f6!important}
+      #form-aviso .edit-media-btn:active{transform:scale(.985)!important}
+      @media(max-width:700px){
+        #form-aviso .edit-media-btn{min-height:50px!important;padding:10px 8px!important;font-size:.82rem!important}
       }
 
     </style>
