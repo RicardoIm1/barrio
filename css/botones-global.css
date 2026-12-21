@@ -22,7 +22,8 @@
 
 /* Base: geometría, tipografía y respuesta táctil compartidas.
    Los fondos locales se conservan salvo en las variantes semánticas. */
-button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]),\ninput[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"] {
+button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]),
+input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"] {
   font-family: inherit;
   font-weight: 650;
   border-radius: var(--eb-btn-radius);
@@ -31,7 +32,8 @@ button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):
   -webkit-tap-highlight-color: transparent;
 }
 
-button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]):focus-visible,\ninput[type="button"]:focus-visible, input[type="submit"]:focus-visible, input[type="reset"]:focus-visible, a.btn:focus-visible, a.boton:focus-visible, [role="button"]:focus-visible {
+button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]):focus-visible,
+input[type="button"]:focus-visible, input[type="submit"]:focus-visible, input[type="reset"]:focus-visible, a.btn:focus-visible, a.boton:focus-visible, [role="button"]:focus-visible {
   outline: 3px solid var(--eb-btn-focus);
   outline-offset: 2px;
 }
