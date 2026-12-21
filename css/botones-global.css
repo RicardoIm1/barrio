@@ -1,0 +1,171 @@
+/* =========================================================
+   EL BARRIO · SISTEMA VISUAL DE BOTONES
+   Una familia visual, con jerarquías según la intención.
+   No altera controles de formulario ni botones de icono/juego.
+========================================================= */
+
+:root {
+  --eb-btn-radius: 10px;
+  --eb-btn-height: 38px;
+  --eb-btn-font: inherit;
+  --eb-btn-primary: #2c3e50;
+  --eb-btn-primary-hover: #3b566d;
+  --eb-btn-secondary-bg: #eef2f5;
+  --eb-btn-secondary-text: #40586d;
+  --eb-btn-secondary-border: #dce4ea;
+  --eb-btn-success: #2b7a52;
+  --eb-btn-success-hover: #236744;
+  --eb-btn-danger: #a9443f;
+  --eb-btn-danger-bg: #fff1ef;
+  --eb-btn-focus: rgba(52, 152, 219, .32);
+}
+
+/* Base: geometría, tipografía y respuesta táctil compartidas.
+   Los fondos locales se conservan salvo en las variantes semánticas. */
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]):not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar) {
+  font-family: inherit;
+  font-weight: 650;
+  border-radius: var(--eb-btn-radius);
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease,
+              box-shadow .18s ease, transform .18s ease, opacity .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]):not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):focus-visible {
+  outline: 3px solid var(--eb-btn-focus);
+  outline-offset: 2px;
+}
+
+/* Primario: avanzar, guardar, publicar o confirmar. */
+.btn-primary,
+.btn-login,
+.btn-admin,
+.boton:not(.boton-secundario),
+#btnRegistrar,
+#form-editar button[type="submit"],
+.promo-admin-card button:not(.secondary):not(.danger),
+input[type="submit"] {
+  background: var(--eb-btn-primary);
+  color: #fff;
+  border: 1px solid var(--eb-btn-primary);
+  box-shadow: 0 2px 5px rgba(34, 55, 72, .12);
+}
+
+.btn-primary:hover,
+.btn-login:hover,
+.btn-admin:hover,
+.boton:not(.boton-secundario):hover,
+#btnRegistrar:hover,
+#form-editar button[type="submit"]:hover,
+.promo-admin-card button:not(.secondary):not(.danger):hover,
+input[type="submit"]:hover {
+  background: var(--eb-btn-primary-hover);
+  border-color: var(--eb-btn-primary-hover);
+  box-shadow: 0 4px 10px rgba(34, 55, 72, .16);
+}
+
+/* Secundario: volver, editar, consultar o cancelar sin riesgo. */
+.btn-secondary,
+.btn-cancel,
+.btn-edit,
+.boton-secundario,
+.secondary,
+#btnVerChecklist,
+.edit-modal-actions button,
+#form-editar button[type="button"] {
+  background: var(--eb-btn-secondary-bg);
+  color: var(--eb-btn-secondary-text);
+  border: 1px solid var(--eb-btn-secondary-border);
+  box-shadow: none;
+}
+
+.btn-secondary:hover,
+.btn-cancel:hover,
+.btn-edit:hover,
+.boton-secundario:hover,
+.secondary:hover,
+#btnVerChecklist:hover,
+.edit-modal-actions button:hover,
+#form-editar button[type="button"]:hover {
+  background: #e3ebf0;
+  border-color: #cbd8e1;
+  color: #2c4355;
+}
+
+/* Confirmación positiva: acciones que completan un proceso. */
+.btn-success,
+.btn-confirm,
+.btn-publicar,
+button[data-variant="success"] {
+  background: var(--eb-btn-success);
+  color: #fff;
+  border: 1px solid var(--eb-btn-success);
+}
+
+.btn-success:hover,
+.btn-confirm:hover,
+.btn-publicar:hover,
+button[data-variant="success"]:hover {
+  background: var(--eb-btn-success-hover);
+  border-color: var(--eb-btn-success-hover);
+}
+
+/* Destructivo: borrar o retirar contenido. */
+.btn-delete,
+.btn-danger,
+.danger,
+button[data-variant="danger"] {
+  background: var(--eb-btn-danger-bg);
+  color: var(--eb-btn-danger);
+  border: 1px solid #f0d2ce;
+  box-shadow: none;
+}
+
+.btn-delete:hover,
+.btn-danger:hover,
+.danger:hover,
+button[data-variant="danger"]:hover {
+  background: #fbe3e0;
+  border-color: #e8bdb7;
+  color: #87332f;
+}
+
+/* Estados universales, sin disfrazar botones deshabilitados de acciones activas. */
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]):disabled,
+:where(button, input[type="button"], input[type="submit"], input[type="reset"])[aria-disabled="true"] {
+  opacity: .56;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]):not(:disabled):active {
+  transform: translateY(1px);
+}
+
+/* Filtros y chips conservan su forma de selector, no de llamada a la acción. */
+.filtro {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.filtro:focus-visible {
+  outline: 3px solid var(--eb-btn-focus);
+  outline-offset: 2px;
+}
+
+/* Botones compactos de tablas y tarjetas: misma familia, menor escala. */
+.btn-sm,
+.btn-edit,
+.btn-delete {
+  min-height: 32px;
+  padding: .42rem .78rem;
+  border-radius: 8px;
+  font-size: .82rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]) {
+    transition: none;
+  }
+}
