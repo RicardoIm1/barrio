@@ -1,18 +1,21 @@
 /* =========================================================
    EL BARRIO · SISTEMA VISUAL DE BOTONES
+   Referencia: .como-btn / .como-btn-primary de como-funciona.html
    Una familia visual, con jerarquías según la intención.
-   No altera controles de formulario ni botones de icono/juego.
+   No altera funciones, listeners ni procesos de datos.
 ========================================================= */
 
 :root {
-  --eb-btn-radius: 10px;
-  --eb-btn-height: 38px;
-  --eb-btn-font: inherit;
-  --eb-btn-primary: #2c3e50;
-  --eb-btn-primary-hover: #3b566d;
-  --eb-btn-secondary-bg: #eef2f5;
-  --eb-btn-secondary-text: #40586d;
-  --eb-btn-secondary-border: #dce4ea;
+  --eb-btn-radius: 999px;
+  --eb-btn-height: 44px;
+  --eb-btn-padding: .75rem 1.15rem;
+  --eb-btn-weight: 750;
+  --eb-btn-primary: #f5b042;
+  --eb-btn-primary-text: #243746;
+  --eb-btn-primary-hover: #e9a12e;
+  --eb-btn-secondary-bg: #fff;
+  --eb-btn-secondary-text: #2c3e50;
+  --eb-btn-secondary-border: #d2e0e5;
   --eb-btn-success: #2b7a52;
   --eb-btn-success-hover: #236744;
   --eb-btn-danger: #a9443f;
@@ -20,15 +23,20 @@
   --eb-btn-focus: rgba(52, 152, 219, .32);
 }
 
-/* Base: geometría, tipografía y respuesta táctil compartidas.
-   Los fondos locales se conservan salvo en las variantes semánticas. */
+/* Geometría común inspirada en .como-btn. */
 button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]),
 input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: var(--eb-btn-height);
+  padding: var(--eb-btn-padding);
   font-family: inherit;
-  font-weight: 650;
+  font-weight: var(--eb-btn-weight);
   border-radius: var(--eb-btn-radius);
-  transition: background-color .18s ease, border-color .18s ease, color .18s ease,
-              box-shadow .18s ease, transform .18s ease, opacity .18s ease;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s, color .2s, opacity .2s;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -48,9 +56,9 @@ input[type="button"]:focus-visible, input[type="submit"]:focus-visible, input[ty
 .promo-admin-card button:not(.secondary):not(.danger),
 input[type="submit"] {
   background: var(--eb-btn-primary);
-  color: #fff;
+  color: var(--eb-btn-primary-text);
   border: 1px solid var(--eb-btn-primary);
-  box-shadow: 0 2px 5px rgba(34, 55, 72, .12);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .14);
 }
 
 .btn-primary:hover,
@@ -63,7 +71,8 @@ input[type="submit"] {
 input[type="submit"]:hover {
   background: var(--eb-btn-primary-hover);
   border-color: var(--eb-btn-primary-hover);
-  box-shadow: 0 4px 10px rgba(34, 55, 72, .16);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .17);
+  transform: translateY(-2px);
 }
 
 /* Secundario: volver, editar, consultar o cancelar sin riesgo. */
@@ -89,12 +98,14 @@ input[type="submit"]:hover {
 #btnVerChecklist:hover,
 .edit-modal-actions button:hover,
 #form-editar button[type="button"]:hover {
-  background: #e3ebf0;
-  border-color: #cbd8e1;
-  color: #2c4355;
+  background: #f4f8fa;
+  border-color: #bdcfd9;
+  color: #243746;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .09);
+  transform: translateY(-2px);
 }
 
-/* Confirmación positiva: acciones que completan un proceso. */
+/* Confirmación positiva: misma geometría, semántica verde. */
 .btn-success,
 .btn-confirm,
 .btn-publicar,
@@ -102,6 +113,7 @@ button[data-variant="success"] {
   background: var(--eb-btn-success);
   color: #fff;
   border: 1px solid var(--eb-btn-success);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .12);
 }
 
 .btn-success:hover,
@@ -110,9 +122,11 @@ button[data-variant="success"] {
 button[data-variant="success"]:hover {
   background: var(--eb-btn-success-hover);
   border-color: var(--eb-btn-success-hover);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .16);
+  transform: translateY(-2px);
 }
 
-/* Destructivo: borrar o retirar contenido. */
+/* Destructivo: misma geometría, advertencia clara sin exceso visual. */
 .btn-delete,
 .btn-danger,
 .danger,
@@ -130,9 +144,11 @@ button[data-variant="danger"]:hover {
   background: #fbe3e0;
   border-color: #e8bdb7;
   color: #87332f;
+  box-shadow: 0 8px 22px rgba(169, 68, 63, .12);
+  transform: translateY(-2px);
 }
 
-/* Estados universales, sin disfrazar botones deshabilitados de acciones activas. */
+/* Estados universales. */
 :where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]):disabled,
 :where(button, input[type="button"], input[type="submit"], input[type="reset"])[aria-disabled="true"] {
   opacity: .56;
@@ -141,14 +157,18 @@ button[data-variant="danger"]:hover {
   box-shadow: none;
 }
 
-button:not(:disabled):active, input[type="button"]:not(:disabled):active, input[type="submit"]:not(:disabled):active, input[type="reset"]:not(:disabled):active, a.btn:active, a.boton:active, [role="button"]:active {
+button:not(:disabled):active,
+input[type="button"]:not(:disabled):active,
+input[type="submit"]:not(:disabled):active,
+input[type="reset"]:not(:disabled):active,
+a.btn:active, a.boton:active, [role="button"]:active {
   transform: translateY(1px);
 }
 
-/* Filtros y chips conservan su forma de selector, no de llamada a la acción. */
+/* Filtros y chips conservan su forma de selector. */
 .filtro {
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .filtro:focus-visible {
@@ -156,13 +176,12 @@ button:not(:disabled):active, input[type="button"]:not(:disabled):active, input[
   outline-offset: 2px;
 }
 
-/* Botones compactos de tablas y tarjetas: misma familia, menor escala. */
+/* Acciones compactas de tablas y tarjetas: misma familia, menor escala. */
 .btn-sm,
 .btn-edit,
 .btn-delete {
   min-height: 32px;
   padding: .42rem .78rem;
-  border-radius: 8px;
   font-size: .82rem;
 }
 
