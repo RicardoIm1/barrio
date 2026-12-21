@@ -22,7 +22,7 @@
 
 /* Base: geometría, tipografía y respuesta táctil compartidas.
    Los fondos locales se conservan salvo en las variantes semánticas. */
-:where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]):not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar) {
+button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]),\ninput[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"] {
   font-family: inherit;
   font-weight: 650;
   border-radius: var(--eb-btn-radius);
@@ -31,7 +31,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-:where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]):not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):focus-visible {
+button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]):focus-visible,\ninput[type="button"]:focus-visible, input[type="submit"]:focus-visible, input[type="reset"]:focus-visible, a.btn:focus-visible, a.boton:focus-visible, [role="button"]:focus-visible {
   outline: 3px solid var(--eb-btn-focus);
   outline-offset: 2px;
 }
@@ -139,7 +139,7 @@ button[data-variant="danger"]:hover {
   box-shadow: none;
 }
 
-:where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]):not(:disabled):active {
+button:not(:disabled):active, input[type="button"]:not(:disabled):active, input[type="submit"]:not(:disabled):active, input[type="reset"]:not(:disabled):active, a.btn:active, a.boton:active, [role="button"]:active {
   transform: translateY(1px);
 }
 
@@ -165,7 +165,7 @@ button[data-variant="danger"]:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]) {
+  button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"] {
     transition: none;
   }
 }
