@@ -1644,7 +1644,7 @@ console.log("✅ Script de administración cargado - Conectado a API real");
     st.textContent = '.fila-usuario-detalle{cursor:pointer}.fila-usuario-detalle:focus-visible{outline:2px solid #4a90a4;outline-offset:2px}'+
       '#modal-ficha-usuario{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:clamp(8px,2vh,22px);box-sizing:border-box;background:rgba(12,24,38,.72);backdrop-filter:blur(10px)}'+
       '#modal-ficha-usuario .fu-panel{width:min(100%,760px);max-width:760px;max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:linear-gradient(145deg,#fff,#f4f7fb);color:#263849;border:1px solid #fff;border-radius:17px;box-shadow:0 18px 55px rgba(8,20,35,.28);padding:18px 20px;scrollbar-width:none;-ms-overflow-style:none}'+
-      '#modal-ficha-usuario .fu-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:0;background:transparent;border:0}'+
+      '#modal-ficha-usuario .fu-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:0;border:0}'+
       '#modal-ficha-usuario .fu-head h2{margin:0;font-size:15px;color:inherit}#modal-ficha-usuario .fu-sub{margin:4px 0 0;color:inherit;opacity:.84;font-size:11px;letter-spacing:.2px;overflow-wrap:anywhere}'+
       '#modal-ficha-usuario .fu-close{width:35px;height:35px;flex:0 0 35px;cursor:pointer;font-size:20px;line-height:1}'+
       '#modal-ficha-usuario .fu-section{margin-top:13px}#modal-ficha-usuario .fu-section h3{margin:0 0 8px;font-size:.88rem;color:#2c465c}'+
