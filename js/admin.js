@@ -2187,7 +2187,18 @@ async function subirMultimediaSupabase(file, tipo, modo, elementos) {
     } else {
       if (btn) { btn.disabled = true; btn.textContent = "Preparando video…"; }
       elementos.vista.innerHTML = "<p>Revisando duración y tamaño del video…</p>";
-      archivoSubida = await comprimirVideoEnNavegador(file, elementos);
+      try {
+        archivoSubida = await comprimirVideoEnNavegador(file, elementos);
+      } catch (errorCompresion) {
+        // En navegadores móviles sin captura de video, no bloquear un archivo
+        // que ya respeta el límite de Storage; se conserva sin normalizar.
+        if (file.size <= multimediaConfig.videos.maxBytes) {
+          console.warn("Se conserva el video original porque este navegador no pudo normalizarlo:", errorCompresion);
+          archivoSubida = file;
+        } else {
+          throw errorCompresion;
+        }
+      }
       if (archivoSubida.size > multimediaConfig.videos.maxBytes) throw new Error("El video final no puede superar 10 MB.");
     }
 
