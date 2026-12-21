@@ -2497,243 +2497,159 @@
             flex: 0 0 auto !important;
         }
 
-        /* Avisos en móvil: cada registro conserva sus datos, pero adopta formato de card. */
+        /* Cards inmersivas para ambas tablas: solo móvil. */
         @media (max-width: 680px) {
-            #tab-lista .admin-tabla-wrapper {
-                /* El listado queda limitado a unas cuatro filas de cards; el scroll vive aquí. */
-                max-height: min(calc(4 * 270px + 3 * 11px), 72dvh) !important;
+            #tab-lista .admin-tabla-wrapper,
+            #tab-usuarios .admin-tabla-wrapper {
+                height: min(630px, 72dvh);
+                max-height: min(630px, 72dvh);
                 overflow-x: hidden !important;
                 overflow-y: auto !important;
-                overscroll-behavior: contain;
+                overscroll-behavior-y: contain;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none !important;
                 -ms-overflow-style: none;
-                padding: 2px 5px 8px 1px;
+                padding: 2px 3px 8px;
             }
-
-            #tab-lista .admin-tabla-wrapper::-webkit-scrollbar {
-                display: none !important;
-                width: 0 !important;
-                height: 0 !important;
+            #tab-lista .admin-tabla-wrapper::-webkit-scrollbar,
+            #tab-usuarios .admin-tabla-wrapper::-webkit-scrollbar { display:none!important; width:0!important; }
+            #tab-lista .tabla-admin,
+            #tab-usuarios .tabla-admin {
+                display:block!important; width:100%!important; min-width:0!important;
+                border:0!important; border-collapse:separate!important; border-spacing:0!important;
+                table-layout:fixed!important;
             }
-
-            #tab-lista .tabla-admin {
-                display: block !important;
-                width: 100% !important;
-                min-width: 0 !important;
-                border: 0 !important;
-                border-collapse: separate !important;
-                border-spacing: 0 !important;
-                table-layout: auto !important;
+            #tab-lista .tabla-admin thead,
+            #tab-usuarios .tabla-admin thead { display:none!important; }
+            #tab-lista .tabla-admin tbody,
+            #tab-usuarios .tabla-admin tbody {
+                display:grid!important;
+                grid-template-columns:repeat(2,minmax(0,1fr));
+                align-items:stretch; gap:10px;
+                width:100%;
             }
-
-            #tab-lista .tabla-admin thead {
-                display: none !important;
+            #tab-lista .tabla-admin tbody tr,
+            #tab-usuarios .tabla-admin tbody tr {
+                position:relative!important; display:block!important;
+                width:100%!important; height:150px!important; min-height:150px!important;
+                min-width:0!important; margin:0!important; padding:0!important;
+                overflow:hidden!important; box-sizing:border-box!important;
+                border:0!important; border-radius:10px!important;
+                background:#e8edf0!important; box-shadow:none!important;
+                cursor:pointer; transform:none!important;
             }
-
-            #tab-lista .tabla-admin tbody {
-                display: flex !important;
-                flex-direction: column;
-                gap: 10px;
-                width: 100%;
-            }
-
-            #tab-lista .tabla-admin tbody {
-                display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 11px;
-                align-items: stretch;
-            }
-
-            #tab-lista .tabla-admin tbody tr {
-                position: relative;
-                display: flex !important;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0;
-                width: 100%;
-                min-width: 0;
-                min-height: 100%;
-                margin: 0 !important;
-                padding: 0 !important;
-                box-sizing: border-box;
-                overflow: hidden;
-                border: 1px solid #e3ebf1 !important;
-                border-radius: 15px !important;
-                background: #fff !important;
-                box-shadow: 0 3px 12px rgba(44, 62, 80, .055) !important;
-                cursor: pointer;
-                transform: none !important;
-            }
-
-            #tab-lista .tabla-admin tbody tr:nth-child(even) {
-                background: #fff !important;
-            }
-
             #tab-lista .tabla-admin tbody tr:hover,
-            #tab-lista .tabla-admin tbody tr:hover td {
-                background: #fff !important;
-                box-shadow: 0 3px 12px rgba(44, 62, 80, .055) !important;
+            #tab-usuarios .tabla-admin tbody tr:hover { transform:none!important; box-shadow:none!important; }
+            #tab-lista .tabla-admin tbody tr td,
+            #tab-usuarios .tabla-admin tbody tr td {
+                min-width:0!important; border:0!important; background:transparent!important;
+                padding:0!important; color:#fff!important; overflow-wrap:anywhere;
             }
 
-            #tab-lista .tabla-admin tbody tr td {
-                display: block !important;
-                min-width: 0;
-                width: auto !important;
-                padding: 0 !important;
-                border: 0 !important;
-                border-radius: 0 !important;
-                background: transparent !important;
-                color: #435466;
-                font-size: 12px !important;
-                line-height: 1.4;
-                overflow-wrap: anywhere;
-            }
-
+            /* Publicaciones: miniatura a sangre, texto integrado en la fotografía. */
             #tab-lista .tabla-admin tbody tr td:nth-child(1) {
-                display: block !important;
-                width: 100% !important;
-                height: 124px;
-                overflow: hidden;
-                text-align: left !important;
-                background: #edf3f7 !important;
+                position:absolute!important; inset:0!important; z-index:0;
+                display:block!important; width:100%!important; height:100%!important;
+                overflow:hidden!important; background:#dfe6eb!important;
             }
-
             #tab-lista .tabla-admin tbody tr td:nth-child(1) img {
-                display: block;
-                width: 100% !important;
-                height: 124px !important;
-                max-width: none;
-                border-radius: 0 !important;
-                object-fit: cover;
-                background: #eef3f6;
+                display:block!important; width:100%!important; height:100%!important;
+                max-width:none!important; object-fit:cover!important; border-radius:0!important;
             }
-
+            #tab-lista .tabla-admin tbody tr td:nth-child(1):has(img[style*="display: none"]) { opacity:0; }
             #tab-lista .tabla-admin tbody tr td:nth-child(2) {
-                display: block;
-                padding: 10px 11px 0 !important;
-                text-align: left !important;
+                position:absolute!important; z-index:1; inset:auto 0 0!important;
+                display:block!important; width:100%!important;
+                padding:34px 10px 10px!important;
+                background:linear-gradient(180deg,transparent 0%,rgba(8,18,28,.82) 54%,rgba(8,18,28,.9) 100%)!important;
+                text-align:left!important;
             }
-
             #tab-lista .tabla-admin tbody tr td:nth-child(2) strong {
-                display: -webkit-box;
-                overflow: hidden;
-                -webkit-box-orient: vertical;
-                -webkit-line-clamp: 2;
-                color: #263f52;
-                font-size: 13px;
-                line-height: 1.35;
-                font-weight: 700;
+                display:-webkit-box!important; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+                overflow:hidden!important; color:#fff!important; font-size:12px!important;
+                line-height:1.3!important; font-weight:650!important;
             }
-
-            #tab-lista .tabla-admin tbody tr td:nth-child(2) div {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 3px 6px;
-                margin-top: 5px !important;
-                color: #718092;
-                font-size: 10px !important;
-                line-height: 1.4;
-            }
-
-            #tab-lista .tabla-admin tbody tr td:nth-child(2) span[title] {
-                display: inline-flex;
-                padding: 0 !important;
-                background: transparent !important;
-                font-size: 10px;
-            }
-
+            #tab-lista .tabla-admin tbody tr td:nth-child(2) div { display:none!important; }
             #tab-lista .tabla-admin tbody tr td:nth-child(2) small {
-                display: inline-block;
-                margin-top: 4px !important;
-                color: #718092;
-                font-size: 10px;
+                display:inline-block!important; margin:4px 5px 0 0!important;
+                color:rgba(255,255,255,.88)!important; font-size:9px!important; line-height:1.2;
             }
-
-            #tab-lista .tabla-admin tbody tr td:nth-child(3) {
-                display: block;
-                padding: 4px 11px 8px !important;
-                color: #718092;
-                font-size: 10px !important;
-                text-align: left !important;
-            }
-
-            #tab-lista .tabla-admin tbody tr td:nth-child(3) strong {
-                color: #506579;
-                font-size: 10px;
-                font-weight: 600;
-            }
-
-            #tab-lista .tabla-admin tbody tr td:nth-child(3) small {
-                font-size: 10px;
-            }
-
+            #tab-lista .tabla-admin tbody tr td:nth-child(3) { display:none!important; }
             #tab-lista .tabla-admin tbody tr td:nth-child(4) {
-                display: block;
-                margin-top: auto;
-                padding: 0 8px 10px 11px !important;
-                text-align: left !important;
+                position:absolute!important; z-index:2; top:7px; left:7px;
+                display:block!important; width:auto!important; max-width:calc(100% - 54px);
             }
-
             #tab-lista .tabla-admin tbody tr td:nth-child(4) .select-estado {
-                width: auto !important;
-                max-width: 100% !important;
-                min-height: 32px;
-                padding: 5px 8px !important;
-                border: 1px solid #dce5ec !important;
-                border-radius: 9px;
-                background: #f7fafc;
-                color: #40566a;
-                font-size: 10px !important;
+                min-height:25px!important; max-width:100%!important; padding:3px 6px!important;
+                border:0!important; border-radius:5px!important;
+                background:rgba(15,25,35,.72)!important; color:#fff!important;
+                font-size:9px!important; outline:none;
             }
-
             #tab-lista .tabla-admin tbody tr td:nth-child(5) {
-                display: block;
-                padding: 0 11px 10px 8px !important;
-                text-align: right !important;
+                position:absolute!important; z-index:3; top:6px; right:6px;
+                display:block!important; width:auto!important;
             }
-
-            #tab-lista .tabla-admin.sin-acciones tbody tr td:nth-child(4) {
-                width: 100%;
-            }
-
             #tab-lista .tabla-admin tbody tr td:nth-child(5) .acciones-botones {
-                display: flex !important;
-                justify-content: flex-end !important;
-                align-items: center !important;
-                gap: 6px !important;
-                width: auto !important;
-                margin: 0 !important;
+                display:flex!important; gap:4px!important; justify-content:flex-end!important;
             }
-
             #tab-lista .tabla-admin tbody tr td:nth-child(5) .accion-icono {
-                width: 31px !important;
-                min-width: 31px !important;
-                height: 31px !important;
-                border-radius: 10px !important;
-                font-size: 14px !important;
+                width:27px!important; min-width:27px!important; height:27px!important;
+                padding:0!important; border:0!important; border-radius:6px!important;
+                background:rgba(15,25,35,.72)!important; color:#fff!important;
+                font-size:12px!important;
             }
 
-            #tab-lista .tabla-admin tbody tr td[colspan] {
-                grid-column: 1 / -1;
-                padding: 12px !important;
-                text-align: center !important;
+            /* Usuarios: monograma como elemento visual principal, sin fotografía inventada. */
+            #tab-usuarios .tabla-admin tbody tr { background:#dce3e8!important; }
+            #tab-usuarios .tabla-admin tbody tr td:nth-child(1),
+            #tab-usuarios .tabla-admin tbody tr td:nth-child(3),
+            #tab-usuarios .tabla-admin tbody tr td:nth-child(4) { display:none!important; }
+            #tab-usuarios .tabla-admin tbody tr td:nth-child(2) {
+                position:absolute!important; inset:0!important; z-index:1;
+                display:flex!important; flex-direction:column!important;
+                justify-content:flex-end!important; align-items:flex-start!important;
+                width:100%!important; padding:10px!important; box-sizing:border-box!important;
+                background:linear-gradient(180deg,rgba(27,43,56,.02) 20%,rgba(27,43,56,.78) 100%)!important;
+                text-align:left!important;
+            }
+            #tab-usuarios .usuario-monograma {
+                position:absolute; inset:0; display:grid; place-items:center;
+                color:rgba(44,62,80,.22); font-size:clamp(38px,10vw,58px);
+                line-height:1; font-weight:750; letter-spacing:-.08em;
+                user-select:none; pointer-events:none;
+            }
+            #tab-usuarios .usuario-card-nombre {
+                position:relative; z-index:1; display:block;
+                max-width:100%; overflow:hidden; text-overflow:ellipsis;
+                color:#fff!important; font-size:12px!important; line-height:1.25;
+                font-weight:700; white-space:nowrap;
+            }
+            #tab-usuarios .usuario-card-meta {
+                position:relative; z-index:1; display:block; margin-top:4px;
+                color:rgba(255,255,255,.82); font-size:9px; line-height:1.2;
+            }
+            #tab-usuarios .tabla-admin tbody tr td:nth-child(5) {
+                position:absolute!important; z-index:3; top:7px; right:7px;
+                display:block!important; width:auto!important;
+            }
+            #tab-usuarios .tabla-admin tbody tr td:nth-child(5) button {
+                width:28px!important; min-width:28px!important; height:28px!important;
+                padding:0!important; border:0!important; border-radius:6px!important;
+                background:rgba(27,43,56,.72)!important; color:#fff!important;
+                font-size:12px!important;
+            }
+            #tab-lista .tabla-admin tbody tr td[colspan],
+            #tab-usuarios .tabla-admin tbody tr td[colspan] {
+                grid-column:1/-1!important; height:auto!important; min-height:0!important;
+                padding:14px!important; background:transparent!important; color:#718092!important;
+                text-align:center!important;
             }
         }
-
-        @media (max-width: 380px) {
-            #tab-lista .tabla-admin tbody {
-                gap: 8px;
-            }
-
-            #tab-lista .tabla-admin tbody tr td:nth-child(1),
-            #tab-lista .tabla-admin tbody tr td:nth-child(1) img {
-                height: 104px !important;
-            }
-
-            #tab-lista .tabla-admin tbody tr td:nth-child(2) strong {
-                font-size: 12px;
-            }
+        @media (max-width:380px) {
+            #tab-lista .tabla-admin tbody,
+            #tab-usuarios .tabla-admin tbody { gap:8px; }
+            #tab-lista .tabla-admin tbody tr,
+            #tab-usuarios .tabla-admin tbody tr { height:140px!important; min-height:140px!important; }
         }
 
     </style>
