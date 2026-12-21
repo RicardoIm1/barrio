@@ -25,7 +25,7 @@
 
 /* Geometría común inspirada en .como-btn. */
 button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]),
-input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"] {
+input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]:not(tr) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -41,7 +41,7 @@ input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton,
 }
 
 button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]):focus-visible,
-input[type="button"]:focus-visible, input[type="submit"]:focus-visible, input[type="reset"]:focus-visible, a.btn:focus-visible, a.boton:focus-visible, [role="button"]:focus-visible {
+input[type="button"]:focus-visible, input[type="submit"]:focus-visible, input[type="reset"]:focus-visible, a.btn:focus-visible, a.boton:focus-visible, [role="button"]:not(tr):focus-visible {
   outline: 3px solid var(--eb-btn-focus);
   outline-offset: 2px;
 }
@@ -149,7 +149,7 @@ button[data-variant="danger"]:hover {
 }
 
 /* Estados universales. */
-:where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]):disabled,
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]:not(tr)):disabled,
 :where(button, input[type="button"], input[type="submit"], input[type="reset"])[aria-disabled="true"] {
   opacity: .56;
   cursor: not-allowed;
@@ -161,7 +161,7 @@ button:not(:disabled):active,
 input[type="button"]:not(:disabled):active,
 input[type="submit"]:not(:disabled):active,
 input[type="reset"]:not(:disabled):active,
-a.btn:active, a.boton:active, [role="button"]:active {
+a.btn:active, a.boton:active, [role="button"]:not(tr):active {
   transform: translateY(1px);
 }
 
@@ -187,7 +187,7 @@ a.btn:active, a.boton:active, [role="button"]:active {
 
 @media (prefers-reduced-motion: reduce) {
   button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]),
-  input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"] {
+  input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"]:not(tr) {
     transition: none !important;
   }
 }
