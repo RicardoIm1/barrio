@@ -103,16 +103,10 @@
       .eb-chat-modal[data-cielo="dia"] .eb-chat-head small{color:#29485d;text-shadow:0 1px 0 rgba(255,255,255,.55)}
       .eb-chat-modal[data-cielo="dia"] .eb-chat-close{border-color:rgba(23,50,71,.35);background:rgba(255,255,255,.48);color:#173247}
       .eb-chat-modal[data-cielo="dia"] .eb-chat-close:hover{background:rgba(255,255,255,.78);border-color:rgba(23,50,71,.58)}
-      .eb-chat-modal[data-cielo="dia"] .eb-chat-back{border-color:rgba(23,50,71,.32);background:rgba(255,255,255,.48);color:#173247}
       .eb-chat-modal[data-cielo="amanecer"] .eb-chat-head small,.eb-chat-modal[data-cielo="atardecer"] .eb-chat-head small{color:#fff;text-shadow:0 1px 2px rgba(12,25,43,.9),0 0 5px rgba(12,25,43,.65)}
       .eb-chat-modal[data-cielo="amanecer"] .eb-chat-head strong,.eb-chat-modal[data-cielo="atardecer"] .eb-chat-head strong{text-shadow:0 1px 3px rgba(12,25,43,.75)}
-      .eb-chat-modal[data-cielo="amanecer"] .eb-chat-back,.eb-chat-modal[data-cielo="atardecer"] .eb-chat-back{border-color:rgba(255,255,255,.42);background:rgba(20,35,55,.42);color:#fff}
-
       .eb-chat-close{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
       .eb-chat-close:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.48);transform:rotate(90deg)}
-      .eb-chat-back{padding:7px 10px;border:1px solid rgba(245,176,66,.35);border-radius:999px;background:rgba(245,176,66,.10);color:#f5c36f;font-size:12px;font-weight:700;cursor:pointer}
-      .eb-chat-back[hidden]{display:none!important}
-      .eb-chat-back:hover{background:rgba(245,176,66,.2)}
       .eb-chat-body{flex:1;min-height:0;overflow:auto;padding:20px;background:radial-gradient(ellipse at 10% 0%,rgba(52,152,219,.07),transparent 38%),linear-gradient(180deg,rgba(248,250,251,.88),rgba(244,247,249,.9));backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);scrollbar-width:thin;scrollbar-color:#cbd6de transparent}
       .eb-chat-empty{max-width:340px;margin:42px auto;padding:20px 18px;border:1px solid #e5edf2;border-radius:16px;background:rgba(255,255,255,.78);color:#718092;text-align:center;font-size:13px;line-height:1.6;box-shadow:0 5px 18px rgba(44,62,80,.035)}
       .eb-chat-contact{display:flex;align-items:center;gap:12px;width:100%;padding:14px 13px;border:0;border-bottom:1px solid #e8eef2;background:transparent;color:#34495e;text-align:left;cursor:pointer;transition:background .18s,border-radius .18s}
@@ -154,7 +148,7 @@
       .eb-chat-send:hover:not(:disabled){transform:translateY(-1px);background:linear-gradient(135deg,#3d5870,#34495e);box-shadow:0 5px 12px rgba(44,62,80,.2)}
       .eb-chat-send:disabled{opacity:.48;cursor:wait;box-shadow:none}
       .eb-chat-note{padding:9px 14px 11px;border-top:1px solid rgba(230,237,241,.65);background:rgba(255,255,255,.91);color:#718092;text-align:center;font-size:10px;letter-spacing:.1px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-      .eb-chat-close:focus-visible,.eb-chat-back:focus-visible,.eb-chat-send:focus-visible,.eb-chat-compose textarea:focus-visible,.eb-chat-contact:focus-visible{outline:3px solid rgba(52,152,219,.28);outline-offset:2px}
+      .eb-chat-close:focus-visible,.eb-chat-send:focus-visible,.eb-chat-compose textarea:focus-visible,.eb-chat-contact:focus-visible{outline:3px solid rgba(52,152,219,.28);outline-offset:2px}
       @media(max-width:520px){.eb-chat-overlay{padding:0;align-items:stretch}.eb-chat-modal{width:100%;height:100%;height:100dvh;max-height:100%;min-height:0;border:0;border-radius:0}.eb-chat-head{min-height:70px;padding:15px 16px;flex:0 0 auto}.eb-chat-body{flex:1 1 auto;min-height:0;padding:15px 13px;overscroll-behavior:contain}.eb-chat-compose{gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));flex:0 0 auto;position:relative;z-index:4}.eb-chat-tools{gap:5px;row-gap:6px}.eb-chat-tool{min-width:34px;height:32px}.eb-chat-compose-row{align-items:stretch;gap:8px}.eb-chat-compose-row textarea{font-size:16px;min-height:46px;max-height:104px}.eb-chat-send{min-height:46px;padding:0 13px;flex:0 0 auto}.eb-chat-note{flex:0 0 auto;padding-bottom:calc(9px + env(safe-area-inset-bottom,0px))}.eb-chat-emoji-picker{left:auto;right:0}}
       @media(prefers-reduced-motion:reduce){.eb-online-user,.eb-chat-close,.eb-chat-contact,.eb-chat-send{transition:none}}
     `;
@@ -220,7 +214,6 @@
     modal.innerHTML = `
       <section class="eb-chat-modal" role="dialog" aria-modal="true" aria-label="Mensajes privados">
         <header class="eb-chat-head">
-          <button type="button" class="eb-chat-back" hidden>‹ Mensajes</button>
           <div class="eb-chat-head-copy"><strong class="eb-chat-title">Mis mensajes</strong><small class="eb-chat-subtitle">Conversaciones privadas</small></div>
           <button type="button" class="eb-chat-close" aria-label="Cerrar">×</button>
         </header>
@@ -242,7 +235,6 @@
     configurarEditor();
     modal.querySelector('.eb-chat-close').addEventListener('click', cerrarModal);
     modal.addEventListener('click', e => { if (e.target === modal) cerrarModal(); });
-    modal.querySelector('.eb-chat-back').addEventListener('click', mostrarBandeja);
     modal.querySelector('.eb-chat-compose').addEventListener('submit', enviarMensaje);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) cerrarModal(); });
     return modal;
@@ -251,8 +243,6 @@
   function abrirModal() {
     asegurarModal();
     modal.hidden = false;
-    const botonRegreso = modal.querySelector('.eb-chat-back');
-    if (botonRegreso) botonRegreso.hidden = !peerActual;
     iniciarAtmosferaModal();
     document.body.style.overflow = 'hidden';
   }
@@ -279,7 +269,6 @@
     const compose = modal.querySelector('.eb-chat-compose');
     modal.querySelector('.eb-chat-title').textContent = 'Mis mensajes';
     modal.querySelector('.eb-chat-subtitle').textContent = 'Conversaciones privadas';
-    modal.querySelector('.eb-chat-back').hidden = true;
     compose.hidden = true;
     mostrarListaVacia('Cargando conversaciones…');
     const { data, error } = await client.rpc('obtener_conversaciones_privadas');
@@ -315,7 +304,6 @@
     abrirModal();
     modal.querySelector('.eb-chat-title').textContent = peer.nombre || 'Conversación';
     modal.querySelector('.eb-chat-subtitle').textContent = 'Mensaje privado';
-    modal.querySelector('.eb-chat-back').hidden = false;
     modal.querySelector('.eb-chat-compose').hidden = false;
     modal.querySelector('.eb-chat-compose textarea').focus();
     await cargarMensajes();
