@@ -2968,6 +2968,15 @@
         #edit-vista-previa img,#edit-vista-previa video{max-height:90px!important}
       }
 
+      /* El modal debe quedar por encima del header global, también en móvil. */
+      #modal-editar{
+        z-index:30000!important;
+        isolation:isolate!important;
+      }
+      #modal-editar>.eb-admin-modal-panel{
+        position:relative!important;
+        z-index:1!important;
+      }
       /* Ajustes de precisión para el editor de publicaciones en móvil. */
       #modal-editar>.eb-admin-modal-panel>.eb-admin-modal-head{
         display:flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;
