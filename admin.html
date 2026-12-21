@@ -2500,9 +2500,21 @@
         /* Avisos en móvil: cada registro conserva sus datos, pero adopta formato de card. */
         @media (max-width: 680px) {
             #tab-lista .admin-tabla-wrapper {
-                max-height: none !important;
-                overflow: visible !important;
-                padding: 2px 1px 8px;
+                /* El listado queda limitado a unas cuatro filas de cards; el scroll vive aquí. */
+                max-height: min(calc(4 * 270px + 3 * 11px), 72dvh) !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none !important;
+                -ms-overflow-style: none;
+                padding: 2px 5px 8px 1px;
+            }
+
+            #tab-lista .admin-tabla-wrapper::-webkit-scrollbar {
+                display: none !important;
+                width: 0 !important;
+                height: 0 !important;
             }
 
             #tab-lista .tabla-admin {
