@@ -78,7 +78,7 @@ module.exports = async function handler(req, res) {
     const title = plainText(post.titulo || 'Aviso de El Barrio').slice(0, 180);
     const description = plainText(post.contenido || 'Conoce esta publicación en El Barrio.').slice(0, 260);
     const version = post.updated_at || post.created_at || '';
-    const imageSource = post.imagen_url || videoPoster(post.video_url) || 'https://elbarrio.me/img/banner-elbarrio2.webp';
+    const imageSource = post.imagen_url || videoPoster(post.video_url) || 'https://elbarrio.me/img/image_8bd99bdb.webp';
     const image = absoluteImage(versionedImage(imageSource, version));
     const target = 'https://elbarrio.me/aviso.html?id=' + encodeURIComponent(post.id);
     const safeTarget = escapeHtml(target);
