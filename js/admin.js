@@ -1931,7 +1931,14 @@ window.eliminarUsuario = async function (id) {
 // ===== Multimedia: Supabase Storage como único proveedor =====
 const multimediaConfig = {
   bucket: "media",
-  imagenes: { mime: ["image/jpeg", "image/png", "image/webp"], extensiones: ["jpg", "jpeg", "png", "webp"], maxBytes: 10 * 1024 * 1024 },
+  imagenes: {
+    mime: ["image/jpeg", "image/png", "image/webp"],
+    extensiones: ["jpg", "jpeg", "png", "webp"],
+    maxBytes: 10 * 1024 * 1024,
+    fuenteMaxBytes: 25 * 1024 * 1024,
+    ladoMaximo: 1920,
+    calidad: 0.9
+  },
   videos: {
     mime: ["video/mp4", "video/webm", "video/quicktime"],
     extensiones: ["mp4", "webm", "mov"],
@@ -1954,20 +1961,24 @@ function nombreArchivoSeguro(nombre) {
     .replace(/[^a-zA-Z0-9._-]+/g, "_").replace(/^\.+/, "").slice(0, 100) || "archivo";
 }
 
-async function obtenerDuracionVideo(file) {
+async function obtenerMetadatosVideo(file) {
   const url = URL.createObjectURL(file);
   const video = document.createElement("video");
   video.preload = "metadata";
   video.muted = true;
   video.playsInline = true;
   try {
-    const duracion = await new Promise((resolve, reject) => {
-      video.onloadedmetadata = () => resolve(video.duration);
+    const metadatos = await new Promise((resolve, reject) => {
+      video.onloadedmetadata = () => resolve({
+        duracion: video.duration,
+        ancho: video.videoWidth,
+        alto: video.videoHeight
+      });
       video.onerror = () => reject(new Error("No se pudo leer el video. Prueba con MP4, WebM o MOV."));
       video.src = url;
     });
-    if (!Number.isFinite(duracion) || duracion <= 0) throw new Error("El video no tiene una duración válida.");
-    return duracion;
+    if (!Number.isFinite(metadatos.duracion) || metadatos.duracion <= 0) throw new Error("El video no tiene una duración válida.");
+    return metadatos;
   } finally {
     video.removeAttribute("src");
     video.load();
@@ -1975,15 +1986,73 @@ async function obtenerDuracionVideo(file) {
   }
 }
 
+/* Convierte fotografías a WebP y reduce su lado mayor sin salir del navegador. */
+async function comprimirImagenEnNavegador(file, elementos) {
+  const cfg = multimediaConfig.imagenes;
+  if (file.size > cfg.fuenteMaxBytes) throw new Error("La fotografía original supera 25 MB. Reduce su tamaño y vuelve a intentarlo.");
+
+  const url = URL.createObjectURL(file);
+  let bitmap = null;
+  try {
+    let ancho, alto, dibujar;
+    if ("createImageBitmap" in window) {
+      bitmap = await createImageBitmap(file);
+      ancho = bitmap.width;
+      alto = bitmap.height;
+      dibujar = (ctx, w, h) => ctx.drawImage(bitmap, 0, 0, w, h);
+    } else {
+      const imagen = await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("No se pudo abrir la fotografía. Prueba con JPG, PNG o WebP."));
+        img.src = url;
+      });
+      ancho = imagen.naturalWidth;
+      alto = imagen.naturalHeight;
+      dibujar = (ctx, w, h) => ctx.drawImage(imagen, 0, 0, w, h);
+    }
+    if (!ancho || !alto) throw new Error("La fotografía no tiene dimensiones válidas.");
+
+    const escala = Math.min(1, cfg.ladoMaximo / Math.max(ancho, alto));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(ancho * escala));
+    canvas.height = Math.max(1, Math.round(alto * escala));
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) throw new Error("No se pudo iniciar el optimizador de imágenes.");
+    dibujar(ctx, canvas.width, canvas.height);
+
+    const convertir = calidad => new Promise((resolve, reject) => {
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("El navegador no pudo optimizar la fotografía.")), "image/webp", calidad);
+    });
+    let blob = await convertir(cfg.calidad);
+    for (const calidad of [0.86, 0.82, 0.78]) {
+      if (blob.size <= 1.2 * 1024 * 1024) break;
+      blob = await convertir(calidad);
+    }
+    if (!blob.size) throw new Error("La fotografía optimizada está vacía.");
+    if (blob.size > cfg.maxBytes) throw new Error("La fotografía sigue superando 10 MB después de optimizarla. Reduce sus dimensiones y vuelve a intentarlo.");
+
+    // Nunca sustituir una imagen pequeña por una versión WebP más pesada.
+    if (blob.size >= file.size && file.size <= cfg.maxBytes) return file;
+    const base = nombreArchivoSeguro(file.name.replace(/\.[^.]+$/, ""));
+    return new File([blob], base + ".webp", { type: "image/webp", lastModified: Date.now() });
+  } finally {
+    if (bitmap) bitmap.close?.();
+    URL.revokeObjectURL(url);
+  }
+}
+
 async function comprimirVideoEnNavegador(file, elementos) {
   const cfg = multimediaConfig.videos;
   if (file.size > cfg.fuenteMaxBytes) throw new Error("El archivo original supera 250 MB. Para evitar bloquear tu navegador, reduce primero el video y vuelve a intentarlo.");
-  const duracion = await obtenerDuracionVideo(file);
+  const metadatos = await obtenerMetadatosVideo(file);
+  const duracion = metadatos.duracion;
   if (duracion > cfg.duracionMaxSegundos) throw new Error("El video dura " + Math.ceil(duracion) + " segundos. El máximo para El Barrio es 30 segundos; recórtalo y vuelve a intentarlo.");
 
-  // No recomprimir archivos que ya caben en el bucket. Esto evita el fallo
-  // más común en iPhone/Safari con videos MOV/HEVC de tamaño permitido.
-  if (file.size <= cfg.maxBytes) return file;
+  // Los videos pequeños y ya preparados para pantalla móvil se conservan.
+  // Los archivos 4K/Full HD grandes se normalizan aunque quepan en el límite.
+  const resolucionAlta = metadatos.ancho > 1280 || metadatos.alto > 720;
+  if (file.size <= 5 * 1024 * 1024 && !resolucionAlta) return file;
 
   if (!("MediaRecorder" in window) || !HTMLCanvasElement.prototype.captureStream) {
     throw new Error("Este video supera 10 MB y tu navegador no ofrece compresión compatible. En iPhone, selecciona 'Más compatible' en Ajustes > Cámara > Formatos y vuelve a grabar, o reduce el video a menos de 10 MB.");
@@ -2107,11 +2176,15 @@ async function subirMultimediaSupabase(file, tipo, modo, elementos) {
     }
     if (!cfg.extensiones.includes(extensionOriginal)) throw new Error("La extensión del archivo no está permitida.");
     if (file.size <= 0) throw new Error("El archivo está vacío o no es válido.");
-    if (tipo === "imagen" && file.size > cfg.maxBytes) throw new Error("La imagen debe pesar como máximo 10 MB.");
+    if (tipo === "imagen" && file.size > cfg.fuenteMaxBytes) throw new Error("La fotografía original supera 25 MB.");
     if (tipo === "video" && file.size > multimediaConfig.videos.fuenteMaxBytes) throw new Error("El archivo original supera 250 MB. Para evitar bloquear tu navegador, reduce primero el video y vuelve a intentarlo.");
 
     let archivoSubida = file;
-    if (tipo === "video") {
+    if (tipo === "imagen") {
+      if (btn) { btn.disabled = true; btn.textContent = "Optimizando imagen…"; }
+      elementos.vista.innerHTML = "<p>Optimizando fotografía para una carga más rápida…</p>";
+      archivoSubida = await comprimirImagenEnNavegador(file, elementos);
+    } else {
       if (btn) { btn.disabled = true; btn.textContent = "Preparando video…"; }
       elementos.vista.innerHTML = "<p>Revisando duración y tamaño del video…</p>";
       archivoSubida = await comprimirVideoEnNavegador(file, elementos);
@@ -2129,12 +2202,14 @@ async function subirMultimediaSupabase(file, tipo, modo, elementos) {
 
     if (btn) { btn.disabled = true; btn.textContent = "Subiendo a Supabase…"; }
     elementos.vista.innerHTML = "<p>Subiendo archivo a Supabase…</p>";
-    const extension = tipo === "video" && archivoSubida !== file ? (archivoSubida.type.includes("mp4") ? "mp4" : "webm") : extensionOriginal;
+    const extension = archivoSubida !== file
+      ? (archivoSubida.type.includes("webp") ? "webp" : archivoSubida.type.includes("mp4") ? "mp4" : "webm")
+      : extensionOriginal;
     const base = nombreArchivoSeguro(file.name.replace(/\.[^.]+$/, ""));
     const ruta = "avisos/" + uid + "/" + avisoId + "/" + Date.now() + "-" + base + "." + extension;
 
     const { error: uploadError } = await client.storage.from(multimediaConfig.bucket).upload(ruta, archivoSubida, {
-      cacheControl: "3600", contentType: archivoSubida.type.toLowerCase(), upsert: false
+      cacheControl: "31536000", contentType: archivoSubida.type.toLowerCase(), upsert: false
     });
     if (uploadError) throw uploadError;
 
@@ -2153,9 +2228,12 @@ async function subirMultimediaSupabase(file, tipo, modo, elementos) {
 
     elementos.campoImagen.value = tipo === "imagen" ? url : "";
     elementos.campoVideo.value = tipo === "video" ? url : "";
+    const reduccion = file.size > archivoSubida.size
+      ? " · " + Math.round((1 - archivoSubida.size / file.size) * 100) + "% menos"
+      : "";
     elementos.vista.innerHTML = tipo === "imagen"
-      ? '<img src="' + url + '" alt="Imagen subida" style="max-width:100%;max-height:180px;border-radius:12px;object-fit:contain;"><p style="color:green;font-size:12px;">Imagen subida a Supabase. Guarda el aviso para conservar el enlace.</p>'
-      : '<video src="' + url + '" controls playsinline style="max-width:100%;max-height:180px;border-radius:12px;"></video><p style="color:green;font-size:12px;">Video preparado y subido a Supabase (' + (archivoSubida.size / 1024 / 1024).toFixed(2) + ' MB). Guarda el aviso para conservar el enlace.</p>';
+      ? '<img src="' + url + '" alt="Imagen optimizada" style="max-width:100%;max-height:180px;border-radius:12px;object-fit:contain;"><p style="color:green;font-size:12px;">Imagen lista (' + (archivoSubida.size / 1024).toFixed(0) + ' KB' + reduccion + '). Guarda el aviso para conservarla.</p>'
+      : '<video src="' + url + '" controls playsinline style="max-width:100%;max-height:180px;border-radius:12px;"></video><p style="color:green;font-size:12px;">Video preparado (' + (archivoSubida.size / 1024 / 1024).toFixed(2) + ' MB' + reduccion + '). Guarda el aviso para conservar el enlace.</p>';
     if (window.API?.mostrarExito) API.mostrarExito("Archivo subido correctamente a Supabase.");
     console.log("Multimedia subida a Supabase:", { tipo, ruta, bytes: archivoSubida.size });
   } catch (error) {
