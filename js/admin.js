@@ -1441,6 +1441,10 @@ window.cambiarDestacado = async function (id, nuevoValor) {
 };
 
 window.eliminarAviso = async function (id) {
+  if (window.__elBarrioSubidaEdicionEnCurso) {
+    notificarAdmin("Espera a que termine la carga de multimedia antes de eliminar la publicación.", "error");
+    return false;
+  }
   const usuario = API.getUsuarioActual();
   const aviso = todosLosAvisos.find((a) => String(a.id) === String(id));
   const esAdmin = usuario?.rol === "admin";
@@ -1450,6 +1454,13 @@ window.eliminarAviso = async function (id) {
   if (!esAdmin && !propietario) { notificarAdmin("Solo el administrador o el propietario pueden eliminar esta publicación."); return false; }
   if (!(await confirmarAdmin("¿Eliminar definitivamente esta publicación? Esta acción no se puede deshacer."))) return false;
   try {
+    // Si se cargó un archivo nuevo en el editor pero aún no se guardó,
+    // limpiarlo antes de eliminar la publicación.
+    const pendientesLimpios = await limpiarMultimediaPendienteEdicion();
+    if (!pendientesLimpios) {
+      notificarAdmin("No se eliminó la publicación porque no se pudo limpiar la multimedia provisional.", "error");
+      return false;
+    }
     const apiKey = localStorage.getItem("api_key");
     if (!apiKey) throw new Error("No hay una sesión válida.");
     const resultado = await API.peticion("ELIMINAR", { coleccion: "AVISOS", id: id }, apiKey);
