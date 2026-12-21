@@ -3,54 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2c3e50">
-  <title>Administrar promociones | El Barrio</title>
+  <meta name="theme-color" content="#243746">
+  <meta name="description" content="Panel interno para revisar solicitudes, validar pagos y administrar promociones de El Barrio.">
+  <title>Control de promociones | El Barrio</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/estilo.css">
   <link rel="stylesheet" href="/css/tipografia-global.css">
-  <link rel="stylesheet" href="/css/promociones.css?v=20261111-1">
-  <link rel="stylesheet" href="/css/promociones-admin.css?v=20261111-1">
+  <link rel="stylesheet" href="/css/promociones.css?v=20261221-1">
+  <link rel="stylesheet" href="/css/promociones-admin.css?v=20261221-2">
   <script src="/common/header-atmosfera.js?v=20261109-2" defer></script>
 </head>
 <body>
   <div id="header-container"></div>
-  <main class="promo-shell promo-admin-shell">
-    <header class="promo-intro">
-      <p class="promo-kicker">EL BARRIO · CONTROL COMERCIAL</p>
-      <h1>Administración de promociones</h1>
-      <p>Revisión editorial, validación de pagos, registro de activaciones y seguimiento automático de vencimientos.</p>
-      <div class="promo-admin-links"><a href="/admin.html">Abrir administrador de avisos</a><span>El panel original permanece separado y sin modificaciones.</span></div>
-    </header>
 
-    <section class="promo-admin-summary" id="promo-admin-summary">
-      <div><strong id="count-review">0</strong><span>Solicitudes por revisar</span></div>
-      <div><strong id="count-payment">0</strong><span>Pagos por validar</span></div>
-      <div><strong id="count-activation">0</strong><span>Por activar manualmente</span></div>
-      <div><strong id="count-active">0</strong><span>Promociones activas</span></div>
+  <main class="promo-shell promo-admin-shell">
+    <section class="admin-hero">
+      <div class="admin-hero-copy">
+        <p class="promo-kicker">EL BARRIO · CENTRO DE OPERACIONES</p>
+        <h1>Control de <span>promociones.</span></h1>
+        <p>Un solo lugar para revisar solicitudes, validar pagos, activar beneficios y supervisar su vigencia.</p>
+        <div class="admin-hero-meta"><span class="admin-live-dot"></span> Panel administrativo <span class="admin-meta-separator">/</span> Gestión comercial</div>
+      </div>
+      <div class="admin-hero-mark" aria-hidden="true">
+        <div class="admin-mark-ring"></div>
+        <div class="admin-mark-core"><span>EB</span><small>CONTROL</small></div>
+        <i class="admin-mark-node node-one"></i><i class="admin-mark-node node-two"></i><i class="admin-mark-node node-three"></i>
+      </div>
     </section>
 
-    <section class="promo-panel">
-      <div class="promo-section-heading"><div><h2>Solicitudes</h2><p>Evalúa cada producto de manera independiente.</p></div><button type="button" class="promo-refresh" id="admin-refresh">Actualizar</button></div>
+    <div class="admin-toolbar">
+      <div><strong>Resumen operativo</strong><span>Indicadores de trabajo pendientes y promociones vigentes</span></div>
+      <div class="admin-toolbar-links"><a href="/admin.html">Administrador de avisos <span>↗</span></a><button type="button" class="promo-refresh" id="admin-refresh">↻ Actualizar datos</button></div>
+    </div>
+
+    <section class="promo-admin-summary" id="promo-admin-summary" aria-label="Resumen de promociones">
+      <div class="admin-metric metric-review"><span class="admin-metric-icon">◷</span><strong id="count-review">0</strong><span>Solicitudes por revisar</span></div>
+      <div class="admin-metric metric-payment"><span class="admin-metric-icon">$</span><strong id="count-payment">0</strong><span>Pagos por validar</span></div>
+      <div class="admin-metric metric-activation"><span class="admin-metric-icon">↗</span><strong id="count-activation">0</strong><span>Por activar manualmente</span></div>
+      <div class="admin-metric metric-active"><span class="admin-metric-icon">✓</span><strong id="count-active">0</strong><span>Promociones activas</span></div>
+    </section>
+
+    <section class="promo-panel admin-work-panel" id="admin-review-panel">
+      <div class="admin-panel-heading"><div class="admin-panel-index">01</div><div class="promo-section-heading"><div><p class="admin-overline">ENTRADA</p><h2>Solicitudes recibidas</h2><p>Revisa los datos del aviso y decide si procede, requiere ajustes o debe rechazarse.</p></div></div><span class="admin-panel-mark">REVISIÓN</span></div>
       <div id="admin-requests" class="promo-list"><p class="promo-muted">Cargando solicitudes…</p></div>
     </section>
 
-    <section class="promo-panel">
-      <div class="promo-section-heading"><div><h2>Comprobantes de pago</h2><p>Los comprobantes se almacenan en un bucket privado.</p></div></div>
+    <section class="promo-panel admin-work-panel" id="admin-payment-panel">
+      <div class="admin-panel-heading"><div class="admin-panel-index">02</div><div class="promo-section-heading"><div><p class="admin-overline">VALIDACIÓN</p><h2>Comprobantes de pago</h2><p>Contrasta cada reporte con su comprobante. Los archivos se consultan mediante enlaces temporales del bucket privado.</p></div></div><span class="admin-panel-mark">PAGOS</span></div>
+      <div class="admin-security-note"><span>i</span><p>Los comprobantes tienen una retención temporal. Activa una excepción únicamente cuando exista una razón documentada.</p></div>
       <div id="admin-payments" class="promo-list"><p class="promo-muted">Cargando pagos…</p></div>
     </section>
 
-    <section class="promo-panel">
-      <div class="promo-section-heading"><div><h2>Activación manual</h2><p>Primero marca el distintivo en el administrador original. Después registra aquí el inicio de la vigencia.</p></div></div>
+    <section class="promo-panel admin-work-panel" id="admin-activation-panel">
+      <div class="admin-panel-heading"><div class="admin-panel-index">03</div><div class="promo-section-heading"><div><p class="admin-overline">PUESTA EN MARCHA</p><h2>Activación manual</h2><p>Confirma primero el distintivo en el administrador de avisos. Después registra aquí el inicio de la vigencia.</p></div></div><span class="admin-panel-mark">ACTIVACIÓN</span></div>
       <div id="admin-activation" class="promo-list"><p class="promo-muted">Cargando promociones…</p></div>
     </section>
 
-    <section class="promo-panel">
-      <div class="promo-section-heading"><div><h2>Vigencia y vencimientos</h2><p>Supabase revisa los vencimientos cada minuto y retira automáticamente el atributo correspondiente.</p></div></div>
+    <section class="promo-panel admin-work-panel" id="admin-active-panel">
+      <div class="admin-panel-heading"><div class="admin-panel-index">04</div><div class="promo-section-heading"><div><p class="admin-overline">SUPERVISIÓN</p><h2>Vigencia y vencimientos</h2><p>Consulta las promociones activas y define si el distintivo debe conservarse al terminar el periodo contratado.</p></div></div><span class="admin-panel-mark">VIGENTES</span></div>
       <div id="admin-active" class="promo-list"><p class="promo-muted">Cargando promociones…</p></div>
     </section>
 
     <div id="promo-feedback" class="promo-feedback" role="status" aria-live="polite"></div>
-    <p class="promo-back"><a href="/admin.html">Volver al administrador</a> · <a href="/index.html">Inicio</a></p>
+
+    <footer class="admin-footer">
+      <span>EL BARRIO TE RESPALDA</span>
+      <p>Las decisiones administrativas y la activación de promociones se registran mediante los procesos autorizados del sistema.</p>
+      <div><a href="/admin.html">Administrador de avisos</a><a href="/promocionar.html">Vista de usuario</a><a href="/index.html">Ir al sitio</a></div>
+    </footer>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
