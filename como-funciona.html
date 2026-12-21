@@ -71,19 +71,13 @@
     .como-publish-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:1rem; align-items:stretch; }
     .publish-flow { display:grid; gap:.7rem; }
     .publish-row { display:flex; gap:.85rem; align-items:flex-start; padding:1rem 1.1rem; border:1px solid var(--eb-line); border-radius:15px; background:#fff; }
-    .publish-icon { display:grid; place-items:center; flex:none;width:38px;height:38px;border-radius:12px;background:#edf5f7;font-size:1.1rem; }
+    .publish-icon { display:grid; place-items:center; flex:none;width:46px;height:46px;border-radius:15px;color:#fff;font-size:1.1rem;font-weight:850;background:linear-gradient(145deg,#2c7da0,#2b7a78);box-shadow:0 7px 16px rgba(44,125,160,.2); }
     .publish-row strong { display:block;margin:.05rem 0 .2rem;font-size:.92rem; }
     .publish-row span { display:block;color:var(--eb-muted);font-size:.86rem;line-height:1.55; }
     .publish-side { padding:1.35rem; border-radius:19px; color:#fff; background:linear-gradient(155deg,#2c3e50,#315f70); }
     .publish-side h3 { margin:0 0 .7rem;color:#fff;font-size:1.08rem; }
     .publish-side p { margin:.4rem 0;color:rgba(255,255,255,.83);font-size:.88rem;line-height:1.65; }
     .publish-side .como-chip { margin:.3rem .2rem 0 0;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff; }
-    .category-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem; }
-    #guia-categorias-contenido .categoria-info { position:relative;margin:0;padding:1.15rem 1.2rem 1.2rem;border:1px solid var(--eb-line);border-radius:17px;background:#fff;box-shadow:0 7px 20px rgba(44,62,80,.035); }
-    #guia-categorias-contenido .categoria-info h4 { margin:0 0 .55rem;color:var(--eb-ink);font-size:.98rem;letter-spacing:.015em; }
-    #guia-categorias-contenido .categoria-info p { margin:.35rem 0;color:var(--eb-muted);font-size:.88rem;line-height:1.6; }
-    #guia-categorias-contenido .categoria-info small { display:block;margin-top:.65rem;padding-top:.55rem;border-top:1px solid #f0e7e5;color:#a34d45;font-size:.78rem;line-height:1.5; }
-    .category-loading { grid-column:1/-1;padding:1rem;color:var(--eb-muted); }
     .como-final { position:relative;overflow:hidden;margin-top:3rem;padding:clamp(1.5rem,4vw,2.4rem);border:1px solid #dce9e8;border-radius:23px;background:linear-gradient(125deg,#eef6f5,#f5f8fa);text-align:center; }
     .como-final h2 { margin:0 0 .55rem;font-size:clamp(1.5rem,3vw,2rem);color:var(--eb-ink); }
     .como-final p { max-width:650px;margin:.5rem auto 1.2rem;color:var(--eb-muted);line-height:1.7; }
@@ -96,7 +90,7 @@
     }
     @media(max-width:620px) {
       .como-page { width:min(100% - 22px,1120px);margin:1rem auto 2.5rem; }
-      .como-steps,.category-grid { grid-template-columns:1fr; }
+      .como-steps { grid-template-columns:1fr; }
       .como-step { grid-template-columns:42px minmax(0,1fr);gap:.8rem;padding:1.05rem; }
       .como-step-no { width:40px;height:40px;border-radius:13px; }
       .como-nav { gap:.25rem; }
@@ -136,8 +130,7 @@
       <a href="#explorar">1. Explorar</a>
       <a href="#cuenta">2. Crear cuenta</a>
       <a href="#publicar">3. Publicar</a>
-      <a href="#categorias">Categorías</a>
-      <a href="#contactar">Contactar</a>
+      <a href="#contactar">4. Contactar</a>
     </nav>
 
     <section class="como-section" id="explorar">
@@ -202,32 +195,21 @@
       <div class="como-publish-layout">
         <div class="publish-flow">
           <div class="publish-row"><span class="publish-icon">📝</span><div><strong>1. Abre “Crear aviso”</strong><span>En el área de administración, selecciona el botón con el icono de hoja o lápiz. Se abrirá el formulario de publicación.</span></div></div>
-          <div class="publish-row"><span class="publish-icon">🗂️</span><div><strong>2. Elige la categoría</strong><span>Selecciona la categoría que mejor describa tu aviso. Las opciones disponibles dependen de los permisos de tu cuenta.</span></div></div>
-          <div class="publish-row"><span class="publish-icon">✍️</span><div><strong>3. Escribe título y descripción</strong><span>El título debe decir de qué trata. En la descripción agrega los detalles importantes: qué ofreces o anuncias, cuándo y cómo participar.</span></div></div>
-          <div class="publish-row"><span class="publish-icon">📍</span><div><strong>4. Añade datos útiles</strong><span>Ubicación, contacto y fecha del evento son campos opcionales. Complétalos cuando ayuden a las personas a entender o atender tu aviso.</span></div></div>
-          <div class="publish-row"><span class="publish-icon">📷</span><div><strong>5. Agrega una imagen o video</strong><span>Selecciona una fotografía o un video si ayudan a explicar tu publicación. Las imágenes se optimizan automáticamente. Los videos deben durar máximo 30 segundos y pesar hasta 10 MB.</span></div></div>
-          <div class="publish-row"><span class="publish-icon">🚀</span><div><strong>6. Revisa y publica</strong><span>Comprueba que los datos estén correctos y pulsa <strong>Publicar</strong>. Después podrás revisar tus avisos desde el área de administración.</span></div></div>
+          <div class="publish-row"><span class="publish-icon">✍️</span><div><strong>2. Escribe título y descripción</strong><span>El título debe decir de qué trata. En la descripción agrega los detalles importantes: qué ofreces o anuncias, cuándo y cómo participar.</span></div></div>
+          <div class="publish-row"><span class="publish-icon">📍</span><div><strong>3. Añade datos útiles</strong><span>Ubicación, contacto y fecha del evento son campos opcionales. Complétalos cuando ayuden a las personas a entender o atender tu aviso.</span></div></div>
+          <div class="publish-row"><span class="publish-icon">📷</span><div><strong>4. Agrega una imagen o video</strong><span>Selecciona una fotografía o un video si ayudan a explicar tu publicación. Las imágenes se optimizan automáticamente. Los videos deben durar máximo 30 segundos y pesar hasta 10 MB.</span></div></div>
+          <div class="publish-row"><span class="publish-icon">🚀</span><div><strong>5. Revisa y publica</strong><span>Comprueba que los datos estén correctos y pulsa <strong>Publicar</strong>. Después podrás revisar tus avisos desde el área de administración.</span></div></div>
         </div>
         <aside class="publish-side">
           <h3>Antes de publicar</h3>
           <p>Una buena publicación responde rápidamente estas preguntas:</p>
           <p>• ¿Qué estás anunciando?<br>• ¿Dónde sucede o dónde te encuentran?<br>• ¿Cuándo aplica?<br>• ¿Cómo pueden contactarte?</p>
           <p>Usa un título claro, escribe con respeto y comparte información que puedas respaldar.</p>
-          <div><span class="como-chip">Título concreto</span><span class="como-chip">Datos claros</span><span class="como-chip">Categoría correcta</span></div>
+          <p><strong>No necesitas elegir una categoría.</strong> El Barrio asigna la categoría correspondiente según el contenido de tu aviso y las opciones habilitadas para tu cuenta.</p>
+          <div><span class="como-chip">Título concreto</span><span class="como-chip">Datos claros</span><span class="como-chip">Información clara</span></div>
         </aside>
       </div>
       <div class="como-callout"><span class="como-callout-icon" aria-hidden="true">💡</span><p><strong>Un detalle importante:</strong> marca “Urgente” únicamente cuando se trate de una situación que requiera atención inmediata de la comunidad. No es una etiqueta para destacar promociones o ventas.</p></div>
-    </section>
-
-    <section class="como-section" id="categorias">
-      <div class="como-section-head">
-        <p class="como-eyebrow">Ordenar ayuda a encontrar</p>
-        <h2>¿Qué categoría debo elegir?</h2>
-        <p>Piensa en el tema principal de tu aviso. Si no sabes dónde colocarlo, revisa estos ejemplos antes de publicar.</p>
-      </div>
-      <div class="category-grid" id="guia-categorias-contenido">
-        <p class="category-loading">Cargando categorías...</p>
-      </div>
     </section>
 
     <section class="como-section" id="contactar">
@@ -264,13 +246,8 @@
     document.addEventListener('DOMContentLoaded', async function () {
       try {
         await Promise.all([cargarHeaderCompartido(), cargarFooterCompartido()]);
-        const response = await fetch('/common/categorias.html', { cache: 'no-store' });
-        if (!response.ok) throw new Error('No se pudo cargar la guía de categorías');
-        document.getElementById('guia-categorias-contenido').innerHTML = await response.text();
       } catch (error) {
         console.error('No se pudo inicializar la guía:', error);
-        const target = document.getElementById('guia-categorias-contenido');
-        if (target) target.innerHTML = '<p class="category-loading">No fue posible cargar las categorías. Intenta recargar la página.</p>';
       }
     });
   </script>
