@@ -3193,6 +3193,47 @@
       @media(prefers-reduced-motion:reduce){
         #modal-editar *,#modal-ficha-usuario *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
       }
+
+      /* Corrección definitiva: el header replica el borde a borde de .eb-chat-head. */
+      html body #modal-editar > .eb-admin-modal-panel,
+      html body #modal-ficha-usuario .fu-panel{
+        padding:0!important;
+        overflow:hidden!important;
+      }
+      html body #modal-editar > .eb-admin-modal-panel > header.eb-admin-modal-head,
+      html body #modal-ficha-usuario .fu-panel > header.fu-head.eb-admin-modal-head{
+        width:100%!important;
+        min-height:76px!important;
+        margin:0!important;
+        padding:17px 20px!important;
+        border:0!important;
+        border-radius:0!important;
+        box-sizing:border-box!important;
+      }
+      html body #modal-editar #form-editar{
+        margin:0!important;
+        padding:20px!important;
+      }
+      html body #modal-ficha-usuario .fu-panel > .fu-section{
+        margin:13px 20px 0!important;
+      }
+      html body #modal-ficha-usuario .fu-panel > .fu-section:last-child{
+        margin-bottom:20px!important;
+      }
+      @media(max-width:700px){
+        html body #modal-editar > .eb-admin-modal-panel > header.eb-admin-modal-head,
+        html body #modal-ficha-usuario .fu-panel > header.fu-head.eb-admin-modal-head{
+          min-height:70px!important;
+          padding:15px 16px!important;
+          margin:0!important;
+          border-radius:0!important;
+        }
+        html body #modal-editar #form-editar{padding:15px!important}
+        html body #modal-ficha-usuario .fu-panel > .fu-section{
+          margin-left:15px!important;margin-right:15px!important;
+        }
+      }
+
     </style>
 
 </body>
