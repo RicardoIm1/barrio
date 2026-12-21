@@ -12,6 +12,7 @@
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="/css/estilo.css">
     <link rel="stylesheet" href="/css/index2.css?v=20261106-4">
+    <link rel="stylesheet" href="/css/botones-global.css?v=20261221-2">
     <script src="/common/header-atmosfera.js?v=20261221-1"></script>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#2c3e50">
@@ -1690,7 +1691,7 @@
             <div
                 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #eef2ff; padding-bottom: 16px;">
                 <h2 style="margin: 0; font-size: 1.5rem;">✏️ Editar aviso</h2>
-                <button id="cerrar-modal"
+                <button id="cerrar-modal" class="modal-cerrar"
                     style="background: #f1f5f9; border: none; font-size: 22px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;">✕</button>
             </div>
 
@@ -2011,11 +2012,57 @@
         #edit-vista-previa img,#edit-vista-previa video { max-height:105px!important; }
         .edit-modal-actions { display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:11px;border-top:1px solid #e4ebf3; }
         .edit-modal-actions-main { display:flex;gap:8px;margin-left:auto; }
-        .edit-modal-actions button { min-height:36px!important;padding:8px 13px!important;border:0;border-radius:9px!important;font-size:.8rem;font-weight:650;cursor:pointer; }
-        .edit-modal-actions .edit-btn-save { background:#2c3e50!important;color:#fff; }
-        .edit-modal-actions .edit-btn-cancel { background:#e9eef3!important;color:#405264!important; }
-        .edit-modal-actions .edit-btn-delete { background:#fff1f0;color:#b42318;border:1px solid #f1c5c1; }
-        .edit-modal-actions .edit-btn-delete:hover { background:#fee4e2; }
+        .edit-modal-actions button {
+            min-height:44px!important;
+            padding:.75rem 1.15rem!important;
+            border:1px solid #d2e0e5!important;
+            border-radius:999px!important;
+            font-size:.82rem!important;
+            font-weight:750!important;
+            cursor:pointer;
+            box-shadow:none;
+        }
+        .edit-modal-actions .edit-btn-save {
+            background:#f5b042!important;
+            color:#243746!important;
+            border-color:#f5b042!important;
+            box-shadow:0 8px 22px rgba(0,0,0,.14)!important;
+        }
+        .edit-modal-actions .edit-btn-save:hover {
+            background:#e9a12e!important;
+            border-color:#e9a12e!important;
+            box-shadow:0 10px 25px rgba(0,0,0,.17)!important;
+        }
+        .edit-modal-actions .edit-btn-cancel {
+            background:#fff!important;
+            color:#2c3e50!important;
+            border-color:#d2e0e5!important;
+        }
+        .edit-modal-actions .edit-btn-delete {
+            background:#fff1ef!important;
+            color:#a9443f!important;
+            border:1px solid #f0d2ce!important;
+        }
+        .edit-modal-actions .edit-btn-delete:hover {
+            background:#fbe3e0!important;
+            border-color:#e8bdb7!important;
+        }
+        #edit-btn-imagen,#edit-btn-video {
+            min-height:40px!important;
+            padding:.65rem 1rem!important;
+            border:1px solid #d2e0e5!important;
+            border-radius:999px!important;
+            background:#fff!important;
+            color:#2c3e50!important;
+            font-size:.82rem!important;
+            font-weight:700!important;
+            box-shadow:none!important;
+        }
+        #edit-btn-imagen:hover,#edit-btn-video:hover {
+            background:#f4f8fa!important;
+            border-color:#bdcfd9!important;
+            transform:translateY(-1px);
+        }
         @media(max-width:600px) { #modal-editar{padding:8px!important}#modal-editar>div{width:100%!important;max-height:calc(100dvh - 16px)!important;padding:14px 13px!important;border-radius:15px!important}.edit-modal-actions{align-items:stretch;flex-direction:column-reverse}.edit-modal-actions-main{width:100%;margin:0}.edit-modal-actions-main button{flex:1}.edit-modal-actions .edit-btn-delete{width:100%} }
 
         /* Dos columnas compactas para los campos secundarios */
