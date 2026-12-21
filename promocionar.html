@@ -4,46 +4,122 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2c3e50">
-  <title>Promocionar mi aviso | El Barrio</title>
+  <meta name="description" content="Dale mayor visibilidad a tus publicaciones en El Barrio. Conoce las opciones Urgente y Destacado y administra tus solicitudes.">
+  <title>Promociona tu aviso | El Barrio</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/estilo.css">
   <link rel="stylesheet" href="/css/tipografia-global.css">
-  <link rel="stylesheet" href="/css/promociones.css?v=20261111-1">
+  <link rel="stylesheet" href="/css/promociones.css?v=20261221-1">
   <script src="/common/header-atmosfera.js?v=20261109-2" defer></script>
 </head>
 <body>
   <div id="header-container"></div>
-  <main class="promo-shell">
-    <header class="promo-intro">
-      <p class="promo-kicker">EL BARRIO · VISIBILIDAD COMERCIAL</p>
-      <h1>Promociona tu aviso</h1>
-      <p>Tu aviso conserva su categoría. Puedes contratar Urgente, Destacado o ambos de manera independiente.</p>
-    </header>
 
-    <section class="promo-panel">
-      <div class="promo-section-heading">
-        <div><h2>1. Elige tu aviso</h2><p>Solo aparecen tus publicaciones activas.</p></div>
+  <main class="promo-shell">
+    <section class="promo-hero">
+      <div class="promo-hero-copy">
+        <p class="promo-kicker">EL BARRIO · IMPULSA TU PUBLICACIÓN</p>
+        <h1>Haz que tu aviso <span>se haga notar.</span></h1>
+        <p class="promo-lead">Dale un lugar más visible a lo que ofreces. Elige una promoción para tu publicación y consulta aquí cada paso, desde la solicitud hasta su vigencia.</p>
+        <div class="promo-hero-points">
+          <span><i></i> Tú eliges qué aviso impulsar</span>
+          <span><i></i> Solicitudes con revisión previa</span>
+          <span><i></i> Cada promoción se administra por separado</span>
+        </div>
       </div>
-      <label class="promo-label" for="promo-aviso">Mis avisos</label>
-      <select id="promo-aviso" class="promo-control">
-        <option value="">Cargando tus avisos…</option>
-      </select>
-      <p id="promo-aviso-meta" class="promo-muted"></p>
+      <div class="promo-hero-art" aria-hidden="true">
+        <div class="promo-art-orbit"></div>
+        <div class="promo-art-card">
+          <div class="promo-art-top"><span>EL BARRIO</span><b>●</b></div>
+          <div class="promo-art-image"></div>
+          <div class="promo-art-line long"></div>
+          <div class="promo-art-line"></div>
+          <div class="promo-art-tags"><span>URGENTE</span><span>DESTACADO</span></div>
+        </div>
+        <div class="promo-art-caption">Tu publicación, con más presencia.</div>
+      </div>
     </section>
 
-    <section class="promo-products" id="promo-products"><p class="promo-muted">Cargando catálogo…</p></section>
-    <p class="promo-footnote">Puedes contratar ambos productos para el mismo aviso. Cada uno tendrá su propio pago, fecha de inicio y vencimiento. La solicitud requiere autorización previa y no activa automáticamente los distintivos. La imagen del comprobante se elimina automáticamente siete días naturales después de la activación; los datos del pago se conservan.</p>
+    <nav class="promo-steps-nav" aria-label="Pasos para promocionar">
+      <a href="#elegir"><span>01</span> Elige tu aviso</a>
+      <a href="#opciones"><span>02</span> Conoce las opciones</a>
+      <a href="#solicitudes"><span>03</span> Sigue tu solicitud</a>
+    </nav>
 
-    <section class="promo-panel">
+    <section class="promo-section" id="elegir">
       <div class="promo-section-heading">
-        <div><h2>2. Mis solicitudes</h2><p>Consulta la revisión, el pago y la vigencia de cada promoción.</p></div>
-        <button type="button" class="promo-refresh" id="promo-refresh">Actualizar</button>
+        <div>
+          <p class="promo-eyebrow">PRIMER PASO</p>
+          <h2>¿Qué publicación quieres impulsar?</h2>
+          <p>Selecciona uno de tus avisos activos. Las opciones disponibles se mostrarán enseguida.</p>
+        </div>
+        <span class="promo-section-number">01</span>
+      </div>
+      <div class="promo-select-wrap">
+        <label class="promo-label" for="promo-aviso">Mis publicaciones activas</label>
+        <select id="promo-aviso" class="promo-control">
+          <option value="">Cargando tus avisos…</option>
+        </select>
+        <p id="promo-aviso-meta" class="promo-muted"></p>
+      </div>
+    </section>
+
+    <section class="promo-section promo-options-section" id="opciones">
+      <div class="promo-section-heading">
+        <div>
+          <p class="promo-eyebrow">SEGUNDO PASO</p>
+          <h2>Elige cómo quieres destacar</h2>
+          <p>Son dos productos independientes. Puedes contratar uno o ambos para el mismo aviso.</p>
+        </div>
+        <span class="promo-section-number">02</span>
+      </div>
+      <div class="promo-products" id="promo-products"><p class="promo-muted">Cargando catálogo…</p></div>
+      <div class="promo-info-note">
+        <span class="promo-info-icon">i</span>
+        <p><strong>Antes de solicitar:</strong> la promoción no cambia la categoría de tu aviso ni se activa automáticamente. Primero revisamos la solicitud; cuando sea autorizada podrás realizar el pago y enviar el comprobante.</p>
+      </div>
+    </section>
+
+    <section class="promo-process" aria-label="Cómo funciona el proceso">
+      <div>
+        <p class="promo-eyebrow">CLARO Y TRANSPARENTE</p>
+        <h2>De la solicitud a la publicación promocionada</h2>
+      </div>
+      <ol class="promo-process-list">
+        <li><span>1</span><div><strong>Solicitas</strong><p>Eliges el aviso y el tipo de promoción.</p></div></li>
+        <li><span>2</span><div><strong>Revisamos</strong><p>Te notificamos si fue autorizada o requiere ajustes.</p></div></li>
+        <li><span>3</span><div><strong>Realizas el pago</strong><p>Al autorizarse, envías el comprobante desde esta página.</p></div></li>
+        <li><span>4</span><div><strong>Activamos</strong><p>Validamos el pago y completamos la activación.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="promo-section" id="solicitudes">
+      <div class="promo-section-heading">
+        <div>
+          <p class="promo-eyebrow">TERCER PASO</p>
+          <h2>El seguimiento está aquí</h2>
+          <p>Consulta el estado de cada solicitud, las observaciones y la vigencia de tus promociones.</p>
+        </div>
+        <div class="promo-heading-tools">
+          <span class="promo-section-number">03</span>
+          <button type="button" class="promo-refresh" id="promo-refresh">↻ Actualizar</button>
+        </div>
       </div>
       <div id="promo-mis-solicitudes" class="promo-list"><p class="promo-muted">Cargando solicitudes…</p></div>
     </section>
 
     <div id="promo-feedback" class="promo-feedback" role="status" aria-live="polite"></div>
-    <p class="promo-back"><a href="/admin.html">Volver a mi panel</a> · <a href="/index.html">Inicio</a></p>
+
+    <aside class="promo-storage-note">
+      <strong>Sobre tus comprobantes</strong>
+      <p>La imagen del comprobante se elimina automáticamente siete días naturales después de la activación. Los datos del pago se conservan.</p>
+    </aside>
+
+    <footer class="promo-footer">
+      <p>¿Aún no tienes un aviso publicado? Primero crea tu publicación y vuelve cuando esté activa.</p>
+      <div><a href="/admin.html">Volver a mi panel</a><a href="/index.html">Explorar El Barrio</a></div>
+      <span>EL BARRIO TE RESPALDA</span>
+    </footer>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
