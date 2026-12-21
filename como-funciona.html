@@ -5,103 +5,255 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2c3e50">
   <title>Cómo funciona | El Barrio</title>
-  <meta name="description" content="Aprende a consultar avisos, elegir categorías, publicar y contactar en El Barrio.">
+  <meta name="description" content="Aprende paso a paso a explorar avisos, crear tu cuenta, publicar y contactar en El Barrio.">
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/css/estilo.css">
   <link rel="stylesheet" href="/css/index2.css">
-    <script src="/common/header-atmosfera.js" defer></script>
-  <style>
-    .guia-page { max-width:1000px; margin:2.2rem auto 3rem; padding:0 1rem; }
-    .guia-hero { padding:clamp(1.5rem,4vw,2.7rem); border-radius:22px; color:#fff; background:linear-gradient(135deg,#1e4620,#2c7da0); box-shadow:0 14px 34px rgba(31,65,75,.14); }
-    .guia-kicker { margin:0 0 .65rem; text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; opacity:.82; }
-    .guia-hero h1 { margin:0 0 .7rem; font-size:clamp(1.8rem,4vw,2.5rem); }
-    .guia-hero p { max-width:720px; margin:0; line-height:1.65; color:rgba(255,255,255,.9); }
-    .guia-intro { margin:1.3rem 0; color:#59636d; line-height:1.7; }
-    .pasos-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-    .paso-card { padding:1.25rem; background:#fff; border:1px solid #e7ebef; border-radius:17px; box-shadow:0 8px 24px rgba(30,50,65,.045); }
-    .paso-numero { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:#eaf3f6; color:#245c73; font-weight:800; }
-    .paso-card h2 { margin:.75rem 0 .45rem; color:#2c3e50; font-size:1.12rem; }
-    .paso-card p { margin:.4rem 0; color:#59636d; line-height:1.65; font-size:.94rem; }
-    .paso-card a,.guia-texto a { color:#236b87; font-weight:650; }
-    .guia-seccion { margin-top:2rem; }
-    .guia-seccion > h2 { color:#2c3e50; font-size:1.5rem; margin:0 0 .5rem; }
-    .guia-seccion > p { color:#59636d; line-height:1.7; margin:.4rem 0 1.1rem; }
-    .guia-categorias { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; }
-    .guia-categorias .categoria-info { margin:0; padding:1.1rem 1.2rem; background:#fff; border:1px solid #e7ebef; border-radius:15px; box-shadow:0 6px 18px rgba(30,50,65,.04); }
-    .guia-categorias .categoria-info h4 { margin:0 0 .55rem; color:#2c3e50; font-size:1rem; }
-    .guia-categorias .categoria-info p { margin:.35rem 0; color:#59636d; line-height:1.6; font-size:.9rem; }
-    .guia-categorias .categoria-info small { display:block; margin-top:.5rem; color:#a33; line-height:1.5; }
-    .guia-consejo { margin-top:1.4rem; padding:1.1rem 1.25rem; border-left:3px solid #d4a043; background:#fffaf0; border-radius:0 12px 12px 0; color:#59636d; line-height:1.65; }
-    .guia-final { margin-top:2rem; padding:1.5rem; text-align:center; background:#f0f6f8; border:1px solid #dceaf0; border-radius:18px; }
-    .guia-final h2 { color:#2c3e50; margin:0 0 .5rem; }
-    .guia-final p { color:#59636d; line-height:1.6; }
-    .guia-botones { display:flex; justify-content:center; flex-wrap:wrap; gap:.7rem; margin-top:1rem; }
-    .guia-botones a { display:inline-flex; padding:.7rem 1.1rem; border-radius:30px; text-decoration:none; font-weight:650; background:#2c7da0; color:#fff; }
-    .guia-botones a.secundario { background:#fff; color:#2c3e50; border:1px solid #d8e0e5; }
-    @media(max-width:680px) { .pasos-grid,.guia-categorias { grid-template-columns:1fr; } }
-  </style>
+  <script src="/common/header-atmosfera.js" defer></script>
   <link rel="stylesheet" href="/css/tipografia-global.css?v=20261106-1">
+  <style>
+    .como-page {
+      --eb-ink:#2c3e50; --eb-blue:#3498db; --eb-green:#2b7a2b;
+      --eb-gold:#d4a043; --eb-muted:#687887; --eb-line:#e3eaf0;
+      width:min(1120px,calc(100% - 32px)); margin:2rem auto 4rem;
+      color:var(--eb-ink);
+    }
+    .como-hero {
+      position:relative; overflow:hidden; isolation:isolate;
+      display:grid; grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);
+      align-items:center; gap:2rem; padding:clamp(1.6rem,5vw,3.5rem);
+      border-radius:28px; color:#fff;
+      background:linear-gradient(125deg,#243746 0%,#2c5b70 58%,#2b7a6c 100%);
+      box-shadow:0 18px 48px rgba(35,58,73,.16);
+    }
+    .como-hero:after {
+      content:""; position:absolute; z-index:-1; width:360px; height:360px;
+      right:-110px; top:-150px; border:1px solid rgba(255,255,255,.17);
+      border-radius:50%; box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025);
+    }
+    .como-kicker { margin:0 0 .8rem; color:#d7e8ed; font-size:.73rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .como-hero h1 { max-width:650px; margin:0 0 .9rem; color:#fff; font-size:clamp(2rem,5vw,3.4rem); line-height:1.04; letter-spacing:-.035em; }
+    .como-hero-copy { max-width:650px; margin:0; color:rgba(255,255,255,.87); font-size:1.04rem; line-height:1.75; }
+    .como-hero-actions { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.5rem; }
+    .como-btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:44px; padding:.75rem 1.15rem; border-radius:999px; text-decoration:none; font-weight:750; transition:transform .2s,box-shadow .2s; }
+    .como-btn:hover { transform:translateY(-2px); }
+    .como-btn-primary { background:#f5b042; color:#243746; box-shadow:0 8px 22px rgba(0,0,0,.14); }
+    .como-btn-ghost { color:#fff; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); }
+    .hero-map { display:grid; place-items:center; min-height:210px; }
+    .hero-map-card { width:min(100%,260px); padding:17px; border:1px solid rgba(255,255,255,.24); border-radius:20px; background:rgba(255,255,255,.11); backdrop-filter:blur(12px); transform:rotate(3deg); box-shadow:0 16px 38px rgba(0,0,0,.13); }
+    .hero-map-top { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.2); color:#e5f1f2; font-size:.72rem; font-weight:750; }
+    .hero-map-dot { width:8px;height:8px;border-radius:50%;background:#f5b042;box-shadow:0 0 0 5px rgba(245,176,66,.16); }
+    .hero-map-post { display:flex; gap:10px; align-items:center; padding:12px 0 2px; }
+    .hero-map-thumb { width:54px;height:48px;border-radius:11px;background:linear-gradient(135deg,#e9bd75,#6e9a88); flex:none; }
+    .hero-map-lines { flex:1; }
+    .hero-map-lines i { display:block;height:7px;margin:6px 0;border-radius:8px;background:rgba(255,255,255,.68); }
+    .hero-map-lines i:last-child { width:62%;background:rgba(255,255,255,.3); }
+    .como-nav { display:flex; flex-wrap:wrap; gap:.55rem; margin:1.25rem 0 2.6rem; padding:.65rem; border:1px solid var(--eb-line); border-radius:16px; background:#fff; box-shadow:0 7px 22px rgba(44,62,80,.045); }
+    .como-nav a { padding:.55rem .85rem; border-radius:10px; color:#526575; font-size:.84rem; font-weight:750; text-decoration:none; }
+    .como-nav a:hover { background:#eef5f7; color:#236b87; }
+    .como-section { margin-top:3rem; scroll-margin-top:24px; }
+    .como-section-head { max-width:760px; margin-bottom:1.25rem; }
+    .como-eyebrow { margin:0 0 .45rem; color:#2b7a78; font-size:.72rem; font-weight:850; letter-spacing:.14em; text-transform:uppercase; }
+    .como-section h2 { margin:0; color:var(--eb-ink); font-size:clamp(1.55rem,3vw,2.1rem); letter-spacing:-.025em; }
+    .como-section-head > p:last-child { margin:.65rem 0 0; color:var(--eb-muted); line-height:1.7; }
+    .como-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    .como-step { position:relative; display:grid; grid-template-columns:52px minmax(0,1fr); gap:1rem; padding:1.35rem; border:1px solid var(--eb-line); border-radius:20px; background:linear-gradient(145deg,#fff 0%,#fbfcfd 100%); box-shadow:0 8px 24px rgba(44,62,80,.045); }
+    .como-step-no { display:grid; place-items:center; width:46px;height:46px; border-radius:15px; color:#fff; font-size:1.1rem;font-weight:850; background:linear-gradient(145deg,#2c7da0,#2b7a78); box-shadow:0 7px 16px rgba(44,125,160,.2); }
+    .como-step h3 { margin:.1rem 0 .45rem; font-size:1.08rem; color:var(--eb-ink); }
+    .como-step p { margin:.35rem 0; color:var(--eb-muted); font-size:.92rem; line-height:1.65; }
+    .como-step a,.como-inline-link { color:#236b87; font-weight:800; text-decoration:none; }
+    .como-step a:hover,.como-inline-link:hover { text-decoration:underline; }
+    .como-mini { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.8rem; }
+    .como-chip { display:inline-flex; align-items:center; gap:.35rem; padding:.35rem .6rem; border:1px solid #e1eaf0; border-radius:999px; background:#f4f8fa; color:#4d6473; font-size:.73rem; font-weight:750; }
+    .como-callout { display:flex; gap:1rem; align-items:flex-start; margin-top:1.2rem; padding:1.15rem 1.25rem; border:1px solid #f0e2c3; border-radius:16px; background:#fffaf0; color:#67583b; }
+    .como-callout-icon { display:grid; place-items:center; flex:none;width:34px;height:34px;border-radius:11px;background:#f8edcf;font-size:1.1rem; }
+    .como-callout p { margin:0; font-size:.9rem; line-height:1.65; }
+    .como-publish-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:1rem; align-items:stretch; }
+    .publish-flow { display:grid; gap:.7rem; }
+    .publish-row { display:flex; gap:.85rem; align-items:flex-start; padding:1rem 1.1rem; border:1px solid var(--eb-line); border-radius:15px; background:#fff; }
+    .publish-icon { display:grid; place-items:center; flex:none;width:38px;height:38px;border-radius:12px;background:#edf5f7;font-size:1.1rem; }
+    .publish-row strong { display:block;margin:.05rem 0 .2rem;font-size:.92rem; }
+    .publish-row span { display:block;color:var(--eb-muted);font-size:.86rem;line-height:1.55; }
+    .publish-side { padding:1.35rem; border-radius:19px; color:#fff; background:linear-gradient(155deg,#2c3e50,#315f70); }
+    .publish-side h3 { margin:0 0 .7rem;color:#fff;font-size:1.08rem; }
+    .publish-side p { margin:.4rem 0;color:rgba(255,255,255,.83);font-size:.88rem;line-height:1.65; }
+    .publish-side .como-chip { margin:.3rem .2rem 0 0;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff; }
+    .category-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem; }
+    #guia-categorias-contenido .categoria-info { position:relative;margin:0;padding:1.15rem 1.2rem 1.2rem;border:1px solid var(--eb-line);border-radius:17px;background:#fff;box-shadow:0 7px 20px rgba(44,62,80,.035); }
+    #guia-categorias-contenido .categoria-info h4 { margin:0 0 .55rem;color:var(--eb-ink);font-size:.98rem;letter-spacing:.015em; }
+    #guia-categorias-contenido .categoria-info p { margin:.35rem 0;color:var(--eb-muted);font-size:.88rem;line-height:1.6; }
+    #guia-categorias-contenido .categoria-info small { display:block;margin-top:.65rem;padding-top:.55rem;border-top:1px solid #f0e7e5;color:#a34d45;font-size:.78rem;line-height:1.5; }
+    .category-loading { grid-column:1/-1;padding:1rem;color:var(--eb-muted); }
+    .como-final { position:relative;overflow:hidden;margin-top:3rem;padding:clamp(1.5rem,4vw,2.4rem);border:1px solid #dce9e8;border-radius:23px;background:linear-gradient(125deg,#eef6f5,#f5f8fa);text-align:center; }
+    .como-final h2 { margin:0 0 .55rem;font-size:clamp(1.5rem,3vw,2rem);color:var(--eb-ink); }
+    .como-final p { max-width:650px;margin:.5rem auto 1.2rem;color:var(--eb-muted);line-height:1.7; }
+    .como-final .como-btn-ghost { color:var(--eb-ink);border-color:#d2e0e5;background:#fff; }
+    .como-footnote { margin:1.1rem 0 0;color:#7a8994;text-align:center;font-size:.76rem;line-height:1.55; }
+    @media(max-width:760px) {
+      .como-hero { grid-template-columns:1fr; }
+      .hero-map { display:none; }
+      .como-publish-layout { grid-template-columns:1fr; }
+    }
+    @media(max-width:620px) {
+      .como-page { width:min(100% - 22px,1120px);margin:1rem auto 2.5rem; }
+      .como-steps,.category-grid { grid-template-columns:1fr; }
+      .como-step { grid-template-columns:42px minmax(0,1fr);gap:.8rem;padding:1.05rem; }
+      .como-step-no { width:40px;height:40px;border-radius:13px; }
+      .como-nav { gap:.25rem; }
+      .como-nav a { padding:.5rem .6rem;font-size:.78rem; }
+      .como-hero { border-radius:21px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .como-btn { transition:none; } .como-btn:hover { transform:none; } }
+  </style>
 </head>
 <body>
   <div id="header-container"></div>
-  <main class="guia-page">
-    <section class="guia-hero">
-      <p class="guia-kicker">Guía de uso · El Barrio</p>
-      <h1>Cómo funciona</h1>
-      <p>El Barrio acerca avisos e información útil a las personas de una misma comunidad. Puedes consultar publicaciones, compartir información y comunicarte directamente con quien anuncia.</p>
-    </section>
 
-    <p class="guia-intro">No necesitas conocer toda la plataforma para empezar. Estos son los pasos esenciales para sacarle provecho.</p>
-
-    <section class="pasos-grid" aria-label="Pasos para utilizar El Barrio">
-      <article class="paso-card">
-        <span class="paso-numero">1</span>
-        <h2>Explora los avisos</h2>
-        <p>En la portada encontrarás las publicaciones disponibles. Abre cualquier aviso para consultar su información completa y los medios que haya compartido su autor.</p>
-        <p>En la portada también puedes utilizar el buscador para localizar palabras o temas.</p>
-      </article>
-      <article class="paso-card">
-        <span class="paso-numero">2</span>
-        <h2>Elige la categoría adecuada</h2>
-        <p>Las categorías ayudan a ordenar la información y permiten que cada aviso llegue a las personas interesadas. Consulta la guía que aparece más abajo antes de publicar.</p>
-        <p><a href="#categorias">Ver las siete categorías ↓</a></p>
-      </article>
-      <article class="paso-card">
-        <span class="paso-numero">3</span>
-        <h2>Publica tu aviso</h2>
-        <p>Regístrate o inicia sesión. Después, selecciona tu nombre en el encabezado para entrar a Administración y gestionar tus publicaciones.</p>
-        <p>Redacta el aviso con claridad, selecciona la categoría correcta y agrega imágenes o videos cuando ayuden a explicar lo que compartes.</p>
-        <p><a href="/registro.html">Crear una cuenta</a> · <a href="/login.html">Iniciar sesión</a></p>
-      </article>
-      <article class="paso-card">
-        <span class="paso-numero">4</span>
-        <h2>Contacta directamente</h2>
-        <p>Si un aviso te interesa, utiliza el botón de WhatsApp que aparece en la publicación para comunicarte con quien anuncia.</p>
-        <p>Antes de tomar una decisión, confirma los detalles directamente con esa persona o negocio.</p>
-      </article>
-    </section>
-
-    <section class="guia-seccion" id="categorias">
-      <h2>¿Qué va en cada categoría?</h2>
-      <p>Esta es la guía de referencia de El Barrio. El mismo contenido está disponible en el botón de ayuda del footer para consultarlo rápidamente desde cualquier página.</p>
-      <div class="guia-categorias" id="guia-categorias-contenido">
-        <p>Cargando categorías...</p>
+  <main class="como-page">
+    <section class="como-hero">
+      <div>
+        <p class="como-kicker">El Barrio · Guía rápida</p>
+        <h1>Tu comunidad está aquí. Aprende a usarla en unos minutos.</h1>
+        <p class="como-hero-copy">Encuentra avisos, comparte lo que sucede y conecta con personas y negocios de tu zona. No necesitas experiencia: sigue estos pasos y listo.</p>
+        <div class="como-hero-actions">
+          <a class="como-btn como-btn-primary" href="/index.html">Explorar avisos <span aria-hidden="true">→</span></a>
+          <a class="como-btn como-btn-ghost" href="#publicar">Quiero publicar</a>
+        </div>
+      </div>
+      <div class="hero-map" aria-hidden="true">
+        <div class="hero-map-card">
+          <div class="hero-map-top"><span>EL BARRIO</span><span class="hero-map-dot"></span></div>
+          <div class="hero-map-post"><div class="hero-map-thumb"></div><div class="hero-map-lines"><i></i><i></i></div></div>
+          <div class="hero-map-post"><div class="hero-map-thumb" style="background:linear-gradient(135deg,#8eb7c2,#e4c17d)"></div><div class="hero-map-lines"><i></i><i></i></div></div>
+          <div class="hero-map-post"><div class="hero-map-thumb" style="background:linear-gradient(135deg,#c6a2a0,#799d85)"></div><div class="hero-map-lines"><i></i><i></i></div></div>
+        </div>
       </div>
     </section>
 
-    <div class="guia-consejo">
-      <strong>Una recomendación:</strong> procura que cada aviso tenga un título concreto, información verificable y una categoría apropiada. La categoría «Urgente» debe reservarse para situaciones que realmente requieren atención inmediata, no para promociones.
-    </div>
+    <nav class="como-nav" aria-label="En esta guía">
+      <a href="#explorar">1. Explorar</a>
+      <a href="#cuenta">2. Crear cuenta</a>
+      <a href="#publicar">3. Publicar</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#contactar">Contactar</a>
+    </nav>
 
-    <section class="guia-final">
-      <h2>Listo para participar</h2>
-      <p>Consulta lo que sucede cerca de ti o comparte información que pueda ser útil para otras personas de la comunidad.</p>
-      <div class="guia-botones">
-        <a href="/index.html">Explorar avisos</a>
-        <a class="secundario" href="/registro.html">Crear una cuenta</a>
+    <section class="como-section" id="explorar">
+      <div class="como-section-head">
+        <p class="como-eyebrow">Primero, conoce tu barrio</p>
+        <h2>Consultar avisos es muy sencillo</h2>
+        <p>Puedes recorrer las publicaciones sin crear una cuenta. Entra, mira qué hay y abre el aviso que te interese.</p>
+      </div>
+      <div class="como-steps">
+        <article class="como-step">
+          <div class="como-step-no">01</div>
+          <div><h3>Entra a la portada</h3><p>En <a href="/index.html">Explorar avisos</a> encontrarás las publicaciones disponibles. Desplázate para verlas y descubrir qué comparten tus vecinos y comercios.</p><div class="como-mini"><span class="como-chip">📋 Avisos recientes</span><span class="como-chip">📱 Desde tu celular</span></div></div>
+        </article>
+        <article class="como-step">
+          <div class="como-step-no">02</div>
+          <div><h3>Busca o filtra</h3><p>Usa el buscador para escribir una palabra, un servicio o un tema. También puedes explorar las categorías para encontrar publicaciones relacionadas.</p><div class="como-mini"><span class="como-chip">🔎 Buscar</span><span class="como-chip">🗂️ Categorías</span></div></div>
+        </article>
+        <article class="como-step">
+          <div class="como-step-no">03</div>
+          <div><h3>Abre el aviso</h3><p>Toca o haz clic en la publicación para consultar su descripción completa, imágenes, video, ubicación y demás datos que haya compartido su autor.</p></div>
+        </article>
+        <article class="como-step">
+          <div class="como-step-no">04</div>
+          <div><h3>Decide qué hacer</h3><p>Si te interesa, contacta a quien publicó. Si solo buscabas información, puedes seguir explorando. No hay que registrarse para consultar los avisos.</p></div>
+        </article>
       </div>
     </section>
+
+    <section class="como-section" id="cuenta">
+      <div class="como-section-head">
+        <p class="como-eyebrow">¿Quieres participar?</p>
+        <h2>Crea tu cuenta en unos pasos</h2>
+        <p>Para publicar necesitas una cuenta. El registro se realiza una sola vez.</p>
+      </div>
+      <div class="como-steps">
+        <article class="como-step">
+          <div class="como-step-no">01</div>
+          <div><h3>Abre el registro</h3><p>Entra a <a href="/registro.html">Crear una cuenta</a> y completa tu nombre, correo electrónico y una contraseña de al menos 6 caracteres.</p></div>
+        </article>
+        <article class="como-step">
+          <div class="como-step-no">02</div>
+          <div><h3>Completa tus datos</h3><p>Agrega un teléfono o WhatsApp de 10 dígitos, tu código postal y el oficio o profesión que realizas.</p></div>
+        </article>
+        <article class="como-step">
+          <div class="como-step-no">03</div>
+          <div><h3>Lee y acepta</h3><p>Consulta el Aviso de Privacidad y el Compromiso de Confianza Vecinal. Marca las dos casillas para confirmar tu aceptación.</p></div>
+        </article>
+        <article class="como-step">
+          <div class="como-step-no">04</div>
+          <div><h3>Entra a tu espacio</h3><p>Selecciona <strong>Registrarme</strong>. Al terminar, tu sesión se inicia y llegarás al área de administración.</p><div class="como-mini"><span class="como-chip">✓ Registro terminado</span><span class="como-chip">📝 Ya puedes publicar</span></div></div>
+        </article>
+      </div>
+      <div class="como-callout"><span class="como-callout-icon" aria-hidden="true">🔐</span><p><strong>¿Ya tienes cuenta?</strong> No necesitas registrarte otra vez. Entra por <a class="como-inline-link" href="/login.html">Iniciar sesión</a> con tu correo y contraseña.</p></div>
+    </section>
+
+    <section class="como-section" id="publicar">
+      <div class="como-section-head">
+        <p class="como-eyebrow">Comparte información útil</p>
+        <h2>Publica tu aviso paso a paso</h2>
+        <p>Ya dentro de tu cuenta, el área de administración te permite crear y gestionar tus publicaciones.</p>
+      </div>
+      <div class="como-publish-layout">
+        <div class="publish-flow">
+          <div class="publish-row"><span class="publish-icon">📝</span><div><strong>1. Abre “Crear aviso”</strong><span>En el área de administración, selecciona el botón con el icono de hoja o lápiz. Se abrirá el formulario de publicación.</span></div></div>
+          <div class="publish-row"><span class="publish-icon">🗂️</span><div><strong>2. Elige la categoría</strong><span>Selecciona la categoría que mejor describa tu aviso. Las opciones disponibles dependen de los permisos de tu cuenta.</span></div></div>
+          <div class="publish-row"><span class="publish-icon">✍️</span><div><strong>3. Escribe título y descripción</strong><span>El título debe decir de qué trata. En la descripción agrega los detalles importantes: qué ofreces o anuncias, cuándo y cómo participar.</span></div></div>
+          <div class="publish-row"><span class="publish-icon">📍</span><div><strong>4. Añade datos útiles</strong><span>Ubicación, contacto y fecha del evento son campos opcionales. Complétalos cuando ayuden a las personas a entender o atender tu aviso.</span></div></div>
+          <div class="publish-row"><span class="publish-icon">📷</span><div><strong>5. Agrega una imagen o video</strong><span>Selecciona una fotografía o un video si ayudan a explicar tu publicación. Las imágenes se optimizan automáticamente. Los videos deben durar máximo 30 segundos y pesar hasta 10 MB.</span></div></div>
+          <div class="publish-row"><span class="publish-icon">🚀</span><div><strong>6. Revisa y publica</strong><span>Comprueba que los datos estén correctos y pulsa <strong>Publicar</strong>. Después podrás revisar tus avisos desde el área de administración.</span></div></div>
+        </div>
+        <aside class="publish-side">
+          <h3>Antes de publicar</h3>
+          <p>Una buena publicación responde rápidamente estas preguntas:</p>
+          <p>• ¿Qué estás anunciando?<br>• ¿Dónde sucede o dónde te encuentran?<br>• ¿Cuándo aplica?<br>• ¿Cómo pueden contactarte?</p>
+          <p>Usa un título claro, escribe con respeto y comparte información que puedas respaldar.</p>
+          <div><span class="como-chip">Título concreto</span><span class="como-chip">Datos claros</span><span class="como-chip">Categoría correcta</span></div>
+        </aside>
+      </div>
+      <div class="como-callout"><span class="como-callout-icon" aria-hidden="true">💡</span><p><strong>Un detalle importante:</strong> marca “Urgente” únicamente cuando se trate de una situación que requiera atención inmediata de la comunidad. No es una etiqueta para destacar promociones o ventas.</p></div>
+    </section>
+
+    <section class="como-section" id="categorias">
+      <div class="como-section-head">
+        <p class="como-eyebrow">Ordenar ayuda a encontrar</p>
+        <h2>¿Qué categoría debo elegir?</h2>
+        <p>Piensa en el tema principal de tu aviso. Si no sabes dónde colocarlo, revisa estos ejemplos antes de publicar.</p>
+      </div>
+      <div class="category-grid" id="guia-categorias-contenido">
+        <p class="category-loading">Cargando categorías...</p>
+      </div>
+    </section>
+
+    <section class="como-section" id="contactar">
+      <div class="como-section-head">
+        <p class="como-eyebrow">La conexión es directa</p>
+        <h2>¿Cómo contacto a quien publicó?</h2>
+        <p>Cuando encuentres algo que te interese, el siguiente paso es sencillo.</p>
+      </div>
+      <div class="como-steps">
+        <article class="como-step"><div class="como-step-no">01</div><div><h3>Abre la publicación</h3><p>Lee toda la información y revisa las imágenes, la ubicación o la fecha, si están disponibles.</p></div></article>
+        <article class="como-step"><div class="como-step-no">02</div><div><h3>Pulsa el botón de WhatsApp</h3><p>Cuando el autor haya proporcionado un medio de contacto, utiliza el botón de WhatsApp para iniciar la conversación directamente.</p></div></article>
+        <article class="como-step"><div class="como-step-no">03</div><div><h3>Confirma los detalles</h3><p>Pregunta por disponibilidad, precio, condiciones o cualquier dato que necesites verificar antes de acordar algo.</p></div></article>
+        <article class="como-step"><div class="como-step-no">04</div><div><h3>Actúa con sentido común</h3><p>Verifica la identidad y los datos de la otra persona. No compartas contraseñas, códigos de seguridad ni información bancaria sensible.</p></div></article>
+      </div>
+    </section>
+
+    <section class="como-final">
+      <p class="como-eyebrow">El Barrio te respalda</p>
+      <h2>Ahora sí: ¡a participar!</h2>
+      <p>Explora lo que sucede en tu comunidad o crea tu cuenta para compartir algo que pueda ser útil para los demás.</p>
+      <div class="como-hero-actions" style="justify-content:center">
+        <a class="como-btn como-btn-primary" href="/index.html">Ver avisos</a>
+        <a class="como-btn como-btn-ghost" href="/registro.html">Crear mi cuenta</a>
+      </div>
+    </section>
+    <p class="como-footnote">El Barrio es un espacio de encuentro comunitario. La información de cada publicación es responsabilidad de quien la comparte; verifica los datos directamente antes de realizar acuerdos o transacciones.</p>
   </main>
+
   <div id="footer-container"></div>
   <script src="/js/api.js?v=20261106-6"></script>
   <script src="/js/auth.js?v=20261106-2"></script>
@@ -116,12 +268,10 @@
       } catch (error) {
         console.error('No se pudo inicializar la guía:', error);
         const target = document.getElementById('guia-categorias-contenido');
-        if (target) target.innerHTML = '<p>No fue posible cargar las categorías. Intenta recargar la página.</p>';
+        if (target) target.innerHTML = '<p class="category-loading">No fue posible cargar las categorías. Intenta recargar la página.</p>';
       }
     });
   </script>
-  
-  
   <script src="/common/consentimiento.js?v=20261109-privacy1" defer></script>
   <script src="/js/metricas-trafico.js?v=20261106-4" defer></script>
   <script src="/js/transiciones.js?v=20261109-2"></script>
