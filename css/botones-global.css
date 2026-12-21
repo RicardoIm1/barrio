@@ -167,7 +167,8 @@ button:not(:disabled):active, input[type="button"]:not(:disabled):active, input[
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"] {
-    transition: none;
+  button:not(.menu-button):not(.toggle-password):not(.like-btn):not(.dislike-btn):not(.modal-cerrar):not(.icon-button):not([aria-label]),
+  input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.boton, [role="button"] {
+    transition: none !important;
   }
 }
