@@ -34,7 +34,7 @@
             <span class="header-menu-user-label" id="header-menu-user-label" aria-hidden="true"></span>
         </button>
 
-        <div class="header-acciones" id="header-acciones">
+        <div class="header-acciones" id="header-acciones" aria-hidden="true" inert>
             <div class="user-area" id="user-area" style="display:none;">
                 <span class="user-name" id="user-name"></span>
                 <a href="#" id="cerrar-sesion" class="btn-logout" aria-label="Cerrar sesión" title="Cerrar sesión"><span class="btn-text">Cerrar Sesión</span></a>
@@ -53,13 +53,13 @@
 <style>
     .header-contenido { position:relative; display:flex; align-items:center; justify-content:space-between; gap:1rem; min-width:0; }
     .header-logo { order:1; display:flex; align-items:center; gap:10px; flex:0 1 auto; min-width:0; text-decoration:none; }
-    .header-menu-toggle { order:4; display:flex; flex:0 0 44px; width:44px; height:44px; align-items:center; justify-content:center; padding:8px; border:1px solid rgba(255,255,255,.28); border-radius:12px; background:rgba(255,255,255,.12); color:#fff; cursor:pointer; z-index:12; }
-    .header-menu-icon { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; width:19px; flex:0 0 19px; }
-    .header-menu-icon i { display:block; width:19px; height:2px; border-radius:2px; background:currentColor; transition:transform .2s ease,opacity .2s ease; }
+    .header-menu-toggle { order:4; display:flex; flex:0 0 44px; width:44px; height:44px; align-items:center; justify-content:center; padding:8px; border:1px solid rgba(255,255,255,.24); border-radius:14px; background:rgba(255,255,255,.10); color:#fff; cursor:pointer; z-index:12; transition:background .24s ease,border-color .24s ease,transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease; -webkit-tap-highlight-color:transparent; }
+    .header-menu-icon { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; width:20px; flex:0 0 20px; }
+    .header-menu-icon i { display:block; width:20px; height:2px; border-radius:3px; background:currentColor; transform-origin:center; transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .2s ease,width .25s ease; }
     .header-menu-toggle[aria-expanded="true"] .header-menu-icon i:nth-child(1) { transform:translateY(7px) rotate(45deg); }
     .header-menu-toggle[aria-expanded="true"] .header-menu-icon i:nth-child(2) { opacity:0; }
     .header-menu-toggle[aria-expanded="true"] .header-menu-icon i:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
-    .header-menu-user-label { display:none; min-width:0; max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.78rem; line-height:1; font-weight:650; }
+    .header-menu-user-label { display:none; }
     .header-menu-toggle.has-auth-user { flex:0 1 auto; width:auto; max-width:170px; min-width:44px; gap:7px; padding:8px 11px; }
     .header-menu-toggle.has-auth-user .header-menu-icon { display:none; }
     .header-menu-toggle.has-auth-user .header-menu-user-label { display:block; }
@@ -76,8 +76,8 @@
     .header-acciones .btn-login,.header-acciones .btn-logout { justify-content:center; width:100%; min-height:42px; }\n    .header-acciones .btn-logout { color:#34495e !important; border:1px solid rgba(212,160,67,.65) !important; background:rgba(255,255,255,.78) !important; }
     .header-menu-links { display:flex; flex-direction:column; gap:4px; padding-top:9px; border-top:1px solid rgba(212,160,67,.38); }
     .header-menu-links a.admin-only-menu-link[hidden] { display:none !important; }
-    .header-menu-links a { display:flex; align-items:center; min-height:42px; padding:9px 12px; border-radius:11px; color:#34495e; text-decoration:none; font-size:.9rem; font-weight:600; transition:background .18s ease,transform .18s ease; }
-    .header-menu-links a:hover,.header-menu-links a:focus-visible { background:linear-gradient(90deg,rgba(245,176,66,.2),rgba(125,172,191,.13)); transform:translateX(2px); }
+    .header-menu-links a { display:flex; align-items:center; min-height:44px; padding:10px 13px; border-radius:12px; color:#34495e; text-decoration:none; font-size:.9rem; font-weight:600; transition:background .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),color .22s ease; }
+    .header-menu-links a:hover,.header-menu-links a:focus-visible { background:linear-gradient(100deg,rgba(245,176,66,.20),rgba(125,172,191,.16)); color:#243746; transform:translateX(3px); }\n    @media (prefers-reduced-motion:reduce) { .header-menu-toggle,.header-menu-icon i,.header-acciones,.header-menu-links a { transition:none !important; } }
     .header-menu-toggle:focus-visible,.header-acciones a:focus-visible,.header-acciones .user-name:focus-visible { outline:3px solid #f5b042; outline-offset:3px; }
     .user-name.admin-link { cursor:pointer; }
     .notif-wrapper { position:relative; display:inline-block; }
@@ -185,25 +185,8 @@
                     link.style.display = esAdmin ? 'flex' : 'none';
                 });
                 const nombreMostrar = usuario.nombre || usuario.email || 'Usuario';
-                const menuUserLabel = document.getElementById('header-menu-user-label');
                 const menuToggle = document.getElementById('header-menu-toggle');
-                if (menuUserLabel && menuToggle) {
-                    const partesNombre = String(nombreMostrar).trim().split(/\s+/).filter(Boolean);
-                    const actualizarNombreMenu = () => {
-                        const ancho = window.innerWidth;
-                        let nombreCorto = nombreMostrar;
-                        if (ancho <= 340) nombreCorto = partesNombre[0] || 'Usuario';
-                        else if (ancho <= 420 && partesNombre.length > 1) nombreCorto = partesNombre[0] + ' ' + partesNombre[1].charAt(0) + '.';
-                        menuUserLabel.textContent = `Panel de ${nombreCorto}`;
-                        menuUserLabel.title = `Panel de ${nombreMostrar}`;
-                    };
-                    menuToggle.classList.add('has-auth-user');
-                    actualizarNombreMenu();
-                    if (!menuToggle.dataset.userLabelResize) {
-                        menuToggle.dataset.userLabelResize = '1';
-                        window.addEventListener('resize', actualizarNombreMenu, { passive: true });
-                    }
-                }
+                if (menuToggle) menuToggle.classList.remove('has-auth-user');
                 if (userNameSpan) {
                     userNameSpan.textContent = `Panel de ${nombreMostrar}`;
                     userNameSpan.classList.add('admin-link');
@@ -249,13 +232,34 @@
         const menuAcciones = document.getElementById('header-acciones');
         if (menuToggle && menuAcciones && !menuToggle.dataset.menuInit) {
             menuToggle.dataset.menuInit = '1';
-            const cerrarMenu = () => { menuAcciones.classList.remove('menu-open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Abrir menú'); };
+            const cerrarMenu = (devolverFoco = false) => {
+                menuAcciones.classList.remove('menu-open');
+                menuAcciones.setAttribute('aria-hidden', 'true');
+                menuAcciones.inert = true;
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Abrir menú');
+                if (devolverFoco) menuToggle.focus({ preventScroll: true });
+            };
+            const abrirMenu = () => {
+                menuAcciones.inert = false;
+                menuAcciones.setAttribute('aria-hidden', 'false');
+                menuAcciones.classList.add('menu-open');
+                menuToggle.setAttribute('aria-expanded', 'true');
+                menuToggle.setAttribute('aria-label', 'Cerrar menú');
+            };
             menuToggle.addEventListener('click', () => {
                 if (menuToggle.getAttribute('aria-expanded') === 'true') cerrarMenu();
-                else { menuAcciones.classList.add('menu-open'); menuToggle.setAttribute('aria-expanded', 'true'); menuToggle.setAttribute('aria-label', 'Cerrar menú'); }
+                else abrirMenu();
             });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenu(); });
-            document.addEventListener('pointerdown', e => { if (!menuAcciones.contains(e.target) && !menuToggle.contains(e.target)) cerrarMenu(); });
+            menuAcciones.addEventListener('click', e => {
+                if (e.target.closest('a')) cerrarMenu();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') cerrarMenu(true);
+            });
+            document.addEventListener('pointerdown', e => {
+                if (!menuAcciones.contains(e.target) && !menuToggle.contains(e.target)) cerrarMenu();
+            });
             window.addEventListener('resize', () => { if (window.innerWidth > 768) cerrarMenu(); });
         }
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', actualizarBotones);
