@@ -10,7 +10,8 @@
   const fecha = (value) => {
     const d = new Date(value);
     return Number.isNaN(d.getTime()) ? '' : d.toLocaleString('es-MX', {
-      hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short'
+      hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short',
+      timeZone: 'America/Bahia_Banderas'
     });
   };
 
@@ -21,13 +22,43 @@
   let peerActual = null;
   let enviando = false;
   let modal = null;
+  let intervaloAtmosferaModal = null;
+
+  function obtenerCieloModal() {
+    const partes = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'America/Bahia_Banderas',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    }).formatToParts(new Date());
+    const valores = Object.fromEntries(partes.map(parte => [parte.type, parte.value]));
+    const hora = Number(valores.hour) + Number(valores.minute) / 60;
+    if (hora >= 6 && hora < 9) return 'amanecer';
+    if (hora >= 9 && hora < 17) return 'dia';
+    if (hora >= 17 && hora < 20) return 'atardecer';
+    return 'noche';
+  }
 
   function iniciarAtmosferaModal() {
     if (!modal) return;
-    // El encabezado de mensajes privados conserva siempre la variante diurna
-    // de la portada, sin heredar cambios horarios del documento contenedor.
-    modal.dataset.cielo = "dia";
-    modal.dataset.atmosferaActiva = "true";
+    const panel = modal.querySelector('.eb-chat-modal');
+    if (!panel) return;
+
+    const actualizar = () => {
+      panel.dataset.cielo = obtenerCieloModal();
+      panel.dataset.atmosferaActiva = 'true';
+    };
+    actualizar();
+
+    if (intervaloAtmosferaModal) window.clearInterval(intervaloAtmosferaModal);
+    intervaloAtmosferaModal = window.setInterval(() => {
+      if (!modal?.isConnected || modal.hidden) {
+        window.clearInterval(intervaloAtmosferaModal);
+        intervaloAtmosferaModal = null;
+        return;
+      }
+      actualizar();
+    }, 60000);
   }
 
   function estilos() {
@@ -207,11 +238,16 @@
   function abrirModal() {
     asegurarModal();
     modal.hidden = false;
+    iniciarAtmosferaModal();
     document.body.style.overflow = 'hidden';
   }
   function cerrarModal() {
     if (!modal) return;
     modal.hidden = true;
+    if (intervaloAtmosferaModal) {
+      window.clearInterval(intervaloAtmosferaModal);
+      intervaloAtmosferaModal = null;
+    }
     document.body.style.overflow = '';
     peerActual = null;
   }
