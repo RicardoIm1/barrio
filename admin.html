@@ -1580,6 +1580,17 @@
         <div id="tab-perfil" class="tab">
             <div class="perfil-page">
                 <div id="perfil-info"></div>
+                <section class="perfil-notificaciones guia-perfil-acceso">
+                    <div>
+                        <span class="perfil-kicker">AYUDA Y ORIENTACIÓN</span>
+                        <h3>Conoce cómo funciona El Barrio</h3>
+                        <p>Consulta nuevamente la guía para explorar avisos, crear tu cuenta y publicar.</p>
+                    </div>
+                    <button type="button" class="notificaciones-toggle guia-abrir-btn" id="abrir-guia-bienvenida">
+                        <span class="guia-abrir-icono" aria-hidden="true">↗</span>
+                        <span class="toggle-label">Consultar guía</span>
+                    </button>
+                </section>
                 <section class="perfil-notificaciones">
                     <div>
                         <span class="perfil-kicker">PREFERENCIAS</span>
@@ -2535,6 +2546,166 @@
         #tab-perfil .perfil-notificaciones { padding: 13px; }
       }
     </style>
+
+ 
+    <style id="estilos-guia-bienvenida">
+      .guia-bienvenida-overlay{position:fixed;inset:0;z-index:100500;display:none;align-items:center;justify-content:center;padding:clamp(10px,2.5vw,28px);background:rgba(17,31,44,.58);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+      .guia-bienvenida-overlay.abierta{display:flex;animation:guiaEntrada .24s ease-out}
+      .guia-bienvenida-dialogo{display:flex;flex-direction:column;width:min(1120px,100%);height:min(880px,94vh);overflow:hidden;border:1px solid rgba(255,255,255,.65);border-radius:24px;background:rgba(250,252,253,.96);box-shadow:0 28px 90px rgba(7,19,31,.36)}
+      .guia-bienvenida-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 20px;border-bottom:1px solid rgba(44,62,80,.1);background:rgba(255,255,255,.82)}
+      .guia-bienvenida-brand{display:flex;align-items:center;gap:12px;min-width:0}
+      .guia-bienvenida-mark{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#2c3e50,#47758a);color:#fff;font-weight:800}
+      .guia-bienvenida-titulo{margin:0;color:#2c3e50;font-size:1rem;font-weight:800}
+      .guia-bienvenida-subtitulo{margin:2px 0 0;color:#718092;font-size:.76rem}
+      .guia-bienvenida-cerrar{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid #e1e8ed;border-radius:12px;background:#fff;color:#526474;font-size:1.25rem;cursor:pointer}
+      .guia-bienvenida-cerrar:hover{background:#f0f5f7}
+      .guia-bienvenida-frame-wrap{position:relative;flex:1;min-height:0;background:#f7f9fa}
+      #guia-bienvenida-frame{display:block;width:100%;height:100%;border:0;background:#fff}
+      .guia-bienvenida-pie{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:10px 18px;border-top:1px solid rgba(44,62,80,.1);background:rgba(255,255,255,.9)}
+      .guia-bienvenida-estado{margin:0;color:#6d7c89;font-size:.78rem;line-height:1.4}
+      .guia-bienvenida-finalizar{flex:none;padding:10px 17px;border:0;border-radius:12px;background:#2c3e50;color:#fff;font-size:.82rem;font-weight:750;cursor:pointer;opacity:.45}
+      .guia-bienvenida-finalizar:disabled{cursor:not-allowed}
+      .guia-bienvenida-finalizar:not(:disabled){opacity:1;background:#2b7a78}
+      .guia-perfil-acceso{margin-top:14px}
+      .guia-abrir-btn{cursor:pointer}
+      .guia-abrir-icono{font-size:1.15rem}
+      @keyframes guiaEntrada{from{opacity:0}to{opacity:1}}
+      @media(max-width:640px){.guia-bienvenida-overlay{padding:0}.guia-bienvenida-dialogo{width:100%;height:100dvh;max-height:100dvh;border-radius:0}.guia-bienvenida-top{padding:12px 14px}.guia-bienvenida-pie{align-items:flex-start;padding:11px 13px}.guia-bienvenida-estado{font-size:.72rem}.guia-bienvenida-finalizar{padding:10px 12px}}
+      @media(prefers-reduced-motion:reduce){.guia-bienvenida-overlay.abierta{animation:none}}
+    </style>
+
+    <div class="guia-bienvenida-overlay" id="modal-guia-bienvenida" aria-hidden="true">
+      <section class="guia-bienvenida-dialogo" role="dialog" aria-modal="true" aria-labelledby="guia-bienvenida-titulo">
+        <header class="guia-bienvenida-top">
+          <div class="guia-bienvenida-brand">
+            <span class="guia-bienvenida-mark" aria-hidden="true">EB</span>
+            <div>
+              <h2 class="guia-bienvenida-titulo" id="guia-bienvenida-titulo">Bienvenido a El Barrio</h2>
+              <p class="guia-bienvenida-subtitulo">Una guía breve para aprovechar tu comunidad.</p>
+            </div>
+          </div>
+          <button type="button" class="guia-bienvenida-cerrar" id="cerrar-guia-bienvenida" aria-label="Cerrar guía">×</button>
+        </header>
+        <div class="guia-bienvenida-frame-wrap">
+          <iframe id="guia-bienvenida-frame" title="Guía de uso de El Barrio" src="about:blank"></iframe>
+        </div>
+        <footer class="guia-bienvenida-pie">
+          <p class="guia-bienvenida-estado" id="guia-bienvenida-estado" aria-live="polite">Desplázate hasta el final para completar la guía. Si la cierras antes, volverá a aparecer en tu siguiente acceso.</p>
+          <button type="button" class="guia-bienvenida-finalizar" id="finalizar-guia-bienvenida" disabled>Terminar lectura</button>
+        </footer>
+      </section>
+    </div>
+
+    <script>
+    (function instalarGuiaBienvenidaElBarrio(){
+      if(window.__ELBARRIO_GUIA_BIENVENIDA__) return;
+      window.__ELBARRIO_GUIA_BIENVENIDA__=true;
+      const VERSION="v1";
+      const META_KEY="elbarrio_guia_como_funciona_"+VERSION+"_completada_at";
+      const modal=document.getElementById("modal-guia-bienvenida");
+      const frame=document.getElementById("guia-bienvenida-frame");
+      const estado=document.getElementById("guia-bienvenida-estado");
+      const finalizar=document.getElementById("finalizar-guia-bienvenida");
+      const cerrar=document.getElementById("cerrar-guia-bienvenida");
+      const abrir=document.getElementById("abrir-guia-bienvenida");
+      if(!modal||!frame||!estado||!finalizar) return;
+      let usuarioId=null, client=null, completada=false, llegoAlFinal=false, guardando=false;
+      let focoAnterior=null;
+
+      function abrirModal(){
+        focoAnterior=document.activeElement;
+        modal.classList.add("abierta");
+        modal.setAttribute("aria-hidden","false");
+        document.body.style.overflow="hidden";
+        if(frame.src==="about:blank"||!frame.src.endsWith("/como-funciona.html")) frame.src="/como-funciona.html";
+        cerrar?.focus();
+      }
+      function cerrarModal(){
+        modal.classList.remove("abierta");
+        modal.setAttribute("aria-hidden","true");
+        document.body.style.overflow="";
+        if(focoAnterior&&typeof focoAnterior.focus==="function") focoAnterior.focus();
+      }
+      function comprobarFinal(){
+        try{
+          const doc=frame.contentDocument;
+          const win=frame.contentWindow;
+          if(!doc||!win||!doc.body) return;
+          const alto=Math.max(doc.documentElement?.scrollHeight||0,doc.body.scrollHeight||0);
+          const visible=win.innerHeight||doc.documentElement.clientHeight||0;
+          const desplazamiento=win.scrollY||doc.documentElement.scrollTop||doc.body.scrollTop||0;
+          if(alto<=visible+12||desplazamiento+visible>=alto-18){
+            if(!llegoAlFinal){
+              llegoAlFinal=true;
+              finalizar.disabled=false;
+              estado.textContent="Has llegado al final de la guía. Pulsa «Terminar lectura» para guardar que ya la consultaste.";
+            }
+          }
+        }catch(error){console.warn("No se pudo comprobar el avance de la guía:",error);}
+      }
+      function vigilarLectura(){
+        try{
+          const win=frame.contentWindow, doc=frame.contentDocument;
+          if(!win||!doc) return;
+          win.addEventListener("scroll",comprobarFinal,{passive:true});
+          doc.addEventListener("scroll",comprobarFinal,{passive:true});
+          setTimeout(comprobarFinal,350);
+          setTimeout(comprobarFinal,1100);
+        }catch(error){console.warn("No se pudo iniciar el seguimiento de lectura:",error);}
+      }
+      async function guardarLectura(){
+        if(guardando||!llegoAlFinal||!client||!usuarioId) return;
+        guardando=true;
+        finalizar.disabled=true;
+        estado.textContent="Guardando tu lectura…";
+        try{
+          const {data,error}=await client.auth.getUser();
+          if(error||!data?.user?.id||data.user.id!==usuarioId) throw error||new Error("No se pudo validar tu sesión.");
+          const metadata=data.user.user_metadata||{};
+          const {error:saveError}=await client.auth.updateUser({
+            data:{...metadata,[META_KEY]:new Date().toISOString()}
+          });
+          if(saveError) throw saveError;
+          completada=true;
+          estado.textContent="Guía completada. Ya no volverá a mostrarse automáticamente; podrás abrirla desde tu perfil cuando quieras.";
+          finalizar.textContent="Continuar al panel";
+          finalizar.disabled=false;
+        }catch(error){
+          console.error("No se pudo guardar la lectura de la guía:",error);
+          estado.textContent="No se pudo guardar la confirmación. Comprueba tu conexión y vuelve a intentarlo.";
+          finalizar.textContent="Reintentar";
+          finalizar.disabled=false;
+        }finally{guardando=false;}
+      }
+      async function iniciar(){
+        try{
+          if(!window.obtenerSupabaseClient||!window.Auth?.requireAuth) return;
+          const usuario=await window.Auth.requireAuth();
+          if(!usuario?.id) return;
+          usuarioId=usuario.id;
+          if(String(usuario.rol||"usuario").toLowerCase()==="admin") return;
+          client=await window.obtenerSupabaseClient();
+          const {data,error}=await client.auth.getUser();
+          if(error||!data?.user?.id||data.user.id!==usuarioId) return;
+          const metadata=data.user.user_metadata||{};
+          if(metadata[META_KEY]){completada=true;return;}
+          abrirModal();
+        }catch(error){console.warn("No se pudo iniciar la guía de bienvenida:",error);}
+      }
+
+      frame.addEventListener("load",vigilarLectura);
+      cerrar?.addEventListener("click",cerrarModal);
+      modal.addEventListener("click",event=>{if(event.target===modal) cerrarModal();});
+      finalizar.addEventListener("click",async()=>{
+        if(completada){cerrarModal();return;}
+        await guardarLectura();
+      });
+      abrir?.addEventListener("click",abrirModal);
+      document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("abierta")) cerrarModal();});
+      if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",iniciar,{once:true});
+      else iniciar();
+    })();
+    </script>
 
 </body>
 </html>
