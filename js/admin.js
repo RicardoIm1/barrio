@@ -413,6 +413,9 @@ function actualizarFilaAvisoAdmin(aviso) {
   async function crearAviso(event) {
     event.preventDefault();
     event.stopImmediatePropagation();
+    if (window.__elBarrioSubidaNuevaEnCurso) {
+      return notificarAdmin("Espera a que termine la carga de multimedia antes de publicar.");
+    }
     const titulo = valor("titulo"),
       contenido = valor("contenido");
     let categoria=valor("categoria")||"varios";
@@ -508,7 +511,13 @@ function actualizarFilaAvisoAdmin(aviso) {
             return el ? String(el.value || "").trim() : "";
           },
           id = valor("edit-id");
+        if (window.__elBarrioSubidaEdicionEnCurso) {
+          return notificarAdmin("Espera a que termine la carga de multimedia antes de guardar.", "error");
+        }
         if (!id) return notificarAdmin("❌ No se encontró el ID del aviso.");
+        const avisoAnterior = Array.isArray(todosLosAvisos)
+          ? todosLosAvisos.find((aviso) => String(aviso.id) === String(id))
+          : null;
         const datos = {
           titulo: valor("edit-titulo"),
           contenido: valor("edit-contenido"),
@@ -536,16 +545,35 @@ function actualizarFilaAvisoAdmin(aviso) {
               resultado?.error || "No se pudo actualizar el aviso.",
             );
           const actualizado = resultado.data || { id, ...datos };
+          const urlsNuevas = [datos.imagen_url, datos.video_url].filter(Boolean);
+          const urlsAnteriores = [avisoAnterior?.imagen_url, avisoAnterior?.video_url]
+            .filter((url) => url && !urlsNuevas.includes(url));
           const indice = Array.isArray(todosLosAvisos)
             ? todosLosAvisos.findIndex((aviso) => String(aviso.id) === String(id))
             : -1;
           if (indice >= 0) {
             todosLosAvisos[indice] = { ...todosLosAvisos[indice], ...actualizado };
           }
+
+          // La nueva multimedia ya quedó vinculada al aviso. Los archivos anteriores
+          // solo se retiran después de confirmar que dejaron de estar referenciados.
+          window.__elBarrioMultimediaPendienteEdicion = [];
+          let advertenciaLimpieza = "";
+          if (urlsAnteriores.length && typeof API.eliminarMultimediaDesvinculada === "function") {
+            try {
+              await API.eliminarMultimediaDesvinculada(urlsAnteriores);
+            } catch (errorLimpieza) {
+              console.warn("Aviso actualizado; no se pudo retirar toda la multimedia sustituida:", errorLimpieza);
+              advertenciaLimpieza = " El archivo anterior quedó pendiente de limpieza.";
+            }
+          }
+
           actualizarFilaAvisoAdmin(actualizado);
           const modal = document.getElementById("modal-editar");
           if (modal) modal.style.display = "none";
-          notificarAdmin("✅ Aviso actualizado correctamente");
+          notificarAdmin(advertenciaLimpieza
+            ? "✅ Aviso actualizado." + advertenciaLimpieza
+            : "✅ Aviso actualizado correctamente");
         } catch (error) {
           console.error("❌ ACTUALIZAR AVISO:", error);
           notificarAdmin("❌ Error al actualizar: " + (error?.message || error));
@@ -987,20 +1015,24 @@ document.addEventListener("DOMContentLoaded", function () {
   const cancelarBtn = document.getElementById("cancelar-editar");
   const form = document.getElementById("form-editar");
 
-  if (cerrarBtn) {
-    cerrarBtn.onclick = function () {
-      if (modal) modal.style.display = "none";
-    };
-  }
-  if (cancelarBtn) {
-    cancelarBtn.onclick = function () {
-      if (modal) modal.style.display = "none";
-    };
-  }
+  const cerrarModalEdicion = async () => {
+    if (window.__elBarrioSubidaEdicionEnCurso) {
+      notificarAdmin("Espera a que termine la carga de multimedia antes de cerrar la edición.", "error");
+      return;
+    }
+    const limpio = await limpiarMultimediaPendienteEdicion();
+    if (modal) modal.style.display = "none";
+    if (!limpio) {
+      notificarAdmin("La edición se cerró, pero quedó multimedia provisional pendiente de limpieza.", "error");
+    }
+  };
+
+  if (cerrarBtn) cerrarBtn.onclick = cerrarModalEdicion;
+  if (cancelarBtn) cancelarBtn.onclick = cerrarModalEdicion;
 
   if (modal) {
     modal.onclick = function (e) {
-      if (e.target === modal) modal.style.display = "none";
+      if (e.target === modal) cerrarModalEdicion();
     };
   }
 
@@ -2053,6 +2085,7 @@ async function subirMultimediaSupabase(file, tipo, modo, elementos) {
   if (!file || elementos.ocupado) return;
   elementos.ocupado = true;
   if (modo === "nuevo") window.__elBarrioSubidaNuevaEnCurso = true;
+  if (modo === "edicion") window.__elBarrioSubidaEdicionEnCurso = true;
   const btn = elementos.boton;
   const textoOriginal = btn?.textContent;
   try {
@@ -2098,6 +2131,9 @@ async function subirMultimediaSupabase(file, tipo, modo, elementos) {
     if (modo === "nuevo") {
       window.__elBarrioMultimediaPendienteNuevo = window.__elBarrioMultimediaPendienteNuevo || [];
       window.__elBarrioMultimediaPendienteNuevo.push(ruta);
+    } else if (modo === "edicion") {
+      window.__elBarrioMultimediaPendienteEdicion = window.__elBarrioMultimediaPendienteEdicion || [];
+      window.__elBarrioMultimediaPendienteEdicion.push(ruta);
     }
 
     const { data: publicData } = client.storage.from(multimediaConfig.bucket).getPublicUrl(ruta);
@@ -2123,27 +2159,46 @@ async function subirMultimediaSupabase(file, tipo, modo, elementos) {
   } finally {
     elementos.ocupado = false;
     if (modo === "nuevo") window.__elBarrioSubidaNuevaEnCurso = false;
+    if (modo === "edicion") window.__elBarrioSubidaEdicionEnCurso = false;
     if (btn) { btn.disabled = false; btn.textContent = textoOriginal || (tipo === "imagen" ? "Imagen" : "Video"); }
     if (elementos.input) elementos.input.value = "";
   }
 }
 window.__elBarrioMultimediaPendienteNuevo = window.__elBarrioMultimediaPendienteNuevo || [];
+window.__elBarrioMultimediaPendienteEdicion = window.__elBarrioMultimediaPendienteEdicion || [];
+
+async function limpiarRutasMultimediaPendientes(rutas, etiqueta) {
+  const lista = [...new Set(rutas || [])];
+  if (!lista.length) return true;
+  try {
+    const client = await obtenerClienteMultimedia();
+    const { data, error } = await client.storage.from(multimediaConfig.bucket).remove(lista);
+    if (error) throw error;
+    if (!Array.isArray(data) || data.length < lista.length) {
+      throw new Error("Supabase no confirmó la eliminación de todos los archivos provisionales.");
+    }
+    console.log(etiqueta + " eliminada:", lista);
+    return true;
+  } catch (error) {
+    console.error("No se pudo limpiar " + etiqueta + ":", error);
+    notificarAdmin("No se pudo limpiar multimedia provisional: " + (error?.message || error), "error");
+    return false;
+  }
+}
 
 async function limpiarMultimediaPendienteNuevo() {
   const rutas = [...new Set(window.__elBarrioMultimediaPendienteNuevo || [])];
-  if (!rutas.length) return true;
-  try {
-    const client = await obtenerClienteMultimedia();
-    const { error } = await client.storage.from(multimediaConfig.bucket).remove(rutas);
-    if (error) throw error;
-    window.__elBarrioMultimediaPendienteNuevo = [];
-    console.log("Multimedia provisional eliminada:", rutas);
-    return true;
-  } catch (error) {
-    console.error("No se pudo limpiar la multimedia provisional:", error);
-    notificarAdmin("No se pudo limpiar un archivo provisional de Storage: " + (error?.message || error));
-    return false;
-  }
+  const limpio = await limpiarRutasMultimediaPendientes(rutas, "multimedia provisional de publicación nueva");
+  if (limpio) window.__elBarrioMultimediaPendienteNuevo = [];
+  return limpio;
+}
+
+async function limpiarMultimediaPendienteEdicion() {
+  if (window.__elBarrioSubidaEdicionEnCurso) return false;
+  const rutas = [...new Set(window.__elBarrioMultimediaPendienteEdicion || [])];
+  const limpio = await limpiarRutasMultimediaPendientes(rutas, "multimedia provisional de edición");
+  if (limpio) window.__elBarrioMultimediaPendienteEdicion = [];
+  return limpio;
 }
 
 document.getElementById("cancelar")?.addEventListener("click", async () => {
@@ -2183,6 +2238,9 @@ function conectarControlesMultimedia(config) {
     if (!file || !tipo || estado.ocupado) return;
     if (modo === "nuevo") {
       const limpio = await limpiarMultimediaPendienteNuevo();
+      if (!limpio) return;
+    } else if (modo === "edicion") {
+      const limpio = await limpiarMultimediaPendienteEdicion();
       if (!limpio) return;
     }
     campoImagen.value = ""; campoVideo.value = "";
