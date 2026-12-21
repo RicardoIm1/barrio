@@ -315,7 +315,6 @@ async function supabasePeticion(accion, datos = {}) {
 
       if (tabla === 'avisos') {
         // Primero recuperamos las URLs y marcamos el aviso como eliminado.
-        // La ruta se borra únicamente si pertenece al bucket media y a este aviso.
         const { data: aviso, error: avisoError } = await client
           .from('avisos')
           .select('id,status,imagen_url,video_url')
@@ -331,32 +330,66 @@ async function supabasePeticion(accion, datos = {}) {
           .select('id,status')
           .single();
         if (error) throw error;
-        if (!data || data.status !== 'eliminado') throw new Error('El aviso no fue eliminado. Supabase no permitió la operación o el registro no existe.');
+        if (!data || data.status !== 'eliminado') {
+          throw new Error('El aviso no fue eliminado. Supabase no permitió la operación o el registro no existe.');
+        }
 
-        const rutas = [...new Set([aviso.imagen_url, aviso.video_url].filter(Boolean).map(valor => {
+        // Las publicaciones nuevas conservan sus archivos en /nuevo/; las ediciones
+        // usan el ID del aviso. Se aceptan ambas estructuras, pero solo en este proyecto.
+        const origenSupabase = new URL(client.supabaseUrl || 'https://gnjaumpjerbbwlkcgxqa.supabase.co').origin;
+        const marcador = '/storage/v1/object/public/media/';
+        const uuidValido = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+        const rutas = new Set();
+        const rutasNoReconocidas = [];
+
+        [aviso.imagen_url, aviso.video_url].filter(Boolean).forEach((valor) => {
           try {
-            const pathname = new URL(valor).pathname;
-            const marcador = '/storage/v1/object/public/media/';
-            const posicion = pathname.indexOf(marcador);
-            if (posicion < 0) return null;
-            const ruta = decodeURIComponent(pathname.slice(posicion + marcador.length));
-            const partes = ruta.split('/');
-            // Las cargas de El Barrio usan avisos/{usuario_id}/{aviso_id}/{archivo}.
-            if (partes.length !== 4 || partes[0] !== 'avisos' || partes[2] !== id) return null;
-            return ruta;
-          } catch (_) { return null; }
-        }).filter(Boolean))];
+            const urlMedia = new URL(valor, origenSupabase);
+            if (urlMedia.origin !== origenSupabase) return;
+            const posicion = urlMedia.pathname.indexOf(marcador);
+            if (posicion < 0) return;
 
-        let mediaEliminada = true;
-        let advertenciaMedia = null;
-        if (rutas.length) {
-          const { error: storageError } = await client.storage.from('media').remove(rutas);
+            const ruta = decodeURIComponent(urlMedia.pathname.slice(posicion + marcador.length));
+            const partes = ruta.split('/');
+            const estructuraValida =
+              partes.length === 4 &&
+              partes[0] === 'avisos' &&
+              uuidValido.test(partes[1] || '') &&
+              (partes[2] === 'nuevo' || partes[2] === id) &&
+              !!partes[3] &&
+              !partes.some((parte) => parte === '.' || parte === '..');
+
+            if (!estructuraValida) {
+              rutasNoReconocidas.push(ruta);
+              return;
+            }
+            rutas.add(ruta);
+          } catch (_) {
+            // URLs externas o malformadas no deben convertirse en rutas de Storage.
+          }
+        });
+
+        let mediaEliminada = rutasNoReconocidas.length === 0;
+        let advertenciaMedia = rutasNoReconocidas.length
+          ? 'Hay una URL del bucket media cuya ruta no coincide con la estructura esperada; se dejó intacta por seguridad.'
+          : null;
+
+        if (rutas.size) {
+          const listaRutas = [...rutas];
+          const { data: objetosEliminados, error: storageError } = await client
+            .storage.from('media').remove(listaRutas);
+
           if (storageError) {
             mediaEliminada = false;
             advertenciaMedia = storageError.message || 'No se pudo eliminar el archivo de Storage.';
-            console.error('Aviso eliminado, pero falló la limpieza de Storage:', rutas, storageError);
+            console.error('Aviso eliminado, pero falló la limpieza de Storage:', listaRutas, storageError);
+          } else if (!Array.isArray(objetosEliminados) || objetosEliminados.length < listaRutas.length) {
+            mediaEliminada = false;
+            advertenciaMedia = 'Supabase no confirmó la eliminación de todos los archivos vinculados.';
+            console.warn('Storage no confirmó todos los borrados:', { solicitados: listaRutas, respuesta: objetosEliminados });
           }
         }
+
         return respuestaOK(data, { mediaEliminada, advertenciaMedia });
       }
 
@@ -582,6 +615,57 @@ API.listarPublicos = async function (filtros = {}, paginacion = {}) {
   if (resultado?.success && resultado?.data) return { ...resultado, datos: resultado.data.datos || [], total: resultado.data.total ?? (resultado.data.datos || []).length };
   return resultado;
 };
+
+API.eliminarMultimediaDesvinculada = async function (urls = []) {
+  const valores = [...new Set((Array.isArray(urls) ? urls : [urls]).filter(Boolean).map(String))];
+  if (!valores.length) return { eliminados: 0 };
+
+  const client = await getSupabaseClient();
+  const origenSupabase = new URL(client.supabaseUrl || 'https://gnjaumpjerbbwlkcgxqa.supabase.co').origin;
+  const marcador = '/storage/v1/object/public/media/';
+  const uuidValido = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const rutas = new Set();
+
+  valores.forEach((valor) => {
+    try {
+      const urlMedia = new URL(valor, origenSupabase);
+      if (urlMedia.origin !== origenSupabase) return;
+      const posicion = urlMedia.pathname.indexOf(marcador);
+      if (posicion < 0) return;
+
+      const ruta = decodeURIComponent(urlMedia.pathname.slice(posicion + marcador.length));
+      const partes = ruta.split('/');
+      if (
+        partes.length !== 4 ||
+        partes[0] !== 'avisos' ||
+        !uuidValido.test(partes[1] || '') ||
+        !partes[2] ||
+        !partes[3] ||
+        partes.some((parte) => parte === '.' || parte === '..')
+      ) {
+        throw new Error('La ruta multimedia no coincide con la estructura segura de El Barrio.');
+      }
+      rutas.add(ruta);
+    } catch (error) {
+      if (error instanceof TypeError) return;
+      throw error;
+    }
+  });
+
+  const listaRutas = [...rutas];
+  if (!listaRutas.length) return { eliminados: 0 };
+
+  // La política de Storage permite retirar el objeto solo si ya no está referenciado
+  // por una publicación, o si su publicación está marcada como eliminada.
+  const { data, error } = await client.storage.from('media').remove(listaRutas);
+  if (error) throw error;
+  if (!Array.isArray(data) || data.length < listaRutas.length) {
+    throw new Error('Supabase no confirmó la retirada de todos los archivos multimedia desvinculados.');
+  }
+  return { eliminados: data.length, rutas: listaRutas };
+};
+
+
 
 API.listar = async function (coleccion, filtros = {}, paginacion = {}) {
   const nombre = String(coleccion || '').toUpperCase();
