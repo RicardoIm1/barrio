@@ -1,7 +1,14 @@
 /* Atmósfera horaria compartida para el encabezado de El Barrio. */
 (function () {
   function obtenerCielo(fecha) {
-    const hora = fecha.getHours() + fecha.getMinutes() / 60;
+    const partes = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "America/Bahia_Banderas",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(fecha);
+    const valores = Object.fromEntries(partes.map(parte => [parte.type, parte.value]));
+    const hora = Number(valores.hour) + Number(valores.minute) / 60;
     if (hora >= 6 && hora < 9) return "amanecer";
     if (hora >= 9 && hora < 17) return "dia";
     if (hora >= 17 && hora < 20) return "atardecer";
