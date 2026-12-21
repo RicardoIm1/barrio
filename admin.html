@@ -1121,8 +1121,8 @@
             display: none;
         }
 
-        #tab-usuarios-btn[style*="block"] {
-            display: block !important;
+        #tab-usuarios-btn[style*="inline-flex"] {
+            display: inline-flex !important;
         }
 
         /* Buscador compacto integrado en la fila de navegación del panel */
@@ -1489,10 +1489,10 @@
         <div id="mensaje-container"></div>
 
         <div class="filtros" id="admin-tabs">
-            <button class="filtro activo" data-tab="lista" title="Avisos" aria-label="Avisos">📋</button>
-            <button class="filtro" data-tab="usuarios" id="tab-usuarios-btn" style="display: none;" title="Usuarios" aria-label="Usuarios">👥</button>
-            <button class="filtro" data-tab="perfil" title="Perfil" aria-label="Perfil">👤</button>
-            <button class="filtro" data-tab="nuevo" title="Crear aviso" aria-label="Crear aviso">📝</button>
+            <button class="filtro activo" data-tab="lista" title="Publicaciones" aria-label="Publicaciones"><span class="filtro-icono" aria-hidden="true">📋</span><span class="filtro-label">Publicaciones</span></button>
+            <button class="filtro" data-tab="usuarios" id="tab-usuarios-btn" style="display: none;" title="Usuarios" aria-label="Usuarios"><span class="filtro-icono" aria-hidden="true">👥</span><span class="filtro-label">Usuarios</span></button>
+            <button class="filtro" data-tab="perfil" title="Mi Perfil" aria-label="Mi Perfil"><span class="filtro-icono" aria-hidden="true">👤</span><span class="filtro-label">Mi Perfil</span></button>
+            <button class="filtro" data-tab="nuevo" title="Crear Publicación" aria-label="Crear Publicación"><span class="filtro-icono" aria-hidden="true">📝</span><span class="filtro-label">Crear Publicación</span></button>
 
             <!-- Buscador universal integrado en la misma fila -->
             <div class="buscador-universal">
@@ -3254,20 +3254,58 @@
       }
 
 
-      /* Alta y edición comparten exactamente la misma geometría y acabado multimedia. */
-      #form-aviso .edit-media-btn{
+      /* Los botones de alta replican los controles blancos del editor, sin fondos tintados. */
+      #form-aviso #btn-seleccionar-imagen,
+      #form-aviso #btn-seleccionar-video{
         display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;gap:9px!important;
-        min-width:0!important;min-height:48px!important;padding:11px 13px!important;
-        border:1px solid #d6e2eb!important;border-radius:13px!important;
-        color:#29465a!important;font:650 .86rem/1.2 system-ui,sans-serif!important;
-        cursor:pointer!important;box-shadow:0 3px 10px rgba(35,60,80,.07)!important;
+        min-width:0!important;min-height:40px!important;padding:.65rem 1rem!important;
+        border:1px solid #d2e0e5!important;border-radius:999px!important;
+        background:#fff!important;color:#2c3e50!important;
+        font:700 .82rem/1.2 system-ui,sans-serif!important;
+        cursor:pointer!important;box-shadow:none!important;
         transition:background .16s ease,border-color .16s ease,transform .16s ease!important;
       }
-      #form-aviso .edit-media-image{background:#edf5fa!important}
-      #form-aviso .edit-media-video{background:#f1f3f6!important}
-      #form-aviso .edit-media-btn:active{transform:scale(.985)!important}
+      #form-aviso #btn-seleccionar-imagen:hover,
+      #form-aviso #btn-seleccionar-video:hover{
+        background:#f4f8fa!important;border-color:#bdcfd9!important;transform:translateY(-1px)!important;
+      }
+      #form-aviso #btn-seleccionar-imagen:active,
+      #form-aviso #btn-seleccionar-video:active{transform:translateY(1px)!important}
       @media(max-width:700px){
-        #form-aviso .edit-media-btn{min-height:50px!important;padding:10px 8px!important;font-size:.82rem!important}
+        #form-aviso #btn-seleccionar-imagen,
+        #form-aviso #btn-seleccionar-video{min-height:40px!important;padding:.6rem .5rem!important;font-size:.78rem!important}
+      }
+
+      /* Navegación del panel: pestañas legibles, delimitadas y con estado activo evidente. */
+      #admin-tabs.filtros{
+        display:flex!important;align-items:center;flex-wrap:wrap;gap:9px!important;
+        padding:10px!important;margin:0 0 18px!important;
+        border:1px solid #dce5ec!important;border-radius:15px!important;
+        background:#f7f9fb!important;
+      }
+      #admin-tabs .filtro{
+        display:inline-flex!important;align-items:center;justify-content:center;gap:8px!important;
+        min-height:42px;padding:9px 14px!important;
+        border:1px solid #cbd8e2!important;border-radius:11px!important;
+        background:#fff!important;color:#40576a!important;
+        font:650 .84rem/1.2 system-ui,sans-serif!important;
+        box-shadow:0 2px 5px rgba(35,60,80,.06)!important;
+        white-space:nowrap;transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease!important;
+      }
+      #admin-tabs .filtro .filtro-icono{font-size:1rem;line-height:1}
+      #admin-tabs .filtro:hover{
+        background:#edf3f7!important;border-color:#9fb4c4!important;color:#263f52!important;
+        transform:translateY(-1px);
+      }
+      #admin-tabs .filtro.activo{
+        background:#2c3e50!important;border:1px solid #2c3e50!important;
+        color:#fff!important;box-shadow:0 4px 11px rgba(44,62,80,.2)!important;
+      }
+      #admin-tabs .filtro.activo:hover{background:#344b60!important}
+      @media(max-width:560px){
+        #admin-tabs.filtros{gap:7px!important;padding:8px!important}
+        #admin-tabs .filtro{min-height:40px;padding:8px 10px!important;font-size:.77rem!important}
+        #admin-tabs .filtro .filtro-icono{font-size:.92rem}
       }
 
     </style>
