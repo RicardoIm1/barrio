@@ -2526,16 +2526,26 @@
                 width: 100%;
             }
 
-            #tab-lista .tabla-admin tbody tr {
+            #tab-lista .tabla-admin tbody {
                 display: grid !important;
-                grid-template-columns: 58px minmax(0, 1fr);
-                grid-template-rows: auto auto auto;
-                align-items: center;
-                gap: 5px 11px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 11px;
+                align-items: stretch;
+            }
+
+            #tab-lista .tabla-admin tbody tr {
+                position: relative;
+                display: flex !important;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
                 width: 100%;
+                min-width: 0;
+                min-height: 100%;
                 margin: 0 !important;
-                padding: 12px !important;
+                padding: 0 !important;
                 box-sizing: border-box;
+                overflow: hidden;
                 border: 1px solid #e3ebf1 !important;
                 border-radius: 15px !important;
                 background: #fff !important;
@@ -2569,26 +2579,27 @@
             }
 
             #tab-lista .tabla-admin tbody tr td:nth-child(1) {
-                grid-column: 1;
-                grid-row: 1 / span 2;
-                align-self: start;
+                display: block !important;
+                width: 100% !important;
+                height: 124px;
+                overflow: hidden;
                 text-align: left !important;
+                background: #edf3f7 !important;
             }
 
             #tab-lista .tabla-admin tbody tr td:nth-child(1) img {
                 display: block;
-                width: 58px !important;
-                height: 58px !important;
-                max-width: 58px;
-                border-radius: 11px !important;
+                width: 100% !important;
+                height: 124px !important;
+                max-width: none;
+                border-radius: 0 !important;
                 object-fit: cover;
                 background: #eef3f6;
             }
 
             #tab-lista .tabla-admin tbody tr td:nth-child(2) {
-                grid-column: 2;
-                grid-row: 1;
-                align-self: end;
+                display: block;
+                padding: 10px 11px 0 !important;
                 text-align: left !important;
             }
 
@@ -2628,9 +2639,8 @@
             }
 
             #tab-lista .tabla-admin tbody tr td:nth-child(3) {
-                grid-column: 2;
-                grid-row: 2;
-                align-self: start;
+                display: block;
+                padding: 4px 11px 8px !important;
                 color: #718092;
                 font-size: 10px !important;
                 text-align: left !important;
@@ -2647,9 +2657,9 @@
             }
 
             #tab-lista .tabla-admin tbody tr td:nth-child(4) {
-                grid-column: 1;
-                grid-row: 3;
-                justify-self: start;
+                display: block;
+                margin-top: auto;
+                padding: 0 8px 10px 11px !important;
                 text-align: left !important;
             }
 
@@ -2666,14 +2676,13 @@
             }
 
             #tab-lista .tabla-admin tbody tr td:nth-child(5) {
-                grid-column: 2;
-                grid-row: 3;
-                justify-self: end;
+                display: block;
+                padding: 0 11px 10px 8px !important;
                 text-align: right !important;
             }
 
             #tab-lista .tabla-admin.sin-acciones tbody tr td:nth-child(4) {
-                grid-column: 1 / -1;
+                width: 100%;
             }
 
             #tab-lista .tabla-admin tbody tr td:nth-child(5) .acciones-botones {
@@ -2701,16 +2710,13 @@
         }
 
         @media (max-width: 380px) {
-            #tab-lista .tabla-admin tbody tr {
-                grid-template-columns: 50px minmax(0, 1fr);
-                gap: 5px 9px;
-                padding: 10px !important;
+            #tab-lista .tabla-admin tbody {
+                gap: 8px;
             }
 
+            #tab-lista .tabla-admin tbody tr td:nth-child(1),
             #tab-lista .tabla-admin tbody tr td:nth-child(1) img {
-                width: 50px !important;
-                height: 50px !important;
-                max-width: 50px;
+                height: 104px !important;
             }
 
             #tab-lista .tabla-admin tbody tr td:nth-child(2) strong {
