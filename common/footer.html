@@ -1,6 +1,7 @@
 <footer class="footer footer-publico">
     <div class="contenedor footer-contenido">
         <div class="footer-columna">
+            <img class="footer-logo" src="https://elbarrio.me/icons/logo-elbarrio.png" alt="El Barrio">
             <h4>Sobre Nosotros</h4>
             <p><strong>El Barrio</strong> es la red social y herramienta de organización donde los vecinos de Puerto Vallarta publican avisos, ofrecen servicios y mejoran su comunidad. Es gratis, local y de confianza.</p>
             <p class="footer-ubicacion">Una herramienta diseñada para El Pitillal, Las Juntas, Fluvial Vallarta, Zona Romántica, Conchas Chinas y todas las colonias de Puerto Vallarta.</p>
@@ -85,17 +86,17 @@
   .modal-categorias .categoria-info small { display:block; color:#a33; margin-top:.45rem; }
   @keyframes modalFadeIn { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
 
-    /* Marca de agua: logotipo oficial */
-    .footer-publico::before {
-        background-image: url('/img/EL-BARRIO-WEBP.webp');
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: contain;
-        filter: grayscale(1) brightness(0) invert(1);
-        opacity: .10;
-        width: clamp(230px, 34vw, 430px);
-        right: 3%;
-        top: 2%;
+    /* Logotipo visible, sin tratamiento de marca de agua */
+    .footer-publico .footer-logo {
+        display: block;
+        width: 112px;
+        height: auto;
+        max-height: 76px;
+        object-fit: contain;
+        object-position: left center;
+        margin: 0 0 18px;
+        opacity: 1;
+        filter: none;
     }
 
     /* Botón de la guía: contraste alto sobre el fondo azul */
@@ -175,19 +176,6 @@
         position: relative;
     }
 
-    .footer-publico::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        pointer-events: none;
-        width: clamp(190px, 29vw, 360px);
-        aspect-ratio: 1;
-        right: 4%;
-        top: 4%;
-        opacity: .075;
-        background: url('/img/EL-BARRIO-WEBP.webp') center / contain no-repeat;
-        filter: grayscale(1) brightness(2.4);
-    }
     .footer-publico .footer-ubicacion { margin-top: .8rem; font-size: .78rem; color: #929eaa; }
     .footer-publico .footer-guia-wrap { margin-top: .8rem; }
     .footer-contenido {
