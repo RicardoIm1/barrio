@@ -83,6 +83,52 @@
       @keyframes ebUnreadPulse{0%,100%{box-shadow:0 0 0 0 rgba(213,165,0,0)}50%{box-shadow:0 0 0 3px rgba(213,165,0,.15)}}
       @media(max-width:700px){#chartOnline.admin-presence-feature{gap:8px!important;padding:8px 10px!important}#chartOnline .presence-copy{gap:8px!important}#chartOnline .presence-content{gap:7px!important}#chartOnline #onlineUsersList{max-width:32vw}#chartOnline .eb-inbox-button{font-size:11px!important;padding:6px 8px!important}#chartOnline .eb-inbox-conversation{flex-basis:190px}}
       @media(prefers-reduced-motion:reduce){#chartOnline .eb-inbox-conversation.has-unread{animation:none!important}}
+      /* Presentación móvil: etiqueta fija y carril independiente para conversaciones. */
+      @media(max-width:700px){
+        #chartOnline.admin-presence-feature{
+          display:block!important;position:relative!important;left:auto!important;transform:none!important;
+          width:100vw!important;max-width:100vw!important;margin:0 0 8px!important;
+          padding:9px 12px 10px!important;overflow:hidden!important;
+          background:rgba(249,252,249,.98)!important;border-bottom:1px solid #dce8df!important;
+          box-shadow:0 3px 12px rgba(23,77,53,.06)!important;
+        }
+        #chartOnline .presence-copy{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+        #chartOnline .presence-indicator,#chartOnline #onlineUsersList{display:none!important}
+        #chartOnline .presence-content{
+          display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;
+          align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;
+          margin:0!important;padding:0!important;overflow:hidden!important;
+        }
+        #chartOnline .eb-inbox-button{
+          grid-column:1!important;grid-row:1!important;align-self:center!important;justify-self:start!important;
+          display:inline-flex!important;width:76px!important;min-width:76px!important;max-width:76px!important;
+          min-height:34px!important;margin:0!important;padding:0 7px!important;
+          align-items:center!important;justify-content:center!important;gap:4px!important;
+          border:1px solid #e3bd16!important;border-radius:9px!important;
+          background:#f6d642!important;color:#214b35!important;
+          font-size:11px!important;font-weight:750!important;line-height:1!important;
+          box-shadow:0 1px 2px rgba(23,77,53,.08)!important;
+        }
+        #chartOnline .eb-inbox-list{
+          grid-column:2!important;grid-row:1!important;display:flex!important;flex-flow:row nowrap!important;
+          align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;
+          width:100%!important;min-width:0!important;max-width:100%!important;
+          margin:0!important;padding:1px 1px 5px!important;overflow-x:auto!important;overflow-y:hidden!important;
+          overscroll-behavior-x:contain!important;scrollbar-width:none!important;
+          -webkit-overflow-scrolling:touch!important;
+        }
+        #chartOnline .eb-inbox-list::-webkit-scrollbar{display:none!important}
+        #chartOnline .eb-inbox-list[hidden]{display:flex!important}
+        #chartOnline .eb-inbox-conversation{
+          flex:0 0 218px!important;width:218px!important;min-width:218px!important;max-width:218px!important;
+          min-height:49px!important;padding:7px 10px!important;gap:8px!important;
+          border:1px solid #e0e9e2!important;border-radius:10px!important;
+          background:#fff!important;box-shadow:0 1px 3px rgba(23,77,53,.045)!important;
+        }
+        #chartOnline .eb-inbox-conversation strong{font-size:11px!important;line-height:1.2!important}
+        #chartOnline .eb-inbox-conversation small{font-size:9px!important;line-height:1.2!important}
+        #chartOnline .eb-inbox-conversation.has-unread{background:#fffbea!important;border-color:#e8cb55!important}
+      }
       /* Última capa de presentación para neutralizar estilos heredados del panel. */
       #chartOnline.admin-presence-feature{position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:100vw!important;max-width:none!important;margin:0 0 10px!important;background:rgba(248,252,248,.97)!important;color:#174d35!important;border:0!important;border-bottom:1px solid rgba(23,77,53,.13)!important;border-radius:0!important;box-shadow:0 4px 15px rgba(23,77,53,.07)!important;box-sizing:border-box!important}
       #chartOnline.admin-presence-feature .presence-copy,#chartOnline.admin-presence-feature .presence-content{background:transparent!important}
