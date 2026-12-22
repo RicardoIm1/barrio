@@ -683,7 +683,7 @@
 
         <div class="panel">
           <h2>02. Patrocinadores</h2>
-          <p class="help">Configura hasta cinco marcas. Cada espacio admite una imagen de logotipo y el enlace al sitio del patrocinador. Si dejas un espacio vacío, se conserva como reserva en la plantilla.</p>
+          <p class="help">Configura hasta tres marcas. Cada espacio admite una imagen de logotipo y el enlace al sitio del patrocinador. Si dejas un espacio vacío, se conserva como reserva en la plantilla.</p>
           <div class="sponsor-fields">
             <div class="sponsor-field">
               <strong>PATROCINADOR 01</strong>
@@ -705,20 +705,6 @@
               <input type="url" id="sponsor-logo-3" placeholder="https://.../logo.png" autocomplete="url">
               <label class="field-label" for="sponsor-link-3" style="margin-top:10px;">Enlace de destino</label>
               <input type="url" id="sponsor-link-3" placeholder="https://sitio-del-patrocinador.com" autocomplete="url">
-            </div>
-            <div class="sponsor-field">
-              <strong>PATROCINADOR 04</strong>
-              <label class="field-label" for="sponsor-logo-4">URL del logotipo</label>
-              <input type="url" id="sponsor-logo-4" placeholder="https://.../logo.png" autocomplete="url">
-              <label class="field-label" for="sponsor-link-4" style="margin-top:10px;">Enlace de destino</label>
-              <input type="url" id="sponsor-link-4" placeholder="https://sitio-del-patrocinador.com" autocomplete="url">
-            </div>
-            <div class="sponsor-field">
-              <strong>PATROCINADOR 05</strong>
-              <label class="field-label" for="sponsor-logo-5">URL del logotipo</label>
-              <input type="url" id="sponsor-logo-5" placeholder="https://.../logo.png" autocomplete="url">
-              <label class="field-label" for="sponsor-link-5" style="margin-top:10px;">Enlace de destino</label>
-              <input type="url" id="sponsor-link-5" placeholder="https://sitio-del-patrocinador.com" autocomplete="url">
             </div>
           </div>
         </div>
@@ -1242,7 +1228,7 @@
       }
 
       function obtenerPatrocinadores() {
-        return Array.from({ length: 5 }, (_, index) => {
+        return Array.from({ length: 3 }, (_, index) => {
           const numero = index + 1;
           const logo = urlImagen($("sponsor-logo-" + numero)?.value.trim());
           const destino = urlImagen($("sponsor-link-" + numero)?.value.trim());
@@ -1259,7 +1245,7 @@
           const enlazado = p.destino
             ? `<a href="${escapar(p.destino)}" target="_blank" style="display:block;text-decoration:none;color:inherit;">${contenido}</a>`
             : contenido;
-          return `<td width="20%" align="center" valign="middle" style="width:20%;padding:7px 5px;">${enlazado}</td>`;
+          return `<td width="33.33%" align="center" valign="middle" style="width:33.33%;padding:7px 8px;">${enlazado}</td>`;
         }).join("");
 
         return `
@@ -1591,7 +1577,7 @@
           $(id).addEventListener("input", generarBoletin);
         });
 
-        for (let numero = 1; numero <= 5; numero++) {
+        for (let numero = 1; numero <= 3; numero++) {
           ["sponsor-logo-", "sponsor-link-"].forEach(prefijo => {
             const campo = $(prefijo + numero);
             if (campo) {
