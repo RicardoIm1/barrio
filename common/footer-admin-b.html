@@ -1,5 +1,4 @@
 <footer class="footer footer-admin-b" aria-label="Información de El Barrio">
-    <img class="footer-logo-fondo" src="https://elbarrio.me/icons/logo-elbarrio.png" alt="El Barrio">
     <div class="contenedor footer-contenido">
         <div class="footer-columna">
             <h4>El Barrio</h4>
@@ -15,36 +14,37 @@
         <div class="footer-columna">
             <h4>Plataforma</h4>
             <ul class="footer-links">
-                <li><a href="/index.html">🏠 Ir al inicio</a></li>
-                <li><a href="/como-funciona.html">🧭 Cómo funciona</a></li>
-                <li><a href="/faqs.html">❓ Preguntas frecuentes</a></li>
+                <li><a href="/index.html">Ir al inicio</a></li>
+                <li><a href="/como-funciona.html">Cómo funciona</a></li>
+                <li><a href="/faqs.html">Preguntas frecuentes</a></li>
             </ul>
         </div>
         <div class="footer-columna">
             <h4>Comunidad</h4>
             <ul class="footer-links">
                 <li><a href="/confianza.html">🛡️ Centro de confianza</a></li>
-                <li><a href="/registro.html">👤 Crear una cuenta</a></li>
-                <li><a href="/newsletter-admin.html">📰 Boletín vecinal</a></li>
-                <li><a href="/promocionar.html">⭐ Promocionar un aviso</a></li>
+                <li><a href="/registro.html">Crear una cuenta</a></li>
+                <li><a href="/newsletter-admin.html">Boletín vecinal</a></li>
+                <li><a href="/promocionar.html">Promocionar un aviso</a></li>
             </ul>
         </div>
         <div class="footer-columna">
             <h4>Administración</h4>
             <ul class="footer-links">
-                <li><a href="/admin.html">⚙️ Panel de control</a></li>
-                <li><a href="/promociones-admin.html">🎯 Promociones</a></li>
-                <li><a href="/terminos.html">📄 Términos y condiciones</a></li>
+                <li><a href="/admin.html">Panel de control</a></li>
+                <li><a href="/promociones-admin.html">Promociones</a></li>
+                <li><a href="/terminos.html">Términos y condiciones</a></li>
             </ul>
         </div>
     </div>
+    <img class="footer-logo-fondo" src="https://elbarrio.me/icons/logo-elbarrio.png" alt="El Barrio">
     <div class="footer-copyright">
         <div class="contenedor footer-copyright-flex">
             <p>© <span id="admin-footer-year">2026</span> El Barrio. Todos los derechos reservados.</p>
             <div class="legal-links">
-                <a href="/privacidad.html">🔒 Privacidad</a>
-                <a href="/cookies.html">🍪 Cookies</a>
-                <a href="/legal.html">⚖️ Aviso legal</a>
+                <a href="/privacidad.html">Privacidad</a>
+                <a href="/cookies.html">Cookies</a>
+                <a href="/legal.html">Aviso legal</a>
             </div>
         </div>
     </div>
@@ -52,12 +52,31 @@
 <style>
 .footer-admin-b { margin:30px 0 0; }
 .footer-admin-b .footer-logo-fondo {
-    position:absolute; z-index:0; pointer-events:none;
-    width:clamp(230px,34vw,430px); max-height:90%; height:auto;
-    object-fit:contain; right:3%; top:2%; opacity:1; filter:none;
+    position:absolute;
+    right:clamp(24px,4vw,64px);
+    bottom:76px;
+    width:clamp(118px,13vw,168px);
+    max-height:132px;
+    height:auto;
+    object-fit:contain;
+    object-position:center;
+    opacity:1;
+    filter:none;
+    pointer-events:none;
 }
-.footer-admin-b .footer-contenido,
+.footer-admin-b .footer-contenido { padding-right:180px; }
 .footer-admin-b .footer-copyright { position:relative; z-index:1; }
+@media(max-width:992px) and (min-width:577px) {
+    .footer-admin-b .footer-logo-fondo { width:112px; max-height:100px; right:22px; bottom:78px; }
+    .footer-admin-b .footer-contenido { padding-right:130px; }
+}
+@media(max-width:576px) {
+    .footer-admin-b .footer-logo-fondo {
+        position:relative; display:block; width:82px; max-height:68px;
+        right:auto; bottom:auto; margin:0 auto 20px;
+    }
+    .footer-admin-b .footer-contenido { padding-right:0; }
+}
 .footer-admin-b .footer-contenido { grid-template-columns:1.5fr repeat(3,minmax(0,1fr)); }
 .footer-admin-b .footer-admin-location { margin-top:12px; color:#929eaa; font-size:.82rem; }
 .footer-admin-b .footer-creditos { margin-top:14px; }
