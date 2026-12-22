@@ -3446,16 +3446,45 @@
           margin-top:0!important;
         }
       }
+      /* En móvil se conserva el mismo marco fijo que en escritorio:
+         header y footer permanecen visibles; solo se desplaza el administrador. */
       @media (max-width:1023px) {
+        html, body {
+          height:100%;
+          min-height:0;
+        }
         body {
-          height:auto;
-          min-height:100vh;
-          overflow:visible!important;
+          height:100vh;
+          height:100dvh;
+          min-height:0;
+          overflow:hidden!important;
+          display:flex;
+          flex-direction:column;
+        }
+        #header-container {
+          flex:0 0 auto;
         }
         .admin-workspace {
+          flex:1 1 0;
+          min-height:0;
+          overflow-y:auto;
+          overflow-x:hidden;
+          overscroll-behavior:contain;
+          scrollbar-width:none;
+        }
+        .admin-workspace::-webkit-scrollbar {
+          display:none;
+        }
+        #footer-container {
           flex:0 0 auto;
-          min-height:auto;
-          overflow:visible;
+          width:100%;
+          max-width:none;
+          margin:0!important;
+        }
+        #footer-container > .footer-admin-b {
+          width:100%;
+          max-width:none;
+          margin:0!important;
         }
       }
 
