@@ -2863,7 +2863,7 @@
     <script src="/js/ui.js?v=20261221-header-central1"></script>
     <script src="/js/admin.js?v=20261222-tabs-footer1"></script>
     <script src="/js/estadisticas-usuario.js?v=20261222-tabs1" data-el-barrio-estadisticas-usuario="1"></script>
-    <script src="/js/mensajes-privados.js?v=20261222-headerstyle1"></script>
+    <script src="/js/mensajes-privados.js?v=20261222-final2"></script>
     <!-- Acciones de avisos gestionadas únicamente por admin.js para evitar botones duplicados. -->
     <script src="/js/push.js?v=20261109-2"></script>
 
@@ -3704,6 +3704,44 @@
             #footer-container .dashboard-footnote { display:none!important; }
             #footer-container .dashboard-fecha { width:auto!important; flex:0 0 auto; font-size:.62rem!important; white-space:nowrap; }
         }
+
+        /* Navegación móvil compacta: abanico horizontal, sin saltos ni tarjetas gigantes. */
+        @media(max-width:560px){
+          #admin-tabs.filtros{
+            display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+            justify-content:flex-start!important;gap:0!important;width:100%!important;min-width:0!important;
+            padding:9px 10px 11px!important;margin:0 0 12px!important;
+            overflow-x:auto!important;overflow-y:visible!important;overscroll-behavior-x:contain!important;
+            scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+            border:0!important;border-bottom:1px solid #dce4e8!important;border-radius:0!important;
+            background:transparent!important;isolation:isolate!important;
+          }
+          #admin-tabs.filtros::-webkit-scrollbar{display:none!important}
+          #admin-tabs > .filtro{
+            position:relative!important;display:inline-flex!important;flex:0 0 56px!important;
+            width:56px!important;min-width:56px!important;max-width:56px!important;
+            height:48px!important;min-height:48px!important;margin:0 0 0 -24px!important;padding:0!important;
+            align-items:center!important;justify-content:flex-start!important;overflow:visible!important;
+            border:1px solid #cbd8e2!important;border-radius:8px!important;
+            background:linear-gradient(145deg,#fff 0%,#f1f5f7 100%)!important;
+            color:#2c3e50!important;box-shadow:0 2px 5px rgba(35,60,80,.10)!important;
+            transform:none!important;white-space:nowrap!important;
+          }
+          #admin-tabs > .filtro:first-child{margin-left:0!important}
+          #admin-tabs > .filtro:nth-child(1){z-index:1}
+          #admin-tabs > .filtro:nth-child(2){z-index:2}
+          #admin-tabs > .filtro:nth-child(3){z-index:3}
+          #admin-tabs > .filtro:nth-child(4){z-index:4}
+          #admin-tabs > .filtro:nth-child(5){z-index:5}
+          #admin-tabs > .filtro:nth-child(6){z-index:6}
+          #admin-tabs > .filtro:nth-child(7){z-index:7}
+          #admin-tabs > .filtro.activo{z-index:15!important;border-color:#3498db!important;background:#eaf4fa!important;box-shadow:0 3px 8px rgba(52,152,219,.20)!important}
+          #admin-tabs > .filtro .filtro-label{display:none!important}
+          #admin-tabs > .filtro .filtro-icono{display:flex!important;align-items:center!important;justify-content:center!important;width:31px!important;min-width:31px!important;height:100%!important;margin:0!important;padding:0!important;font-size:18px!important;line-height:1!important}
+          #admin-tabs > .filtro:focus-visible{z-index:20!important;outline:2px solid #3498db!important;outline-offset:2px}
+          #admin-tabs .buscador-universal{order:20!important;flex:1 0 100%!important;width:100%!important;min-width:0!important;margin:10px 0 0!important}
+        }
+
     </style>
 
     <script>
