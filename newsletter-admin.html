@@ -387,6 +387,35 @@
       padding: 25px 12px;
     }
 
+    .sponsor-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .sponsor-field {
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #e5eae5;
+      border-radius: 14px;
+      background: #fbfcfa;
+    }
+    .sponsor-field strong {
+      display: block;
+      margin-bottom: 10px;
+      color: #526153;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    .sponsor-field input {
+      display: block;
+      width: 100%;
+      margin-top: 7px;
+      font-size: 12px;
+    }
+    @media (max-width: 600px) {
+      .sponsor-fields { grid-template-columns: 1fr; }
+    }
+
     .help {
       font-size: 13px;
       line-height: 1.6;
@@ -653,8 +682,50 @@
         </div>
 
         <div class="panel">
+          <h2>02. Patrocinadores</h2>
+          <p class="help">Configura hasta cinco marcas. Cada espacio admite una imagen de logotipo y el enlace al sitio del patrocinador. Si dejas un espacio vacío, se conserva como reserva en la plantilla.</p>
+          <div class="sponsor-fields">
+            <div class="sponsor-field">
+              <strong>PATROCINADOR 01</strong>
+              <label class="field-label" for="sponsor-logo-1">URL del logotipo</label>
+              <input type="url" id="sponsor-logo-1" placeholder="https://.../logo.png" autocomplete="url">
+              <label class="field-label" for="sponsor-link-1" style="margin-top:10px;">Enlace de destino</label>
+              <input type="url" id="sponsor-link-1" placeholder="https://sitio-del-patrocinador.com" autocomplete="url">
+            </div>
+            <div class="sponsor-field">
+              <strong>PATROCINADOR 02</strong>
+              <label class="field-label" for="sponsor-logo-2">URL del logotipo</label>
+              <input type="url" id="sponsor-logo-2" placeholder="https://.../logo.png" autocomplete="url">
+              <label class="field-label" for="sponsor-link-2" style="margin-top:10px;">Enlace de destino</label>
+              <input type="url" id="sponsor-link-2" placeholder="https://sitio-del-patrocinador.com" autocomplete="url">
+            </div>
+            <div class="sponsor-field">
+              <strong>PATROCINADOR 03</strong>
+              <label class="field-label" for="sponsor-logo-3">URL del logotipo</label>
+              <input type="url" id="sponsor-logo-3" placeholder="https://.../logo.png" autocomplete="url">
+              <label class="field-label" for="sponsor-link-3" style="margin-top:10px;">Enlace de destino</label>
+              <input type="url" id="sponsor-link-3" placeholder="https://sitio-del-patrocinador.com" autocomplete="url">
+            </div>
+            <div class="sponsor-field">
+              <strong>PATROCINADOR 04</strong>
+              <label class="field-label" for="sponsor-logo-4">URL del logotipo</label>
+              <input type="url" id="sponsor-logo-4" placeholder="https://.../logo.png" autocomplete="url">
+              <label class="field-label" for="sponsor-link-4" style="margin-top:10px;">Enlace de destino</label>
+              <input type="url" id="sponsor-link-4" placeholder="https://sitio-del-patrocinador.com" autocomplete="url">
+            </div>
+            <div class="sponsor-field">
+              <strong>PATROCINADOR 05</strong>
+              <label class="field-label" for="sponsor-logo-5">URL del logotipo</label>
+              <input type="url" id="sponsor-logo-5" placeholder="https://.../logo.png" autocomplete="url">
+              <label class="field-label" for="sponsor-link-5" style="margin-top:10px;">Enlace de destino</label>
+              <input type="url" id="sponsor-link-5" placeholder="https://sitio-del-patrocinador.com" autocomplete="url">
+            </div>
+          </div>
+        </div>
 
-          <h2>02. Publicaciones</h2>
+        <div class="panel">
+
+          <h2>03. Publicaciones</h2>
 
           <input
             type="search"
@@ -728,7 +799,7 @@
 
           <div class="preview-toolbar">
 
-            <h2>03. Mosaico del correo</h2>
+            <h2>04. Mosaico del correo</h2>
 
             <button id="copy-design"
                     class="btn btn-primary"
@@ -746,7 +817,7 @@
 
         <div class="panel">
 
-          <h2>04. Enviar desde Gmail</h2>
+          <h2>05. Enviar desde Gmail</h2>
 
           <div class="help">
 
@@ -1129,144 +1200,35 @@
         return html;
       }
 
-      function generarEcosistemaEmail() {
-        const proyectos = [
-          {
-            nombre: "ECLIPSE",
-            categoria: "JUEGO",
-            descripcion: "Haz una pausa, juega y pon a prueba tus reflejos.",
-            enlace: "/game/",
-            accion: "JUGAR AHORA",
-            fondo: "#172536",
-            acento: "#f5b042",
-            texto: "#ffffff",
-            secundario: "#cbd5e1"
-          },
-          {
-            nombre: "PISCIS DIGITAL",
-            categoria: "EVENTOS",
-            descripcion: "Herramientas para organizar celebraciones y experiencias.",
-            enlace: "/eventos/",
-            accion: "CONOCER",
-            fondo: "#f2e9dc",
-            acento: "#34495e",
-            texto: "#34495e",
-            secundario: "#596873"
-          },
-          {
-            nombre: "ECONÓMICA MÉXICO",
-            categoria: "DATOS Y ECONOMÍA",
-            descripcion: "Indicadores y análisis para mirar más allá de los números.",
-            enlace: "/financiero/",
-            accion: "EXPLORAR",
-            fondo: "#172536",
-            acento: "#d4a043",
-            texto: "#ffffff",
-            secundario: "#cbd5e1"
-          },
-          {
-            nombre: "MINDS UNDER THE PALM",
-            categoria: "EXPERIENCIAS",
-            descripcion: "Una propuesta conceptual para explorar nuevas perspectivas.",
-            enlace: "/retreat/",
-            accion: "DESCUBRIR",
-            fondo: "#17191f",
-            acento: "#e5a39a",
-            texto: "#ffffff",
-            secundario: "#cbd5e1"
-          },
-          {
-            nombre: "SALUDABLEMENTE",
-            categoria: "BIENESTAR",
-            descripcion: "Un espacio para comprender lo que sientes y encontrar nuevas formas de avanzar.",
-            enlace: "/saludablemente/",
-            accion: "CONOCER",
-            fondo: "#f9e5df",
-            acento: "#814e4b",
-            texto: "#654b49",
-            secundario: "#765c59",
-            anchoCompleto: true
-          }
-        ];
-
-        const tarjeta = proyecto => `
-          <td ${proyecto.anchoCompleto ? 'colspan="2" width="100%"' : 'width="50%"'}
-            valign="top" style="width:${proyecto.anchoCompleto ? "100%" : "50%"};padding:0 7px 14px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-              style="width:100%;background:${proyecto.fondo};border-collapse:separate;border-spacing:0;border-radius:13px;">
-              <tr><td style="padding:15px 15px 14px;border-radius:13px;">
-                <div style="font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:1.4;font-weight:bold;letter-spacing:1.3px;color:${proyecto.acento};margin:0 0 7px;">
-                  ${proyecto.categoria}
-                </div>
-                <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.25;font-weight:bold;color:${proyecto.texto};margin:0 0 7px;">
-                  ${proyecto.nombre}
-                </div>
-                <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.55;color:${proyecto.secundario};margin:0 0 12px;">
-                  ${proyecto.descripcion}
-                </div>
-                <a href="${SITE}${proyecto.enlace}" target="_blank"
-                  style="font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.4;font-weight:bold;letter-spacing:.5px;color:${proyecto.acento};text-decoration:none;">
-                  ${proyecto.accion} &rsaquo;
-                </a>
-              </td></tr>
-            </table>
-          </td>`;
-
-        return `
-          <tr>
-            <td style="padding:27px 13px 10px;background:#ffffff;">
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.4;font-weight:bold;letter-spacing:1.6px;color:#8a948b;margin:0 0 8px;">
-                EL UNIVERSO DE EL BARRIO
-              </div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:23px;line-height:1.25;font-weight:bold;color:#26352b;margin:0 0 8px;">
-                Hay más por descubrir.
-              </div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#667269;margin:0 0 17px;">
-                Además de lo que sucede en tu comunidad, conoce proyectos, herramientas y experiencias que también forman parte de este ecosistema.
-              </div>
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-                style="width:100%;border-collapse:collapse;">
-                <tr>
-                  ${tarjeta(proyectos[0])}
-                  ${tarjeta(proyectos[1])}
-                </tr>
-                <tr>
-                  ${tarjeta(proyectos[2])}
-                  ${tarjeta(proyectos[3])}
-                </tr>
-                <tr>
-                  ${tarjeta(proyectos[4])}
-                </tr>
-              </table>
-            </td>
-          </tr>`;
+      function obtenerPatrocinadores() {
+        return Array.from({ length: 5 }, (_, index) => {
+          const numero = index + 1;
+          const logo = urlImagen($("sponsor-logo-" + numero)?.value.trim());
+          const destino = urlImagen($("sponsor-link-" + numero)?.value.trim());
+          return { numero, logo, destino };
+        });
       }
 
       function generarFranjaPatrocinadoresEmail() {
-        const logo = SITE + "/icons/logo-elbarrio.png";
+        const patrocinadores = obtenerPatrocinadores();
+        const celdas = patrocinadores.map(p => {
+          const contenido = p.logo
+            ? `<img src="${escapar(p.logo)}" alt="Logotipo del patrocinador ${p.numero}" width="130" height="66" style="display:block;max-width:100%;width:auto;height:auto;max-height:66px;margin:0 auto;border:0;object-fit:contain;">`
+            : `<div style="width:100%;height:66px;line-height:66px;border:1px dashed #cbd5cc;border-radius:9px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:9px;font-weight:bold;letter-spacing:.5px;color:#a0aaa1;">LOGOTIPO ${String(p.numero).padStart(2,"0")}</div>`;
+          const enlazado = p.destino
+            ? `<a href="${escapar(p.destino)}" target="_blank" style="display:block;text-decoration:none;color:inherit;">${contenido}</a>`
+            : contenido;
+          return `<td width="20%" align="center" valign="middle" style="width:20%;padding:7px 5px;">${enlazado}</td>`;
+        }).join("");
+
         return `
           <tr>
-            <td style="padding:22px 20px 25px;background:#f7f8f6;border-top:1px solid #e5eae5;border-bottom:1px solid #e5eae5;">
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.4;font-weight:bold;letter-spacing:1.7px;color:#89938a;text-align:center;margin:0 0 13px;">
-                ESPACIO PARA MARCAS QUE APOYAN A LA COMUNIDAD
+            <td style="padding:22px 14px 25px;background:#f7f8f6;border-top:1px solid #e5eae5;border-bottom:1px solid #e5eae5;">
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.4;font-weight:bold;letter-spacing:1.7px;color:#89938a;text-align:center;margin:0 0 15px;">
+                PATROCINADORES
               </div>
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td align="center" valign="middle" style="padding:5px 8px;">
-                    <img src="${logo}" width="62" height="62" alt="El Barrio"
-                      style="display:block;width:62px;height:62px;object-fit:contain;border:0;opacity:.18;">
-                  </td>
-                </tr>
-                <tr>
-                  <td align="center" style="padding:0 8px 3px;font-family:Arial,Helvetica,sans-serif;">
-                    <div style="font-size:16px;line-height:1.4;font-weight:bold;color:#aeb7ae;">
-                      Tu marca puede estar aquí
-                    </div>
-                    <div style="font-size:12px;line-height:1.6;color:#9aa49b;margin-top:4px;">
-                      Un espacio reservado para futuros patrocinadores de El Barrio.
-                    </div>
-                  </td>
-                </tr>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;table-layout:fixed;border-collapse:collapse;">
+                <tr>${celdas}</tr>
               </table>
             </td>
           </tr>`;
@@ -1292,10 +1254,9 @@
               style="width:100%;background:#ffffff;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">
               <tr>
                 <td style="padding:22px 20px 8px;text-align:center;font-size:13px;line-height:1.6;color:#78827a;">
-                  Selecciona publicaciones para completar el boletín. Mientras tanto, puedes revisar los enlaces del ecosistema.
+                  Selecciona publicaciones para completar el boletín. Mientras tanto, puedes configurar los espacios de patrocinadores.
                 </td>
               </tr>
-              ${generarEcosistemaEmail()}
               ${generarFranjaPatrocinadoresEmail()}
             </table>
           `;
@@ -1375,8 +1336,6 @@
 
               </td>
             </tr>
-
-            ${generarEcosistemaEmail()}
 
             ${generarFranjaPatrocinadoresEmail()}
 
@@ -1590,6 +1549,16 @@
         ].forEach(id => {
           $(id).addEventListener("input", generarBoletin);
         });
+
+        for (let numero = 1; numero <= 5; numero++) {
+          ["sponsor-logo-", "sponsor-link-"].forEach(prefijo => {
+            const campo = $(prefijo + numero);
+            if (campo) {
+              campo.addEventListener("input", generarBoletin);
+              campo.addEventListener("change", generarBoletin);
+            }
+          });
+        }
 
         $("copy-design")
           .addEventListener("click", copiarDiseno);
