@@ -119,7 +119,7 @@ async function obtenerMetricasPublicacionesUsuario(client, usuarioId) {
               <span id="perfil-estado-guardado" role="status" aria-live="polite"></span>
             </div>
           </section>
-          <div>
+          <div class="perfil-columna-secundaria">
             <section class="perfil-card">
               <div class="perfil-card-head">
                 <h3>Información de cuenta</h3>
@@ -145,6 +145,29 @@ async function obtenerMetricasPublicacionesUsuario(client, usuarioId) {
                 <div class="perfil-stat"><strong>${valor(p.puntos_confianza, "0")}</strong><span>Puntos de confianza</span></div>
                 <div class="perfil-stat"><strong>${valor(p.reportes_recibidos, "0")}</strong><span>Reportes recibidos</span></div>
               </div>
+            </section>
+            <section class="perfil-notificaciones guia-perfil-acceso">
+              <div>
+                <span class="perfil-kicker">AYUDA Y ORIENTACIÓN</span>
+                <h3>Conoce cómo funciona El Barrio</h3>
+                <p>Consulta nuevamente la guía para explorar avisos, crear tu cuenta y publicar.</p>
+              </div>
+              <button type="button" class="notificaciones-toggle guia-abrir-btn" id="abrir-guia-bienvenida">
+                <span class="guia-abrir-icono" aria-hidden="true">↗</span>
+                <span class="toggle-label">Consultar guía</span>
+              </button>
+            </section>
+            <section class="perfil-notificaciones">
+              <div>
+                <span class="perfil-kicker">PREFERENCIAS</span>
+                <h3>Notificaciones</h3>
+                <p>Recibe avisos relevantes de la actividad de El Barrio.</p>
+              </div>
+              <button type="button" class="notificaciones-toggle" id="activar-notificaciones"
+                role="switch" aria-checked="false" aria-label="Activar notificaciones" title="Activar notificaciones">
+                <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                <span class="toggle-label">Desactivadas</span>
+              </button>
             </section>
           </div>
         </div>
@@ -256,6 +279,11 @@ async function obtenerMetricasPublicacionesUsuario(client, usuarioId) {
     const botones = document.querySelectorAll("#admin-tabs .filtro[data-tab]"),
       paneles = document.querySelectorAll(".tab");
     if (!tabName) return;
+    if (tabName === "usuarios") {
+      const usuario = API.getUsuarioActual();
+      const esAdmin = String(usuario?.rol || "").trim().toLowerCase() === "admin" && usuario?.activo !== false;
+      if (!esAdmin) return;
+    }
     botones.forEach((btn) =>
       btn.classList.toggle("activo", btn.dataset.tab === tabName),
     );
@@ -1000,19 +1028,26 @@ function actualizarFilaAvisoAdmin(aviso) {
     return;
   }
 
+  const esAdmin = String(usuario.rol || "").trim().toLowerCase() === "admin" && usuario.activo !== false;
   console.log(`✅ Acceso concedido como: ${usuario.rol} - ${usuario.email}`);
 
   const etiquetaPublicaciones = document.querySelector('#admin-tabs [data-tab="lista"] .filtro-label');
   const tabUsuarios = document.getElementById("tab-usuarios-btn");
+  const tabNewsletter = document.getElementById("newsletter-admin-link");
 
-  if (usuario.rol === "admin") {
-    if (tabUsuarios) tabUsuarios.style.display = "inline-flex";
-    if (etiquetaPublicaciones) etiquetaPublicaciones.textContent = "Publicaciones";
-    console.log("👥 Pestaña de usuarios visible para admin");
-  } else {
-    if (etiquetaPublicaciones) etiquetaPublicaciones.textContent = "Mis Publicaciones";
-    console.log("👤 Usuario normal: solo verá sus propios avisos");
+  if (tabUsuarios) {
+    tabUsuarios.hidden = !esAdmin;
+    tabUsuarios.style.display = esAdmin ? "inline-flex" : "none";
   }
+  if (tabNewsletter) {
+    tabNewsletter.hidden = !esAdmin;
+    tabNewsletter.style.display = esAdmin ? "inline-flex" : "none";
+  }
+
+  if (etiquetaPublicaciones) etiquetaPublicaciones.textContent = esAdmin ? "Publicaciones" : "Mis Publicaciones";
+  console.log(esAdmin
+    ? "👥 Pestañas Usuarios y Newsletter visibles para admin"
+    : "👤 Usuario normal: pestañas administrativas restringidas");
 })();
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -1884,7 +1919,7 @@ async function cargarUsuariosAdmin() {
   try {
     const apiKey = localStorage.getItem("api_key"),
       usuario = API.getUsuarioActual();
-    if (!apiKey || usuario?.rol !== "admin") {
+    if (!apiKey || String(usuario?.rol || "").trim().toLowerCase() !== "admin" || usuario?.activo === false) {
       console.warn("No autorizado para ver usuarios");
       tablaUsuarios.innerHTML =
         '<tr><td colspan="6">⚠️ Solo administradores pueden ver esta sección</td></tr>';
