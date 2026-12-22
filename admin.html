@@ -3832,6 +3832,31 @@
 
 
 
+/* Mi perfil: ocupar todo el ancho real disponible en escritorio. */
+@media (min-width:1024px) {
+  html body .admin-workspace:has(#tab-perfil.activo) {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    max-width:none!important;
+  }
+  html body .admin-workspace:has(#tab-perfil.activo) > main.contenedor,
+  html body .admin-workspace:has(#tab-perfil.activo) > main.contenedor > #tab-perfil,
+  html body #tab-perfil.activo,
+  html body #tab-perfil.activo .perfil-page {
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html body #tab-perfil.activo .perfil-page {
+    display:block!important;
+    padding:8px 0 28px!important;
+  }
+}
+
 /* Corrección de ancho real: Mi perfil debe ocupar todo el espacio de escritorio. */
 @media (min-width:1024px) {
   html body .admin-workspace:has(#tab-perfil.activo) {
