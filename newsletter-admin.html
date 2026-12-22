@@ -681,8 +681,18 @@
 
         </div>
 
+        <div class="panel" id="newsletter-recipients-panel">
+          <h2>02. Destinatarios</h2>
+          <p class="help">Solo se incluyen cuentas que mantienen activa la recepción del boletín. Las bajas se excluyen automáticamente de esta lista.</p>
+          <div class="counter" id="newsletter-recipients-count">Cargando destinatarios...</div>
+          <div class="actions">
+            <button type="button" class="btn btn-dark" id="copy-newsletter-recipients" disabled>Copiar correos para CCO</button>
+          </div>
+          <textarea id="newsletter-recipients-list" rows="3" readonly placeholder="Los correos activos aparecerán aquí." aria-label="Correos activos del newsletter"></textarea>
+        </div>
+
         <div class="panel">
-          <h2>02. Patrocinadores</h2>
+          <h2>03. Patrocinadores</h2>
           <p class="help">Configura hasta tres marcas. Cada espacio admite una imagen de logotipo y el enlace al sitio del patrocinador. Si dejas un espacio vacío, se conserva como reserva en la plantilla.</p>
           <div class="sponsor-fields">
             <div class="sponsor-field">
@@ -711,7 +721,7 @@
 
         <div class="panel">
 
-          <h2>03. Publicaciones</h2>
+          <h2>04. Publicaciones</h2>
 
           <input
             type="search"
@@ -785,7 +795,7 @@
 
           <div class="preview-toolbar">
 
-            <h2>04. Mosaico del correo</h2>
+            <h2>05. Mosaico del correo</h2>
 
             <button id="copy-design"
                     class="btn btn-primary"
@@ -803,7 +813,7 @@
 
         <div class="panel">
 
-          <h2>05. Enviar desde Gmail</h2>
+          <h2>06. Enviar desde Gmail</h2>
 
           <div class="help">
 
@@ -858,6 +868,7 @@
       const SITE = "https://elbarrio.me";
 
       let publicaciones = [];
+      let destinatariosNewsletter = [];
       let seleccionados = new Set();
       let filtro = "todos";
 
@@ -872,6 +883,52 @@
         $("status").textContent = mensaje;
         $("status").className = "status" +
           (tipo ? " " + tipo : "");
+      }
+
+      async function cargarDestinatariosNewsletter(client) {
+        const contador = $("newsletter-recipients-count");
+        const lista = $("newsletter-recipients-list");
+        const boton = $("copy-newsletter-recipients");
+        try {
+          const { data, error } = await client
+            .from("usuarios")
+            .select("email")
+            .eq("activo", true)
+            .eq("newsletter_activo", true)
+            .not("email", "is", null)
+            .order("email", { ascending: true });
+
+          if (error) throw error;
+
+          destinatariosNewsletter = [...new Set(
+            (data || [])
+              .map(usuario => String(usuario.email || "").trim().toLowerCase())
+              .filter(email => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))
+          )];
+
+          contador.textContent = destinatariosNewsletter.length +
+            (destinatariosNewsletter.length === 1 ? " destinatario activo" : " destinatarios activos");
+          lista.value = destinatariosNewsletter.join(", ");
+          boton.disabled = destinatariosNewsletter.length === 0;
+        } catch (error) {
+          console.error("Destinatarios del newsletter:", error);
+          contador.textContent = "No fue posible consultar los destinatarios.";
+          lista.value = "";
+          boton.disabled = true;
+        }
+      }
+
+      async function copiarDestinatariosNewsletter() {
+        if (!destinatariosNewsletter.length) return;
+        const texto = destinatariosNewsletter.join(", ");
+        try {
+          await navigator.clipboard.writeText(texto);
+          mostrarEstado("Correos activos copiados. Pégalos en el campo CCO de Gmail.", "success");
+        } catch (error) {
+          $("newsletter-recipients-list").focus();
+          $("newsletter-recipients-list").select();
+          mostrarEstado("Seleccioné los correos. Copia con Cmd + C o Ctrl + C y pégalos en CCO.");
+        }
       }
 
       function fecha(valor) {
@@ -1412,7 +1469,8 @@
                         <a href="${SITE}/terminos.html" style="color:#78827a;text-decoration:underline;">Términos</a> ·
                         <a href="${SITE}/cookies.html" style="color:#78827a;text-decoration:underline;">Cookies</a> ·
                         <a href="${SITE}/privacidad.html" style="color:#78827a;text-decoration:underline;">Privacidad</a> ·
-                        <a href="${SITE}/legal.html" style="color:#78827a;text-decoration:underline;">Aviso legal</a>
+                        <a href="${SITE}/legal.html" style="color:#78827a;text-decoration:underline;">Aviso legal</a> ·
+                        <a href="${SITE}/newsletter-baja.html" style="color:#78827a;text-decoration:underline;">Darse de baja del boletín</a>
                       </div>
                     </td>
                   </tr>
@@ -1593,6 +1651,9 @@
         $("copy-subject")
           .addEventListener("click", copiarAsunto);
 
+        $("copy-newsletter-recipients")
+          .addEventListener("click", copiarDestinatariosNewsletter);
+
       }
 
       async function cargarEncabezadoCompartido() {
@@ -1648,6 +1709,8 @@
           mostrarEstado("Cargando publicaciones...");
 
           const client = await getSupabaseClient();
+
+          await cargarDestinatariosNewsletter(client);
 
           const { data, error } = await client
             .from("avisos")
