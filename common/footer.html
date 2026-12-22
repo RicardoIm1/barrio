@@ -1,95 +1,58 @@
-<footer class="footer">
+<footer class="footer footer-publico">
     <div class="contenedor footer-contenido">
-        <!-- Columna 1: Información -->
         <div class="footer-columna">
             <h4>Sobre Nosotros</h4>
-            <div>
-                <p><strong>El Barrio</strong> es la red social y herramienta de organización donde los vecinos de Puerto
-                    Vallarta publican avisos, ofrecen servicios y mejoran su comunidad. Es gratis, local y de confianza.
-                </p>
-            </div>
+            <p><strong>El Barrio</strong> es la red social y herramienta de organización donde los vecinos de Puerto Vallarta publican avisos, ofrecen servicios y mejoran su comunidad. Es gratis, local y de confianza.</p>
+            <p class="footer-ubicacion">Una herramienta diseñada para El Pitillal, Las Juntas, Fluvial Vallarta, Zona Romántica, Conchas Chinas y todas las colonias de Puerto Vallarta.</p>
             <div class="footer-creditos">
                 <span>Por</span>
                 <a href="/jr/" target="_blank" class="autor-enlace">Ricardo</a>
                 <span>y</span>
-                <a href="/deniz/" target="_blank"
-                    class="autor-enlace">Mimi</a>
+                <a href="/deniz/" target="_blank" class="autor-enlace">Mimi</a>
             </div>
         </div>
-
-        <!-- Columna 2: Enlaces rápidos -->
         <div class="footer-columna">
-            <h4>Enlaces Rápidos</h4>
+            <h4>Plataforma</h4>
             <ul class="footer-links">
-                <li><a href="index.html">🏠 Inicio</a></li>
-                <li><a href="registro.html">👤 <strong>Registro</strong></a></li>
-                <li><a href="admin.html">⚙️ Administración</a></li>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/como-funciona.html">Cómo funciona</a></li>
+                <li><a href="/faqs.html">Preguntas frecuentes</a></li>
+                <li><a href="/registro.html"><strong>Crear una cuenta</strong></a></li>
+                <li><a href="/faqs.html">Anunciarse en El Barrio</a></li>
             </ul>
         </div>
-
-        <!-- Columna 3: Categorías -->
         <div class="footer-columna">
-            <h4>📋 Categorías</h4>
+            <h4>Comunidad</h4>
             <ul class="footer-links">
-<!--                 <li><a href="#" onclick="aplicarCategoria('todos'); return false;">📋 Todos</a></li> --> 
-                <li><a href="#" onclick="aplicarCategoria('urgente'); return false;">🚨 Urgentes</a></li>
-                <li><a href="#" onclick="aplicarCategoria('escuelas'); return false;">🏫 Escuelas</a></li>
-                <li><a href="#" onclick="aplicarCategoria('servicios'); return false;">🛠️ Servicios</a></li>
-                <li><a href="#" onclick="aplicarCategoria('comercios'); return false;">🛒 Comercios</a></li>
-                <li><a href="#" onclick="aplicarCategoria('eventos'); return false;">📅 Eventos</a></li>
-                <li><a href="#" onclick="aplicarCategoria('gobierno'); return false;">🏛️ Gobierno</a></li>
-                <li><a href="#" onclick="aplicarCategoria('varios'); return false;">📢 Varios</a></li>
+                <li><a href="/confianza.html">Centro de confianza</a></li>
+                <li><a href="/newsletter-admin.html">Boletín vecinal</a></li>
+                <li><a href="/promocionar.html">Promocionar un aviso</a></li>
+                <li><a href="/promociones-admin.html">Promociones</a></li>
+                <li><a href="/admin.html">Administración</a></li>
             </ul>
-            <p style="margin-top: 0.8rem;">
-                <a href="#" onclick="abrirModalCategorias(); return false;"
-                    style="display: inline-flex; align-items: center; gap: 0.3rem; background: #2c7da0; color: white; padding: 0.3rem 0.8rem; border-radius: 2rem; text-decoration: none; font-size: 0.7rem;">
-                    ❓ ¿Qué va en cada categoría?
-                </a>
-            </p>
         </div>
-
-        <style>
-            /* Botón de guía de categorías */
-            .btn-guia-categorias {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            background: #2c7da0;
-            color: white;
-            padding: 0.4rem 1rem;
-            border-radius: 2rem;
-            text-decoration: none;
-            font-size: 0.75rem;
-            transition: all 0.2s;
-            margin-top: 0.5rem;
-            }
-
-            .btn-guia-categorias:hover {
-            background: #1e5a73;
-            transform: translateY(-2px);
-            }
-        </style>
-
-        <!-- Columna 4: Contacto y Soporte -->
         <div class="footer-columna">
-            <h4>Soporte y Contacto</h4>
+            <h4>Categorías</h4>
             <ul class="footer-links">
-                <li>📍Una herramienta diseñada para los vecinos de El Pitillal, Las Juntas, Fluvial Vallarta, Zona Romántica, Conchas Chinas y todas las colonias de Puerto Vallarta</li>
-                <li class="margin-top-id"><a href="faqs.html">📣 Anunciarse en El Barrio</a></li>
-                <li><a href="confianza.html">👑 Centro de Confianza</a></li>
+                <li><a href="#" onclick="aplicarCategoria('urgente'); return false;">Urgentes</a></li>
+                <li><a href="#" onclick="aplicarCategoria('escuelas'); return false;">Escuelas</a></li>
+                <li><a href="#" onclick="aplicarCategoria('servicios'); return false;">Servicios</a></li>
+                <li><a href="#" onclick="aplicarCategoria('comercios'); return false;">Comercios</a></li>
+                <li><a href="#" onclick="aplicarCategoria('eventos'); return false;">Eventos</a></li>
+                <li><a href="#" onclick="aplicarCategoria('gobierno'); return false;">Gobierno</a></li>
+                <li><a href="#" onclick="aplicarCategoria('varios'); return false;">Varios</a></li>
             </ul>
+            <p class="footer-guia-wrap"><a href="#" onclick="abrirModalCategorias(); return false;" class="btn-guia-categorias">¿Qué va en cada categoría?</a></p>
         </div>
     </div>
-
-    <!-- Copyright y Legales -->
     <div class="footer-copyright">
         <div class="contenedor footer-copyright-flex">
             <p id="copyright-year">&copy; 2026 - El Barrio. Todos los derechos reservados.</p>
             <div class="legal-links">
-                <a href="terminos.html">🤝 Términos</a>
-                <a href="cookies.html">🍪 Cookies</a>
-            <a href="privacidad.html">🔒 Privacidad</a>
-                <a href="legal.html">📜 Aviso Legal</a>
+                <a href="/terminos.html">Términos</a>
+                <a href="/cookies.html">Cookies</a>
+                <a href="/privacidad.html">Privacidad</a>
+                <a href="/legal.html">Aviso legal</a>
             </div>
         </div>
     </div>
@@ -158,14 +121,33 @@
 <style>
     /* ========== FOOTER MEJORADO ========== */
     .footer {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
         background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
         color: #e0e0e0;
         margin-top: 60px;
         padding-top: 40px;
         font-family: sans-serif;
         /* Asegura consistencia si no hereda */
+        position: relative;
     }
 
+    .footer-publico::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+        width: clamp(190px, 29vw, 360px);
+        aspect-ratio: 1;
+        right: 4%;
+        top: 4%;
+        opacity: .075;
+        background: url('/favicon.ico') center / contain no-repeat;
+        filter: grayscale(1) brightness(2.4);
+    }
+    .footer-publico .footer-ubicacion { margin-top: .8rem; font-size: .78rem; color: #929eaa; }
+    .footer-publico .footer-guia-wrap { margin-top: .8rem; }
     .footer-contenido {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
