@@ -156,6 +156,59 @@
       .eb-online-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#2b9a68}
       .eb-online-self{background:#f3f6f8}
       .eb-inbox-button{margin-top:10px;padding:6px 11px;border:1px solid #d4a043;border-radius:999px;background:#fff;color:#34495e;font-size:12px;font-weight:700;cursor:pointer}\n      .eb-messages-guide{display:inline-flex;align-items:center;gap:5px;margin:10px 0 0 7px;padding:6px 10px;border:1px solid #dce6ed;border-radius:999px;background:rgba(255,255,255,.72);color:#527083;font-size:11px;font-weight:600;text-decoration:none;transition:background .18s,border-color .18s}\n      .eb-messages-guide:hover{background:#edf5f8;border-color:#9bb9c8;color:#2c5368}\n      .eb-messages-guide:focus-visible{outline:3px solid rgba(52,152,219,.35);outline-offset:2px}
+
+      /* Lenguaje visual alineado con los encabezados de las tablas del administrador. */
+      #chartOnline.admin-presence-feature{
+        background:#e9e9e9!important;border:0!important;border-bottom:1px solid #d8ded9!important;
+        border-radius:0!important;box-shadow:none!important;color:#1e4620!important;
+      }
+      #chartOnline .presence-content{gap:12px!important}
+      #chartOnline .eb-inbox-button{
+        border:0!important;border-radius:0!important;background:transparent!important;
+        color:#2b7a2b!important;font-size:11px!important;font-weight:500!important;
+        letter-spacing:.45px!important;text-transform:uppercase!important;
+        box-shadow:none!important;
+      }
+      #chartOnline .eb-inbox-list{gap:0!important}
+      #chartOnline .eb-inbox-conversation{
+        border:0!important;border-right:1px solid #d2d9d3!important;border-radius:0!important;
+        background:transparent!important;box-shadow:none!important;padding:5px 13px!important;
+      }
+      #chartOnline .eb-inbox-conversation:hover{background:rgba(255,255,255,.48)!important}
+      #chartOnline .eb-inbox-conversation strong{
+        color:#287a9d!important;font-size:11px!important;font-weight:500!important;letter-spacing:.1px!important;
+      }
+      #chartOnline .eb-inbox-conversation small{color:#68766d!important;font-weight:400!important}
+      #chartOnline .eb-inbox-conversation.has-unread{
+        background:rgba(242,196,0,.12)!important;border-bottom:2px solid #e0ad00!important;
+      }
+      #chartOnline .eb-inbox-unread{
+        min-width:17px!important;height:17px!important;border-radius:50%!important;
+        background:#f2c400!important;color:#1e4620!important;font-size:9px!important;font-weight:600!important;
+      }
+      #chartOnline .eb-inbox-empty{color:#6c786f!important;font-size:11px!important;font-weight:400!important}
+      @media(max-width:700px){
+        #chartOnline.admin-presence-feature{
+          background:#e9e9e9!important;border-bottom:1px solid #d8ded9!important;
+          padding:6px 10px!important;margin-bottom:7px!important;
+        }
+        #chartOnline .presence-content{
+          grid-template-columns:70px minmax(0,1fr)!important;gap:8px!important;
+        }
+        #chartOnline .eb-inbox-button{
+          width:70px!important;min-width:70px!important;max-width:70px!important;
+          min-height:30px!important;padding:0 4px!important;font-size:10px!important;
+          letter-spacing:.35px!important;
+        }
+        #chartOnline .eb-inbox-list{gap:0!important;padding:0 0 2px!important}
+        #chartOnline .eb-inbox-conversation{
+          flex:0 0 190px!important;width:190px!important;min-width:190px!important;max-width:190px!important;
+          min-height:34px!important;padding:3px 10px!important;
+        }
+        #chartOnline .eb-inbox-conversation strong{font-size:10px!important}
+        #chartOnline .eb-inbox-conversation small{font-size:9px!important}
+      }
+
       .eb-chat-overlay[hidden]{display:none!important}
       .eb-chat-overlay{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(25,39,52,.56);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
       .eb-chat-modal{position:relative;display:flex;flex-direction:column;width:min(570px,100%);height:min(700px,88vh);overflow:hidden;border:0;border-radius:22px;background:#f4f7f9;box-shadow:0 28px 90px rgba(22,39,54,.32),0 5px 18px rgba(22,39,54,.10);color:#2c3e50;isolation:isolate}
