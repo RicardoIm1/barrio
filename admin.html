@@ -3471,6 +3471,51 @@
         #admin-tabs .filtro{min-height:40px;padding:8px 10px!important;font-size:.77rem!important}
         #admin-tabs .filtro .filtro-icono{font-size:.92rem}
       }
+
+      /* Navegación móvil en abanico: pestañas superpuestas, solo emoji visible. */
+      @media(max-width:560px){
+        #admin-tabs.filtros{
+          display:flex!important;flex-flow:row wrap!important;align-items:center!important;
+          gap:0!important;padding:10px 8px 12px!important;margin:0 0 12px!important;
+          border-bottom:1px solid #dce4e8!important;overflow:visible!important;
+        }
+        #admin-tabs .filtro{
+          position:relative!important;display:inline-flex!important;flex:0 0 58px!important;
+          width:58px!important;min-width:58px!important;max-width:58px!important;
+          height:54px!important;min-height:54px!important;padding:0!important;
+          margin:0 0 0 -27px!important;align-items:center!important;justify-content:flex-start!important;
+          overflow:visible!important;border:1px solid #cbd8e2!important;border-radius:9px!important;
+          background:linear-gradient(145deg,#fff 0%,#f0f4f6 100%)!important;
+          color:#2c3e50!important;box-shadow:0 3px 7px rgba(35,60,80,.13)!important;
+          transform:none!important;white-space:normal!important;
+        }
+        #admin-tabs .filtro:first-of-type{margin-left:0!important}
+        #admin-tabs .filtro:nth-of-type(1){z-index:1}
+        #admin-tabs .filtro:nth-of-type(2){z-index:2}
+        #admin-tabs .filtro:nth-of-type(3){z-index:3}
+        #admin-tabs .filtro:nth-of-type(4){z-index:4}
+        #admin-tabs .filtro:nth-of-type(5){z-index:5}
+        #admin-tabs .filtro:nth-of-type(6){z-index:6}
+        #admin-tabs .filtro:nth-of-type(7){z-index:7}
+        #admin-tabs .filtro .filtro-label{display:none!important}
+        #admin-tabs .filtro .filtro-icono{
+          display:flex!important;align-items:center!important;justify-content:center!important;
+          width:29px!important;min-width:29px!important;height:100%!important;
+          margin:0!important;padding:0!important;font-size:18px!important;line-height:1!important;
+          filter:saturate(1.08);
+        }
+        #admin-tabs .filtro.activo{
+          z-index:12!important;border-color:#3498db!important;
+          background:linear-gradient(145deg,#eaf5fb 0%,#dcecf5 100%)!important;
+          color:#2c3e50!important;box-shadow:0 4px 10px rgba(52,152,219,.22)!important;
+        }
+        #admin-tabs .filtro:focus-visible{z-index:20!important;outline:2px solid #3498db!important;outline-offset:2px}
+        #admin-tabs .buscador-universal{
+          order:20!important;flex:1 0 100%!important;width:100%!important;min-width:0!important;
+          margin:12px 0 0!important;
+        }
+      }
+
       #admin-tabs .filtro[hidden]{display:none!important}
 
       /* En escritorio, solo se desplaza el espacio de trabajo. */
