@@ -1760,14 +1760,10 @@
                 <input type="hidden" id="imagen_url" name="imagen_url">
                 <input type="hidden" id="video_url" name="video_url">
 
-                <div class="campo" style="display: flex; align-items: center; gap: 8px;">
-                    <input type="checkbox" id="urgente" style="width: auto;">
-                    <label for="urgente" style="margin-bottom: 0;">Marcar como urgente</label>
-                </div>
-
                 <div class="grupo-botones">
                     <button type="submit" class="boton">Publicar</button>
                     <button type="button" class="boton boton-secundario" id="cancelar">Cancelar</button>
+                    <a class="enlace-promocionar" href="/promocionar.html">Promocionar mis avisos</a>
                 </div>
             </form>
         </div>
@@ -3459,6 +3455,28 @@
       }
       #form-aviso #btn-seleccionar-imagen:active,
       #form-aviso #btn-seleccionar-video:active{transform:translateY(1px)!important}
+
+      /* Escritorio: botones multimedia compactos, sin ocupar todo el renglón. */
+      @media(min-width:701px){
+        #form-aviso #btn-seleccionar-imagen,
+        #form-aviso #btn-seleccionar-video{
+          flex:0 0 auto!important;
+          width:auto!important;
+          max-width:190px!important;
+          padding:.65rem 1.15rem!important;
+        }
+        #form-aviso .campo:has(#btn-seleccionar-imagen) > div{
+          justify-content:flex-start!important;
+          width:auto!important;
+        }
+        #form-aviso .enlace-promocionar{
+          display:inline-flex;align-items:center;justify-content:center;
+          margin-left:8px;padding:8px 4px;
+          color:#2b7a52;text-decoration:underline;text-underline-offset:3px;
+          font-size:.82rem;font-weight:700;white-space:nowrap;
+        }
+        #form-aviso .enlace-promocionar:hover{color:#236744}
+      }
       @media(max-width:700px){
         #form-aviso #btn-seleccionar-imagen,
         #form-aviso #btn-seleccionar-video{min-height:40px!important;padding:.6rem .5rem!important;font-size:.78rem!important}
