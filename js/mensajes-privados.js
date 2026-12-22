@@ -67,192 +67,33 @@
     style.id = 'eb-mensajes-styles';
     style.textContent = `
 
-      /* Barra horizontal de mensajería: conversaciones visibles sin abrir la bandeja modal. */
-      #chartOnline.admin-presence-feature{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;width:100%!important;max-width:none!important;margin:0 0 14px!important;padding:9px clamp(12px,2vw,26px)!important;border:0!important;border-bottom:1px solid rgba(23,77,53,.12)!important;border-radius:0!important;background:rgba(248,252,248,.91)!important;box-shadow:0 4px 16px rgba(23,77,53,.07)!important;box-sizing:border-box!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-      #chartOnline .presence-copy{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;width:100%;min-width:0}
-      #chartOnline .presence-indicator{flex:0 0 auto}
-      #chartOnline .presence-content{display:flex!important;align-items:center!important;gap:10px!important;width:100%;min-width:0}
-      #chartOnline .presence-content h4,#chartOnline .presence-hint{display:none!important}
-      #chartOnline .eb-inbox-button{flex:0 0 auto;margin:0!important;padding:7px 11px!important;border:1px solid rgba(23,77,53,.18)!important;background:rgba(255,255,255,.82)!important;color:#174d35!important}
-      #chartOnline .eb-inbox-list{display:flex;align-items:stretch;gap:9px;width:100%;min-width:0;margin:0;padding:3px 2px 5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#c5d9cb transparent}
-      #chartOnline .eb-inbox-list[hidden]{display:flex!important}
-      #chartOnline #onlineUsersList{display:flex;flex:0 0 auto;flex-wrap:nowrap;gap:6px;max-width:28vw;margin:0;padding:0 0 2px;overflow-x:auto;overflow-y:hidden}
-      #chartOnline .eb-online-user{width:auto!important;max-width:150px!important;flex:0 0 auto;padding:6px 9px!important;white-space:nowrap!important;background:rgba(255,255,255,.72);color:#174d35}
-      #chartOnline .eb-inbox-conversation.has-unread{border-color:rgba(194,143,0,.52);background:rgba(255,249,216,.94);animation:ebUnreadPulse 2.8s ease-in-out infinite}
-      #chartOnline .eb-inbox-conversation.has-unread .eb-inbox-unread{background:#e0ad00;color:#263d2d;box-shadow:0 0 0 3px rgba(242,196,0,.15)}
-      @keyframes ebUnreadPulse{0%,100%{box-shadow:0 0 0 0 rgba(213,165,0,0)}50%{box-shadow:0 0 0 3px rgba(213,165,0,.15)}}
-      @media(max-width:700px){#chartOnline.admin-presence-feature{gap:8px!important;padding:8px 10px!important}#chartOnline .presence-copy{gap:8px!important}#chartOnline .presence-content{gap:7px!important}#chartOnline #onlineUsersList{max-width:32vw}#chartOnline .eb-inbox-button{font-size:11px!important;padding:6px 8px!important}#chartOnline .eb-inbox-conversation{flex-basis:190px}}
-      @media(prefers-reduced-motion:reduce){#chartOnline .eb-inbox-conversation.has-unread{animation:none!important}}
-      /* Presentación móvil: etiqueta fija y carril independiente para conversaciones. */
-      @media(max-width:700px){
-        #chartOnline.admin-presence-feature{
-          display:block!important;position:relative!important;left:auto!important;transform:none!important;
-          width:100vw!important;max-width:100vw!important;margin:0 0 8px!important;
-          padding:9px 12px 10px!important;overflow:hidden!important;
-          background:rgba(249,252,249,.98)!important;border-bottom:1px solid #dce8df!important;
-          box-shadow:0 3px 12px rgba(23,77,53,.06)!important;
-        }
-        #chartOnline .presence-copy{display:block!important;width:100%!important;margin:0!important;padding:0!important}
-        #chartOnline .presence-indicator,#chartOnline #onlineUsersList{display:none!important}
-        #chartOnline .presence-content{
-          display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;
-          align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;
-          margin:0!important;padding:0!important;overflow:hidden!important;
-        }
-        #chartOnline .eb-inbox-button{
-          grid-column:1!important;grid-row:1!important;align-self:center!important;justify-self:start!important;
-          display:inline-flex!important;width:76px!important;min-width:76px!important;max-width:76px!important;
-          min-height:34px!important;margin:0!important;padding:0 7px!important;
-          align-items:center!important;justify-content:center!important;gap:4px!important;
-          border:1px solid #e3bd16!important;border-radius:9px!important;
-          background:#f6d642!important;color:#214b35!important;
-          font-size:11px!important;font-weight:750!important;line-height:1!important;
-          box-shadow:0 1px 2px rgba(23,77,53,.08)!important;
-        }
-        #chartOnline .eb-inbox-list{
-          grid-column:2!important;grid-row:1!important;display:flex!important;flex-flow:row nowrap!important;
-          align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;
-          width:100%!important;min-width:0!important;max-width:100%!important;
-          margin:0!important;padding:1px 1px 5px!important;overflow-x:auto!important;overflow-y:hidden!important;
-          overscroll-behavior-x:contain!important;scrollbar-width:none!important;
-          -webkit-overflow-scrolling:touch!important;
-        }
-        #chartOnline .eb-inbox-list::-webkit-scrollbar{display:none!important}
-        #chartOnline .eb-inbox-list[hidden]{display:flex!important}
-        #chartOnline .eb-inbox-conversation{
-          flex:0 0 218px!important;width:218px!important;min-width:218px!important;max-width:218px!important;
-          min-height:49px!important;padding:7px 10px!important;gap:8px!important;
-          border:1px solid #e0e9e2!important;border-radius:10px!important;
-          background:#fff!important;box-shadow:0 1px 3px rgba(23,77,53,.045)!important;
-        }
-        #chartOnline .eb-inbox-conversation strong{font-size:11px!important;line-height:1.2!important}
-        #chartOnline .eb-inbox-conversation small{font-size:9px!important;line-height:1.2!important}
-        #chartOnline .eb-inbox-conversation.has-unread{background:#fffbea!important;border-color:#e8cb55!important}
+      /* Barra de conversaciones: estructura única, sin desplazamientos de viewport. */
+      #chartOnline.admin-presence-feature{position:relative!important;left:auto!important;right:auto!important;transform:none!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;display:block!important;flex:0 0 auto!important;margin:0 0 10px!important;padding:6px 16px!important;overflow:hidden!important;background:#e9ecea!important;border:0!important;border-bottom:1px solid #d4dcd7!important;border-radius:0!important;box-shadow:none!important}
+      #chartOnline.admin-presence-feature .presence-copy{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+      #chartOnline.admin-presence-feature .presence-indicator{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:5px!important;min-width:0!important}
+      #chartOnline .presence-dot{width:6px!important;height:6px!important;border-radius:50%!important;background:#2b9a68!important;box-shadow:none!important}
+      #chartOnline .online-badge{color:#287a4b!important;font-size:10px!important;font-weight:400!important;white-space:nowrap!important;background:transparent!important}
+      #chartOnline.admin-presence-feature .presence-content{display:flex!important;flex:1 1 0%!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:auto!important;min-width:0!important;max-width:none!important;overflow:hidden!important;margin:0!important;padding:0!important}
+      #chartOnline .presence-content h4,#chartOnline .presence-hint,#chartOnline #onlineUsersList{display:none!important}
+      #chartOnline.admin-presence-feature .eb-inbox-button{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:30px!important;margin:0!important;padding:3px 5px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#21834d!important;font:400 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;letter-spacing:.3px!important;text-transform:uppercase!important;white-space:nowrap!important;cursor:pointer!important}
+      #chartOnline .eb-inbox-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;height:auto!important;padding:0!important;border:0!important;background:transparent!important;color:#21834d!important;font-size:10px!important}
+      #chartOnline .eb-inbox-count:empty{display:none!important}
+      #chartOnline.admin-presence-feature .eb-inbox-list{display:flex!important;flex:1 1 0%!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important}
+      #chartOnline.admin-presence-feature .eb-inbox-list[hidden]{display:none!important}
+      #chartOnline.admin-presence-feature .eb-inbox-conversation{display:flex!important;flex:0 0 220px!important;align-items:center!important;gap:8px!important;width:220px!important;min-width:220px!important;max-width:220px!important;min-height:34px!important;padding:4px 12px!important;margin:0!important;border:0!important;border-left:1px solid #d2d9d3!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;text-align:left!important;cursor:pointer!important}
+      #chartOnline .eb-inbox-conversation-main{display:flex!important;flex:1 1 0%!important;min-width:0!important;flex-direction:column!important;gap:2px!important}
+      #chartOnline .eb-inbox-conversation strong,#chartOnline .eb-inbox-conversation small{display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-weight:400!important}
+      #chartOnline .eb-inbox-conversation strong{color:#287a9d!important;font-size:12px!important}
+      #chartOnline .eb-inbox-conversation small{color:#58675e!important;font-size:10px!important}
+      #chartOnline.admin-presence-feature .eb-inbox-conversation.has-unread{background:rgba(242,196,0,.08)!important;border-bottom:1px solid #d6ad19!important;animation:none!important}
+      #chartOnline .eb-inbox-unread{background:transparent!important;box-shadow:none!important;color:#896600!important;font-size:10px!important}
+      #chartOnline .eb-inbox-empty{font-size:11px!important;color:#58675e!important;white-space:nowrap!important}
+      @media(max-width:1023px){
+        #chartOnline.admin-presence-feature{padding:5px 9px!important;margin:0 0 7px!important}
+        #chartOnline.admin-presence-feature .presence-indicator{display:none!important}
+        #chartOnline.admin-presence-feature .presence-content{gap:8px!important}
+        #chartOnline.admin-presence-feature .eb-inbox-conversation{flex-basis:185px!important;width:185px!important;min-width:185px!important;max-width:185px!important;padding:4px 8px!important}
       }
-      /* Última capa de presentación para neutralizar estilos heredados del panel. */
-      #chartOnline.admin-presence-feature{position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:100vw!important;max-width:none!important;margin:0 0 10px!important;background:rgba(248,252,248,.97)!important;color:#174d35!important;border:0!important;border-bottom:1px solid rgba(23,77,53,.13)!important;border-radius:0!important;box-shadow:0 4px 15px rgba(23,77,53,.07)!important;box-sizing:border-box!important}
-      #chartOnline.admin-presence-feature .presence-copy,#chartOnline.admin-presence-feature .presence-content{background:transparent!important}
-      #chartOnline.admin-presence-feature .eb-inbox-button{background:#f2c400!important;color:#174d35!important}
-      #chartOnline.admin-presence-feature .eb-inbox-conversation{background:rgba(255,255,255,.97)!important;color:#174d35!important}
-      #chartOnline.admin-presence-feature .eb-inbox-conversation.has-unread{background:#fff9dc!important}
-      @media(max-width:1023px){#chartOnline.admin-presence-feature{width:100vw!important;max-width:none!important;left:50%!important;margin:0 0 7px!important;padding:7px 9px!important}#chartOnline.admin-presence-feature .presence-copy{display:flex!important;flex-direction:row!important;align-items:center!important;width:100%!important}#chartOnline.admin-presence-feature .presence-content{display:flex!important;align-items:center!important;min-width:0!important;flex:1 1 auto!important}#chartOnline.admin-presence-feature .eb-inbox-list{display:flex!important;min-width:0!important;flex:1 1 auto!important}}
-
-      #chartOnline .eb-inbox-list[hidden]{display:none!important}
-      #chartOnline .eb-inbox-conversation{display:flex;flex:0 0 245px;min-width:0;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(23,77,53,.14);border-radius:12px;background:rgba(255,255,255,.9);color:#174d35;text-align:left;cursor:pointer;transition:background .18s,border-color .18s}
-      #chartOnline .eb-inbox-conversation:hover{background:#fff9d9;border-color:#f2c400}
-      #chartOnline .eb-inbox-conversation-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
-      #chartOnline .eb-inbox-conversation strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
-      #chartOnline .eb-inbox-conversation small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#64796b;font-size:10px}
-      #chartOnline .eb-inbox-unread{display:inline-flex;flex:0 0 auto;min-width:21px;height:21px;align-items:center;justify-content:center;padding:0 5px;border-radius:999px;background:#f2c400;color:#174d35;font-size:10px;font-weight:850}
-      #chartOnline .eb-inbox-empty{padding:9px 4px;color:#587463;font-size:12px}
-
-      #chartOnline .presence-copy{min-width:0;flex:1}
-      #chartOnline .presence-copy>div{min-width:0}
-      #onlineUsersList{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-      .eb-online-user{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:6px 10px;border:1px solid #dce6ed;border-radius:999px;background:rgba(255,255,255,.82);color:#34495e;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
-      .eb-online-user:hover{background:#fff8e9;border-color:#d4a043;transform:translateY(-1px)}
-      .eb-online-user:focus-visible,.eb-inbox-button:focus-visible,.eb-chat-close:focus-visible,.eb-chat-send:focus-visible{outline:3px solid rgba(52,152,219,.35);outline-offset:2px}
-      .eb-online-user:disabled{cursor:default;opacity:.65;transform:none}
-      .eb-online-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#2b9a68}
-      .eb-online-self{background:#f3f6f8}
-      .eb-inbox-button{margin-top:10px;padding:6px 11px;border:1px solid #d4a043;border-radius:999px;background:#fff;color:#34495e;font-size:12px;font-weight:700;cursor:pointer}\n      .eb-messages-guide{display:inline-flex;align-items:center;gap:5px;margin:10px 0 0 7px;padding:6px 10px;border:1px solid #dce6ed;border-radius:999px;background:rgba(255,255,255,.72);color:#527083;font-size:11px;font-weight:600;text-decoration:none;transition:background .18s,border-color .18s}\n      .eb-messages-guide:hover{background:#edf5f8;border-color:#9bb9c8;color:#2c5368}\n      .eb-messages-guide:focus-visible{outline:3px solid rgba(52,152,219,.35);outline-offset:2px}
-
-      /* Lenguaje visual alineado con los encabezados de las tablas del administrador. */
-      #chartOnline.admin-presence-feature{
-        background:#e9e9e9!important;border:0!important;border-bottom:1px solid #d8ded9!important;
-        border-radius:0!important;box-shadow:none!important;color:#1e4620!important;
-      }
-      #chartOnline .presence-content{gap:12px!important}
-      #chartOnline .eb-inbox-button{
-        border:0!important;border-radius:0!important;background:transparent!important;
-        color:#2b7a2b!important;font-size:11px!important;font-weight:500!important;
-        letter-spacing:.45px!important;text-transform:uppercase!important;
-        box-shadow:none!important;
-      }
-      #chartOnline .eb-inbox-list{gap:0!important}
-      #chartOnline .eb-inbox-conversation{
-        border:0!important;border-right:1px solid #d2d9d3!important;border-radius:0!important;
-        background:transparent!important;box-shadow:none!important;padding:5px 13px!important;
-      }
-      #chartOnline .eb-inbox-conversation:hover{background:rgba(255,255,255,.48)!important}
-      #chartOnline .eb-inbox-conversation strong{
-        color:#287a9d!important;font-size:11px!important;font-weight:500!important;letter-spacing:.1px!important;
-      }
-      #chartOnline .eb-inbox-conversation small{color:#68766d!important;font-weight:400!important}
-      #chartOnline .eb-inbox-conversation.has-unread{
-        background:rgba(242,196,0,.12)!important;border-bottom:2px solid #e0ad00!important;
-      }
-      #chartOnline .eb-inbox-unread{
-        min-width:17px!important;height:17px!important;border-radius:50%!important;
-        background:#f2c400!important;color:#1e4620!important;font-size:9px!important;font-weight:600!important;
-      }
-      #chartOnline .eb-inbox-empty{color:#6c786f!important;font-size:11px!important;font-weight:400!important}
-      @media(max-width:700px){
-        #chartOnline.admin-presence-feature{
-          background:#e9e9e9!important;border-bottom:1px solid #d8ded9!important;
-          padding:6px 10px!important;margin-bottom:7px!important;
-        }
-        #chartOnline .presence-content{
-          grid-template-columns:70px minmax(0,1fr)!important;gap:8px!important;
-        }
-        #chartOnline .eb-inbox-button{
-          width:70px!important;min-width:70px!important;max-width:70px!important;
-          min-height:30px!important;padding:0 4px!important;font-size:10px!important;
-          letter-spacing:.35px!important;
-        }
-        #chartOnline .eb-inbox-list{gap:0!important;padding:0 0 2px!important}
-        #chartOnline .eb-inbox-conversation{
-          flex:0 0 190px!important;width:190px!important;min-width:190px!important;max-width:190px!important;
-          min-height:34px!important;padding:3px 10px!important;
-        }
-        #chartOnline .eb-inbox-conversation strong{font-size:10px!important}
-        #chartOnline .eb-inbox-conversation small{font-size:9px!important}
-      }
-
-
-/* Presentación final de la barra: discreta, legible y consistente en todos los tamaños. */
-#chartOnline #onlineUsersList{display:none!important;max-width:0!important;width:0!important;flex:0 0 0!important;overflow:hidden!important}
-
-/* Distribución determinista: indicador a la izquierda, bandeja ocupando todo el espacio restante. */
-#chartOnline.admin-presence-feature{display:block!important;width:100vw!important;max-width:100vw!important;left:50%!important;transform:translateX(-50%)!important;overflow:hidden!important}
-#chartOnline .presence-copy{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;align-items:center!important;column-gap:18px!important;width:100%!important;min-width:0!important;margin:0!important}
-#chartOnline .presence-indicator{grid-column:1!important;grid-row:1!important;min-width:max-content!important}
-#chartOnline .presence-content{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;width:100%!important;min-width:0!important;max-width:none!important;overflow:hidden!important;margin:0!important;padding:0!important}
-#chartOnline .presence-content h4,#chartOnline .presence-content .presence-hint,#chartOnline #onlineUsersList{display:none!important}
-#chartOnline .eb-inbox-button{flex:0 0 auto!important;width:auto!important;min-width:max-content!important;margin:0!important;padding:4px 0!important}
-#chartOnline .eb-inbox-list{display:flex!important;flex:1 1 0%!important;width:0!important;min-width:0!important;max-width:none!important;overflow-x:auto!important;overflow-y:hidden!important}
-#chartOnline .eb-inbox-conversation{flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important}
-@media(max-width:1023px){
- #chartOnline .presence-copy{display:block!important;width:100%!important}
- #chartOnline .presence-indicator{display:none!important}
- #chartOnline .presence-content{display:flex!important;width:100%!important;gap:10px!important}
- #chartOnline .eb-inbox-list{flex:1 1 0%!important;width:0!important;min-width:0!important}
- #chartOnline .eb-inbox-conversation{flex-basis:190px!important;width:190px!important;min-width:190px!important;max-width:190px!important}
-}
-
-
-#chartOnline.admin-presence-feature{display:flex!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important;flex-direction:row!important;align-items:center!important;gap:0!important;width:100vw!important;max-width:100vw!important;min-height:42px!important;margin:0 0 10px!important;padding:5px clamp(12px,2vw,26px)!important;box-sizing:border-box!important;overflow:hidden!important;border:0!important;border-bottom:1px solid #d6ded8!important;border-radius:0!important;background:#e9ecea!important;box-shadow:none!important;color:#245c3d!important}
-#chartOnline .presence-copy{display:flex!important;flex-direction:row!important;align-items:center!important;flex:1 1 auto!important;gap:12px!important;width:100%!important;min-width:0!important}
-#chartOnline .presence-indicator{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:6px!important;min-height:28px!important}
-#chartOnline .presence-dot{width:6px!important;height:6px!important;background:#2b9a68!important;box-shadow:none!important}
-#chartOnline .online-badge{color:#287a4b!important;font-size:10px!important;font-weight:400!important;letter-spacing:.2px!important;white-space:nowrap!important}
-#chartOnline .presence-content{display:flex!important;flex:1 1 auto!important;align-items:center!important;gap:12px!important;width:auto!important;min-width:0!important;overflow:hidden!important}
-#chartOnline .eb-inbox-button{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;gap:6px!important;min-height:28px!important;margin:0!important;padding:3px 5px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#21834d!important;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace!important;font-size:11px!important;font-weight:400!important;letter-spacing:.35px!important;text-transform:uppercase!important;white-space:nowrap!important}
-#chartOnline .eb-inbox-button:hover,#chartOnline .eb-inbox-button:focus-visible{background:rgba(43,154,104,.08)!important;color:#17683b!important;outline-offset:2px}
-#chartOnline .eb-inbox-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:15px!important;height:15px!important;padding:0 4px!important;border:1px solid rgba(33,131,77,.25)!important;border-radius:9px!important;background:transparent!important;color:#21834d!important;font-size:9px!important;font-weight:500!important}
-#chartOnline .eb-inbox-list{display:flex!important;flex:1 1 auto!important;align-items:center!important;gap:0!important;width:auto!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
-#chartOnline .eb-inbox-list::-webkit-scrollbar{display:none!important}
-#chartOnline .eb-inbox-list[hidden]{display:none!important}
-#chartOnline .eb-inbox-conversation{display:flex!important;flex:0 1 225px!important;width:225px!important;min-width:150px!important;max-width:260px!important;min-height:31px!important;align-items:center!important;gap:8px!important;padding:4px 12px!important;border:0!important;border-right:1px solid #d2d9d3!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#245c3d!important;text-align:left!important;transform:none!important;transition:background .15s ease!important}
-#chartOnline .eb-inbox-conversation:hover{background:rgba(255,255,255,.55)!important}
-#chartOnline .eb-inbox-conversation strong{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#287a9d!important;font-size:11px!important;font-weight:500!important}
-#chartOnline .eb-inbox-conversation small{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#68766d!important;font-size:9px!important;font-weight:400!important}
-#chartOnline .eb-inbox-conversation.has-unread{background:rgba(242,196,0,.10)!important;border-bottom:1px solid #d6ad19!important;animation:none!important}
-#chartOnline .eb-inbox-conversation.has-unread .eb-inbox-unread{background:transparent!important;color:#a47b00!important;box-shadow:none!important}
-#chartOnline .eb-inbox-empty{padding:4px 8px!important;color:#758078!important;font-size:10px!important}
-@media(max-width:1023px){#chartOnline.admin-presence-feature{margin-bottom:7px!important;padding:5px 10px!important}#chartOnline .presence-copy{gap:8px!important}#chartOnline .presence-indicator{display:none!important}#chartOnline .presence-content{gap:8px!important}#chartOnline .eb-inbox-button{font-size:10px!important;letter-spacing:.2px!important}#chartOnline .eb-inbox-conversation{flex:0 0 190px!important;width:190px!important;min-width:190px!important;max-width:190px!important}}
-@media(prefers-reduced-motion:reduce){#chartOnline .eb-inbox-conversation{transition:none!important}}
-
       .eb-chat-overlay[hidden]{display:none!important}
       .eb-chat-overlay{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(25,39,52,.56);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
       .eb-chat-modal{position:relative;display:flex;flex-direction:column;width:min(570px,100%);height:min(700px,88vh);overflow:hidden;border:0;border-radius:22px;background:#f4f7f9;box-shadow:0 28px 90px rgba(22,39,54,.32),0 5px 18px rgba(22,39,54,.10);color:#2c3e50;isolation:isolate}
@@ -443,7 +284,7 @@
   async function mostrarBandeja() {
     const lista = document.querySelector('#chartOnline .eb-inbox-list');
     if (!lista) return;
-    lista.innerHTML = '<span class="eb-inbox-empty">Cargando conversaciones…</span>';
+    if (!lista.children.length) lista.innerHTML = '<span class="eb-inbox-empty">Cargando conversaciones…</span>';
     const { data, error } = await client.rpc('obtener_conversaciones_privadas');
     if (error) {
       lista.innerHTML = '<span class="eb-inbox-empty">No fue posible cargar tus conversaciones.</span>';
