@@ -411,6 +411,19 @@
         lista.append(button);
       });
     }
+    // Duplica visualmente la secuencia para que la marquesina avance sin saltos.
+    const originales = [...lista.children].filter(node => node.classList.contains('eb-online-user'));
+    originales.forEach(original => {
+      const clon = original.cloneNode(true);
+      clon.dataset.tickerClone = '1';
+      clon.tabIndex = -1;
+      clon.setAttribute('aria-hidden', 'true');
+      clon.addEventListener('click', () => abrirConversacion({
+        id: clon.dataset.userId,
+        nombre: clon.querySelector('span:last-child')?.textContent || 'Vecino'
+      }));
+      lista.append(clon);
+    });
   }
 
   function instalarBotonBandeja() {
