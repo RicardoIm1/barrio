@@ -202,8 +202,8 @@
     <div id="toast" class="toast-notification"></div>
 
     <script src="/js/api.js?v=20261221-media1"></script>
-<script src="/js/ui.js?v=20261110-1"></script>
-    <script src="/js/auth.js?v=20261106-2"></script>
+<script src="/js/ui.js?v=20261221-header-central1"></script>
+    <script src="/js/auth.js?v=20261221-header-central1"></script>
     <script src="/js/share.js?v=20261110-2"></script>
     <script src="/js/push.js?v=20261109-2"></script>
     <!-- La portada usa el renderizador inline; cargar js/app.js aquí duplicaba la carga y podía sobrescribir las estadísticas. -->
@@ -1281,7 +1281,7 @@
         setupInfiniteScroll();
         cargarAvisos();
 
-        fetch("/common/header.html?v=20261105-3")
+        fetch("/common/header.html?v=20261221-header-central1")
           .then((res) => (res.ok ? res.text() : Promise.reject()))
           .then((html) => {
             const headerContainer = document.getElementById("header-container");
@@ -1290,55 +1290,8 @@
             // La atmósfera horaria se administra desde un único módulo compartido.
             window.inicializarAtmosferaHeader?.(headerContainer);
 
-            // El header se inserta con innerHTML: sus scripts internos no se ejecutan.
-            // Por eso inicializamos aquí el menú móvil y el buscador de la portada.
-            const menuToggle = headerContainer.querySelector("#header-menu-toggle");
-            const menuAcciones = headerContainer.querySelector("#header-acciones");
-            if (menuToggle && menuAcciones && !menuToggle.dataset.menuInit) {
-              menuToggle.dataset.menuInit = "1";
-
-              // El panel inicia inert desde common/header.html. Hay que liberar
-              // esa propiedad al abrirlo; de lo contrario se ve, pero no recibe clics.
-              const cerrarMenu = (devolverFoco = false) => {
-                menuAcciones.classList.remove("menu-open");
-                menuAcciones.setAttribute("aria-hidden", "true");
-                menuAcciones.inert = true;
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.setAttribute("aria-label", "Abrir menú");
-                if (devolverFoco) menuToggle.focus({ preventScroll: true });
-              };
-
-              const abrirMenu = () => {
-                menuAcciones.inert = false;
-                menuAcciones.setAttribute("aria-hidden", "false");
-                menuAcciones.classList.add("menu-open");
-                menuToggle.setAttribute("aria-expanded", "true");
-                menuToggle.setAttribute("aria-label", "Cerrar menú");
-              };
-
-              menuToggle.addEventListener("click", (event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                if (menuToggle.getAttribute("aria-expanded") === "true") cerrarMenu();
-                else abrirMenu();
-              });
-
-              menuAcciones.addEventListener("click", (event) => {
-                if (event.target.closest("a")) cerrarMenu();
-              });
-
-              document.addEventListener("keydown", (event) => {
-                if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") cerrarMenu(true);
-              });
-
-              document.addEventListener("pointerdown", (event) => {
-                if (!menuAcciones.contains(event.target) && !menuToggle.contains(event.target)) cerrarMenu();
-              });
-
-              window.addEventListener("resize", () => {
-                if (window.innerWidth > 768) cerrarMenu();
-              });
-            }
+            // El menú compartido se inicializa exclusivamente desde auth.js.
+            window.inicializarHeaderAuth?.();
             const buscador = headerContainer.querySelector(
               "#buscador-input-header",
             );
