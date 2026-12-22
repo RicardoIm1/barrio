@@ -1,7 +1,7 @@
 <footer class="footer footer-publico">
+    <img class="footer-logo-fondo" src="https://elbarrio.me/icons/logo-elbarrio.png" alt="El Barrio">
     <div class="contenedor footer-contenido">
         <div class="footer-columna">
-            <img class="footer-logo" src="https://elbarrio.me/icons/logo-elbarrio.png" alt="El Barrio">
             <h4>Sobre Nosotros</h4>
             <p><strong>El Barrio</strong> es la red social y herramienta de organización donde los vecinos de Puerto Vallarta publican avisos, ofrecen servicios y mejoran su comunidad. Es gratis, local y de confianza.</p>
             <p class="footer-ubicacion">Una herramienta diseñada para El Pitillal, Las Juntas, Fluvial Vallarta, Zona Romántica, Conchas Chinas y todas las colonias de Puerto Vallarta.</p>
@@ -15,33 +15,33 @@
         <div class="footer-columna">
             <h4>Plataforma</h4>
             <ul class="footer-links">
-                <li><a href="/index.html">Inicio</a></li>
-                <li><a href="/como-funciona.html">Cómo funciona</a></li>
-                <li><a href="/faqs.html">Preguntas frecuentes</a></li>
-                <li><a href="/registro.html"><strong>Crear una cuenta</strong></a></li>
-                <li><a href="/faqs.html">Anunciarse en El Barrio</a></li>
+                <li><a href="/index.html">🏠 Inicio</a></li>
+                <li><a href="/como-funciona.html">🧭 Cómo funciona</a></li>
+                <li><a href="/faqs.html">❓ Preguntas frecuentes</a></li>
+                <li><a href="/registro.html">👤 <strong>Crear una cuenta</strong></a></li>
+                <li><a href="/faqs.html">📣 Anunciarse en El Barrio</a></li>
             </ul>
         </div>
         <div class="footer-columna">
             <h4>Comunidad</h4>
             <ul class="footer-links">
-                <li><a href="/confianza.html">Centro de confianza</a></li>
-                <li><a href="/newsletter-admin.html">Boletín vecinal</a></li>
-                <li><a href="/promocionar.html">Promocionar un aviso</a></li>
-                <li><a href="/promociones-admin.html">Promociones</a></li>
-                <li><a href="/admin.html">Administración</a></li>
+                <li><a href="/confianza.html">🛡️ Centro de confianza</a></li>
+                <li><a href="/newsletter-admin.html">📰 Boletín vecinal</a></li>
+                <li><a href="/promocionar.html">⭐ Promocionar un aviso</a></li>
+                <li><a href="/promociones-admin.html">🎯 Promociones</a></li>
+                <li><a href="/admin.html">⚙️ Administración</a></li>
             </ul>
         </div>
         <div class="footer-columna">
             <h4>Categorías</h4>
             <ul class="footer-links">
-                <li><a href="#" onclick="aplicarCategoria('urgente'); return false;">Urgentes</a></li>
-                <li><a href="#" onclick="aplicarCategoria('escuelas'); return false;">Escuelas</a></li>
-                <li><a href="#" onclick="aplicarCategoria('servicios'); return false;">Servicios</a></li>
-                <li><a href="#" onclick="aplicarCategoria('comercios'); return false;">Comercios</a></li>
-                <li><a href="#" onclick="aplicarCategoria('eventos'); return false;">Eventos</a></li>
-                <li><a href="#" onclick="aplicarCategoria('gobierno'); return false;">Gobierno</a></li>
-                <li><a href="#" onclick="aplicarCategoria('varios'); return false;">Varios</a></li>
+                <li><a href="#" onclick="aplicarCategoria('urgente'); return false;"'>🚨 Urgentes</a></li>
+                <li><a href="#" onclick="aplicarCategoria('escuelas'); return false;"'>🎓 Escuelas</a></li>
+                <li><a href="#" onclick="aplicarCategoria('servicios'); return false;"'>🛠️ Servicios</a></li>
+                <li><a href="#" onclick="aplicarCategoria('comercios'); return false;"'>🛍️ Comercios</a></li>
+                <li><a href="#" onclick="aplicarCategoria('eventos'); return false;"'>📅 Eventos</a></li>
+                <li><a href="#" onclick="aplicarCategoria('gobierno'); return false;"'>🏛️ Gobierno</a></li>
+                <li><a href="#" onclick="aplicarCategoria('varios'); return false;"'>📌 Varios</a></li>
             </ul>
             <p class="footer-guia-wrap"><a href="#" onclick="abrirModalCategorias(); return false;" class="btn-guia-categorias">¿Qué va en cada categoría?</a></p>
         </div>
@@ -50,10 +50,10 @@
         <div class="contenedor footer-copyright-flex">
             <p id="copyright-year">&copy; 2026 - El Barrio. Todos los derechos reservados.</p>
             <div class="legal-links">
-                <a href="/terminos.html">Términos</a>
-                <a href="/cookies.html">Cookies</a>
-                <a href="/privacidad.html">Privacidad</a>
-                <a href="/legal.html">Aviso legal</a>
+                <a href="/terminos.html">📄 Términos</a>
+                <a href="/cookies.html">🍪 Cookies</a>
+                <a href="/privacidad.html">🔒 Privacidad</a>
+                <a href="/legal.html">⚖️ Aviso legal</a>
             </div>
         </div>
     </div>
@@ -86,18 +86,22 @@
   .modal-categorias .categoria-info small { display:block; color:#a33; margin-top:.45rem; }
   @keyframes modalFadeIn { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
 
-    /* Logotipo visible, sin tratamiento de marca de agua */
-    .footer-publico .footer-logo {
-        display: block;
-        width: 112px;
+    /* Logotipo en el espacio previsto originalmente para la marca de agua */
+    .footer-publico .footer-logo-fondo {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+        width: clamp(230px, 34vw, 430px);
+        max-height: 90%;
         height: auto;
-        max-height: 76px;
         object-fit: contain;
-        object-position: left center;
-        margin: 0 0 18px;
+        right: 3%;
+        top: 2%;
         opacity: 1;
         filter: none;
     }
+    .footer-publico .footer-contenido,
+    .footer-publico .footer-copyright { position: relative; z-index: 1; }
 
     /* Botón de la guía: contraste alto sobre el fondo azul */
     .footer-publico .btn-guia-categorias {
