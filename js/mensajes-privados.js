@@ -66,6 +66,17 @@
     const style = document.createElement('style');
     style.id = 'eb-mensajes-styles';
     style.textContent = `
+
+      #chartOnline .eb-inbox-list{display:flex;align-items:stretch;gap:9px;width:100%;min-width:0;margin:10px 0 2px;padding:3px 1px 7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+      #chartOnline .eb-inbox-list[hidden]{display:none!important}
+      #chartOnline .eb-inbox-conversation{display:flex;flex:0 0 245px;min-width:0;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(23,77,53,.14);border-radius:12px;background:rgba(255,255,255,.9);color:#174d35;text-align:left;cursor:pointer;transition:background .18s,border-color .18s}
+      #chartOnline .eb-inbox-conversation:hover{background:#fff9d9;border-color:#f2c400}
+      #chartOnline .eb-inbox-conversation-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+      #chartOnline .eb-inbox-conversation strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+      #chartOnline .eb-inbox-conversation small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#64796b;font-size:10px}
+      #chartOnline .eb-inbox-unread{display:inline-flex;flex:0 0 auto;min-width:21px;height:21px;align-items:center;justify-content:center;padding:0 5px;border-radius:999px;background:#f2c400;color:#174d35;font-size:10px;font-weight:850}
+      #chartOnline .eb-inbox-empty{padding:9px 4px;color:#587463;font-size:12px}
+
       #chartOnline .presence-copy{min-width:0;flex:1}
       #chartOnline .presence-copy>div{min-width:0}
       #onlineUsersList{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
@@ -264,37 +275,40 @@
   }
 
   async function mostrarBandeja() {
-    peerActual = null;
-    const body = modal.querySelector('.eb-chat-body');
-    const compose = modal.querySelector('.eb-chat-compose');
-    modal.querySelector('.eb-chat-title').textContent = 'Mis mensajes';
-    modal.querySelector('.eb-chat-subtitle').textContent = 'Conversaciones privadas';
-    compose.hidden = true;
-    mostrarListaVacia('Cargando conversaciones…');
+    const lista = document.querySelector('#chartOnline .eb-inbox-list');
+    if (!lista) return;
+    lista.innerHTML = '<span class="eb-inbox-empty">Cargando conversaciones…</span>';
     const { data, error } = await client.rpc('obtener_conversaciones_privadas');
-    if (error) { mostrarListaVacia('No fue posible cargar tus conversaciones.'); console.warn('Bandeja privada:', error); return; }
-    body.innerHTML = '';
-    if (!data?.length) { mostrarListaVacia('Todavía no tienes conversaciones. Selecciona a alguien conectado para iniciar una.'); return; }
+    if (error) {
+      lista.innerHTML = '<span class="eb-inbox-empty">No fue posible cargar tus conversaciones.</span>';
+      console.warn('Bandeja privada:', error);
+      return;
+    }
+    lista.innerHTML = '';
+    if (!data?.length) {
+      lista.innerHTML = '<span class="eb-inbox-empty">Todavía no tienes conversaciones. Puedes iniciar una desde la lista de usuarios conectados.</span>';
+      return;
+    }
     data.forEach(item => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'eb-chat-contact';
+      button.className = 'eb-inbox-conversation';
       const main = document.createElement('span');
-      main.className = 'eb-chat-contact-main';
+      main.className = 'eb-inbox-conversation-main';
       const name = document.createElement('strong');
       name.textContent = item.nombre || 'Vecino';
       const preview = document.createElement('small');
-      preview.textContent = (item.ultimo_mensaje || '').slice(0, 100) + ' · ' + fecha(item.ultima_fecha);
+      preview.textContent = (item.ultimo_mensaje || 'Sin mensajes').slice(0, 100) + ' · ' + fecha(item.ultima_fecha);
       main.append(name, preview);
       button.append(main);
       if (Number(item.mensajes_no_leidos) > 0) {
         const unread = document.createElement('span');
-        unread.className = 'eb-chat-unread';
+        unread.className = 'eb-inbox-unread';
         unread.textContent = String(item.mensajes_no_leidos);
         button.append(unread);
       }
       button.addEventListener('click', () => abrirConversacion({ id: item.usuario_id, nombre: item.nombre }));
-      body.append(button);
+      lista.append(button);
     });
   }
 
@@ -433,12 +447,23 @@
     button.type = 'button';
     button.className = 'eb-inbox-button';
     button.append(document.createTextNode('Mis mensajes'));
-    const count=document.createElement('span');count.className='eb-inbox-count';count.setAttribute('aria-live','polite');button.append(count);
+    const count=document.createElement('span');
+    count.className='eb-inbox-count';
+    count.setAttribute('aria-live','polite');
+    button.append(count);
+    const lista=document.createElement('div');
+    lista.className='eb-inbox-list';
+    lista.hidden=true;
+    lista.setAttribute('aria-label','Conversaciones privadas');
+    button.setAttribute('aria-expanded','false');
     button.addEventListener('click', async () => {
-      abrirModal();
-      await mostrarBandeja();
+      const abrir=lista.hidden;
+      lista.hidden=!abrir;
+      button.setAttribute('aria-expanded',String(abrir));
+      if(abrir) await mostrarBandeja();
     });
     panel.querySelector('.presence-copy > div')?.append(button);
+    panel.append(lista);
     actualizarContadorNoLeidos();
   }
 
@@ -454,9 +479,9 @@
           client.rpc('marcar_mensajes_leidos', { p_remitente_id: peerActual.id })
             .then(() => actualizarContadorNoLeidos());
         }
-      } else if (modal && !modal.hidden && !peerActual) {
-        mostrarBandeja();
       }
+      const listaBandeja=document.querySelector('#chartOnline .eb-inbox-list');
+      if(listaBandeja && !listaBandeja.hidden) mostrarBandeja();
       if (message.destinatario_id === usuario.id) actualizarContadorNoLeidos();
     };
     canal
