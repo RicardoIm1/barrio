@@ -1,5 +1,4 @@
 <footer class="footer footer-publico">
-    <img class="footer-logo-fondo" src="https://elbarrio.me/icons/logo-elbarrio.png" alt="El Barrio">
     <div class="contenedor footer-contenido">
         <div class="footer-columna">
             <h4>Sobre Nosotros</h4>
@@ -15,45 +14,46 @@
         <div class="footer-columna">
             <h4>Plataforma</h4>
             <ul class="footer-links">
-                <li><a href="/index.html">🏠 Inicio</a></li>
-                <li><a href="/como-funciona.html">🧭 Cómo funciona</a></li>
-                <li><a href="/faqs.html">❓ Preguntas frecuentes</a></li>
-                <li><a href="/registro.html">👤 <strong>Crear una cuenta</strong></a></li>
-                <li><a href="/faqs.html">📣 Anunciarse en El Barrio</a></li>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/como-funciona.html">Cómo funciona</a></li>
+                <li><a href="/faqs.html">Preguntas frecuentes</a></li>
+                <li><a href="/registro.html"><strong>Crear una cuenta</strong></a></li>
+                <li><a href="/faqs.html">Anunciarse en El Barrio</a></li>
             </ul>
         </div>
         <div class="footer-columna">
             <h4>Comunidad</h4>
             <ul class="footer-links">
-                <li><a href="/confianza.html">🛡️ Centro de confianza</a></li>
-                <li><a href="/newsletter-admin.html">📰 Boletín vecinal</a></li>
-                <li><a href="/promocionar.html">⭐ Promocionar un aviso</a></li>
-                <li><a href="/promociones-admin.html">🎯 Promociones</a></li>
-                <li><a href="/admin.html">⚙️ Administración</a></li>
+                <li><a href="/confianza.html">Centro de confianza</a></li>
+                <li><a href="/newsletter-admin.html">Boletín vecinal</a></li>
+                <li><a href="/promocionar.html">Promocionar un aviso</a></li>
+                <li><a href="/promociones-admin.html">Promociones</a></li>
+                <li><a href="/admin.html">Administración</a></li>
             </ul>
         </div>
         <div class="footer-columna">
             <h4>Categorías</h4>
             <ul class="footer-links">
-                <li><a href="#" onclick="aplicarCategoria('urgente'); return false;">🚨 Urgentes</a></li>
-                <li><a href="#" onclick="aplicarCategoria('escuelas'); return false;">🎓 Escuelas</a></li>
-                <li><a href="#" onclick="aplicarCategoria('servicios'); return false;">🛠️ Servicios</a></li>
-                <li><a href="#" onclick="aplicarCategoria('comercios'); return false;">🛍️ Comercios</a></li>
-                <li><a href="#" onclick="aplicarCategoria('eventos'); return false;">📅 Eventos</a></li>
-                <li><a href="#" onclick="aplicarCategoria('gobierno'); return false;">🏛️ Gobierno</a></li>
-                <li><a href="#" onclick="aplicarCategoria('varios'); return false;">📌 Varios</a></li>
+                <li><a href="#" onclick="aplicarCategoria('urgente'); return false;">Urgentes</a></li>
+                <li><a href="#" onclick="aplicarCategoria('escuelas'); return false;">Escuelas</a></li>
+                <li><a href="#" onclick="aplicarCategoria('servicios'); return false;">Servicios</a></li>
+                <li><a href="#" onclick="aplicarCategoria('comercios'); return false;">Comercios</a></li>
+                <li><a href="#" onclick="aplicarCategoria('eventos'); return false;">Eventos</a></li>
+                <li><a href="#" onclick="aplicarCategoria('gobierno'); return false;">Gobierno</a></li>
+                <li><a href="#" onclick="aplicarCategoria('varios'); return false;">Varios</a></li>
             </ul>
             <p class="footer-guia-wrap"><a href="#" onclick="abrirModalCategorias(); return false;" class="btn-guia-categorias">¿Qué va en cada categoría?</a></p>
         </div>
     </div>
+    <img class="footer-logo-fondo" src="https://elbarrio.me/icons/logo-elbarrio.png" alt="El Barrio">
     <div class="footer-copyright">
         <div class="contenedor footer-copyright-flex">
             <p id="copyright-year">&copy; 2026 - El Barrio. Todos los derechos reservados.</p>
             <div class="legal-links">
-                <a href="/terminos.html">📄 Términos</a>
-                <a href="/cookies.html">🍪 Cookies</a>
-                <a href="/privacidad.html">🔒 Privacidad</a>
-                <a href="/legal.html">⚖️ Aviso legal</a>
+                <a href="/terminos.html">Términos</a>
+                <a href="/cookies.html">Cookies</a>
+                <a href="/privacidad.html">Privacidad</a>
+                <a href="/legal.html">Aviso legal</a>
             </div>
         </div>
     </div>
@@ -63,7 +63,7 @@
 <div id="modalCategorias" class="modal-categorias" style="display:none;">
   <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="modal-categorias-titulo">
     <div class="modal-header">
-      <h3 id="modal-categorias-titulo">📋 Categorías de avisos</h3>
+      <h3 id="modal-categorias-titulo">Categorías de avisos</h3>
       <button class="modal-cerrar" type="button" onclick="cerrarModalCategorias()" aria-label="Cerrar">✕</button>
     </div>
     <div class="modal-body" id="modal-categorias-body"><p>Cargando categorías...</p></div>
@@ -86,22 +86,38 @@
   .modal-categorias .categoria-info small { display:block; color:#a33; margin-top:.45rem; }
   @keyframes modalFadeIn { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
 
-    /* Logotipo en el espacio previsto originalmente para la marca de agua */
+    /* Logotipo: anclado al extremo derecho, con espacio propio y sin invadir las columnas */
     .footer-publico .footer-logo-fondo {
         position: absolute;
-        z-index: 0;
-        pointer-events: none;
-        width: clamp(230px, 34vw, 430px);
-        max-height: 90%;
+        right: clamp(24px, 4vw, 64px);
+        bottom: 76px;
+        width: clamp(118px, 13vw, 168px);
+        max-height: 132px;
         height: auto;
         object-fit: contain;
-        right: 3%;
-        top: 2%;
+        object-position: center;
         opacity: 1;
         filter: none;
+        pointer-events: none;
     }
-    .footer-publico .footer-contenido,
+    .footer-publico .footer-contenido { padding-right: 180px; }
     .footer-publico .footer-copyright { position: relative; z-index: 1; }
+    @media (max-width: 992px) and (min-width: 577px) {
+        .footer-publico .footer-logo-fondo { width: 112px; max-height: 100px; right: 22px; bottom: 78px; }
+        .footer-publico .footer-contenido { padding-right: 130px; }
+    }
+    @media (max-width: 576px) {
+        .footer-publico .footer-logo-fondo {
+            position: relative;
+            display: block;
+            width: 82px;
+            max-height: 68px;
+            right: auto;
+            bottom: auto;
+            margin: 0 auto 20px;
+        }
+        .footer-publico .footer-contenido { padding-right: 0; }
+    }
 
     /* Botón de la guía: contraste alto sobre el fondo azul */
     .footer-publico .btn-guia-categorias {
