@@ -88,6 +88,18 @@
       #chartOnline.admin-presence-feature .eb-inbox-conversation.has-unread{background:rgba(242,196,0,.08)!important;border-bottom:1px solid #d6ad19!important;animation:none!important}
       #chartOnline .eb-inbox-unread{background:transparent!important;box-shadow:none!important;color:#896600!important;font-size:10px!important}
       #chartOnline .eb-inbox-empty{font-size:11px!important;color:#58675e!important;white-space:nowrap!important}
+      /* Escritorio: carril de conversaciones visible, independiente de la presencia. */
+      @media(min-width:1024px){
+        #chartOnline.admin-presence-feature{display:block!important;flex:0 0 auto!important;width:100%!important;max-width:none!important;left:auto!important;transform:none!important;margin:0 0 10px!important;padding:5px clamp(16px,2vw,30px)!important;box-sizing:border-box!important;overflow:hidden!important;background:#e9ecea!important}
+        #chartOnline.admin-presence-feature .presence-copy{display:flex!important;align-items:center!important;gap:16px!important;width:100%!important;min-width:0!important}
+        #chartOnline.admin-presence-feature .presence-indicator{flex:0 0 auto!important}
+        #chartOnline.admin-presence-feature .presence-content{display:flex!important;align-items:center!important;gap:12px!important;flex:1 1 0%!important;min-width:0!important;overflow:hidden!important}
+        #chartOnline.admin-presence-feature .eb-inbox-button{flex:0 0 auto!important;background:transparent!important;color:#16834a!important;font-size:12px!important;padding:6px 8px!important}
+        #chartOnline.admin-presence-feature .eb-inbox-list{display:flex!important;flex:1 1 0%!important;min-width:0!important;max-width:none!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important}
+        #chartOnline.admin-presence-feature .eb-inbox-list[hidden]{display:none!important}
+        #chartOnline.admin-presence-feature .eb-inbox-conversation{flex:0 0 240px!important;width:240px!important;min-width:240px!important;max-width:240px!important;min-height:38px!important;padding:5px 14px!important}
+        #chartOnline.admin-presence-feature .eb-inbox-empty{padding:5px 12px!important}
+      }
       @media(max-width:1023px){
         #chartOnline.admin-presence-feature{padding:5px 9px!important;margin:0 0 7px!important}
         #chartOnline.admin-presence-feature .presence-indicator{display:none!important}
