@@ -476,6 +476,7 @@
     panel.querySelector('.presence-content')?.append(button);
     panel.append(lista);
     mostrarBandeja();
+    actualizarContadorNoLeidos();
   }
 
   function instalarRealtime() {
