@@ -3804,6 +3804,13 @@
     padding-right:clamp(18px,2vw,34px)!important;
     box-sizing:border-box!important;
   }
+  /* La barra de presencia no debe crear una segunda columna implícita. */
+  html body .admin-workspace:has(#tab-perfil.activo) > #chartOnline {
+    grid-column:1 / -1!important;
+    grid-row:auto!important;
+    width:100vw!important;
+    max-width:none!important;
+  }
   html body .admin-workspace:has(#tab-perfil.activo) > main.contenedor {
     grid-column:1!important;
     width:100%!important;
