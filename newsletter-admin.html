@@ -1021,15 +1021,17 @@
           `${publicaciones.length} disponibles`;
       }
 
-      function tarjetaEmail(p, destacada = false) {
+      function tarjetaEmail(p, nivel = "normal") {
         const imagen = urlImagen(p.imagen_url);
-        const etiqueta = p.urgente ? "URGENTE" : p.destacado ? "DESTACADA" : "";
-        const colorEtiqueta = p.urgente ? "#e74c3c" : "#e67e22";
+        const destacada = nivel === "destacado";
+        const urgente = nivel === "urgente";
+        const etiqueta = urgente ? "URGENTE" : destacada ? "DESTACADA" : "";
+        const colorEtiqueta = urgente ? "#c44732" : "#b7791f";
         const titulo = escapar(p.titulo || "Publicación");
-        const anchoImagen = destacada ? "1040" : "340";
-        const tamTitulo = destacada ? "28px" : "18px";
-        const padding = destacada ? "26px" : "16px";
-        const extracto = resumen(p.contenido, destacada ? 560 : 230);
+        const anchoImagen = destacada ? "1040" : urgente ? "520" : "340";
+        const tamTitulo = destacada ? "28px" : urgente ? "22px" : "18px";
+        const padding = destacada ? "26px" : urgente ? "20px" : "16px";
+        const extracto = resumen(p.contenido, destacada ? 560 : urgente ? 360 : 230);
 
         return `
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
@@ -1066,37 +1068,41 @@
       function generarMosaicoEmail(posts) {
         if (!posts.length) return "";
 
+        // Prioridad visual: destacado (ancho completo), urgente (dos columnas),
+        // normal (tres columnas). Se conserva el orden dentro de cada grupo.
+        const destacados = posts.filter(p => p.destacado);
+        const urgentes = posts.filter(p => !p.destacado && p.urgente);
+        const normales = posts.filter(p => !p.destacado && !p.urgente);
         let html = "";
 
-        // Una publicación destacada ocupa todo el ancho del boletín.
-        if (posts.length > 1) {
+        destacados.forEach(p => {
           html += `
             <tr>
               <td colspan="3" width="100%" valign="top" style="width:100%;padding:0 6px 18px;">
-                ${tarjetaEmail(posts[0], true)}
+                ${tarjetaEmail(p, "destacado")}
               </td>
             </tr>`;
-        } else {
-          html += `
-            <tr>
-              <td colspan="3" width="100%" valign="top" style="width:100%;padding:0 6px 18px;">
-                ${tarjetaEmail(posts[0], true)}
-              </td>
-            </tr>`;
-          return html;
+        });
+
+        for (let i = 0; i < urgentes.length; i += 2) {
+          const celdas = urgentes.slice(i, i + 2).map(p => `
+            <td width="50%" valign="top" style="width:50%;padding:0 6px 16px;">
+              ${tarjetaEmail(p, "urgente")}
+            </td>`);
+          if (celdas.length === 1) {
+            celdas.push('<td width="50%" style="width:50%;padding:0 6px 16px;"></td>');
+          }
+          html += `<tr>${celdas.join("")}</tr>`;
         }
 
-        // El resto se distribuye en tres columnas amplias.
-        for (let i = 1; i < posts.length; i += 3) {
-          const celdas = posts.slice(i, i + 3).map(p => `
+        for (let i = 0; i < normales.length; i += 3) {
+          const celdas = normales.slice(i, i + 3).map(p => `
             <td width="33.333%" valign="top" style="width:33.333%;padding:0 6px 14px;">
-              ${tarjetaEmail(p, false)}
+              ${tarjetaEmail(p, "normal")}
             </td>`);
-
           while (celdas.length < 3) {
             celdas.push('<td width="33.333%" style="width:33.333%;padding:0 6px 14px;"></td>');
           }
-
           html += `<tr>${celdas.join("")}</tr>`;
         }
 
