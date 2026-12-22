@@ -1,1 +1,1462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
+  <title>Boletín Vecinal | El Barrio</title>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --secondary: #34495e;
+      --blue: #3498db;
+      --gold: #f5b042;
+      --orange: #e67e22;
+      --bg: #f3f6f9;
+      --border: #dce5ec;
+      --text: #263746;
+      --muted: #687b8c;
+      --white: #ffffff;
+      --green: #27834a;
+      --red: #c0392b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .topbar {
+      background: linear-gradient(
+        120deg,
+        var(--primary),
+        var(--secondary)
+      );
+      color: white;
+      padding: 20px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .topbar small {
+      display: block;
+      color: #d4e2ee;
+      margin-top: 5px;
+    }
+
+    .back-link {
+      color: white;
+      text-decoration: none;
+      border: 1px solid #ffffff55;
+      border-radius: 10px;
+      padding: 10px 15px;
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      background: #ffffff18;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 19px;
+      margin-bottom: 16px;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(320px, 420px)
+                             minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 5px 20px #2c3e500a;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #3498db18;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.5;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      transition: background .15s, transform .15s;
+    }
+
+    .btn:hover {
+      background: #edf3f8;
+    }
+
+    .btn:active {
+      transform: scale(.98);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #efaa31;
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .btn-dark:hover {
+      background: var(--secondary);
+    }
+
+    .counter {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 12px 0;
+    }
+
+    .post-list {
+      max-height: 460px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #ccd7e0 transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .post-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      background: white;
+    }
+
+    .post-item.selected {
+      background: #edf6fc;
+      border-color: #91bddc;
+    }
+
+    .post-item input {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+    }
+
+    .post-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #e8eef3;
+      flex-shrink: 0;
+    }
+
+    .post-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .post-title {
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .post-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .preview-panel {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-toolbar h2 {
+      margin: 0;
+    }
+
+    .preview-area {
+      padding: 22px 12px;
+      background: #e7edf3;
+      overflow-x: auto;
+    }
+
+    #email-preview {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .status {
+      font-size: 13px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      background: #e8f0f8;
+      color: #34556d;
+      line-height: 1.5;
+    }
+
+    .status.error {
+      background: #fcebea;
+      color: var(--red);
+    }
+
+    .status.success {
+      background: #e7f5eb;
+      color: var(--green);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 25px 12px;
+    }
+
+    .help {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .help ol {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .help li {
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 14px;
+      }
+
+      .topbar {
+        padding: 15px;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+
+      .preview-panel {
+        padding: 0;
+      }
+
+      .post-list {
+        max-height: 300px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .brand {
+        font-size: 21px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .preview-toolbar .btn {
+        width: 100%;
+      }
+
+      .preview-area {
+        padding: 8px 3px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand">
+          El <span>Barrio</span>
+        </div>
+        <small>Administración editorial</small>
+      </div>
+
+      <a class="back-link" href="/admin.html">
+        ← Panel
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <h1>Boletín vecinal</h1>
+
+    <p class="muted">
+      Selecciona las publicaciones y prepara tu
+      newsletter para distribuirlo por correo electrónico.
+    </p>
+
+    <div id="status" class="status" role="status">
+      Verificando sesión...
+    </div>
+
+    <div id="workspace" class="workspace" hidden>
+
+      <section>
+
+        <div class="panel">
+
+          <h2>01. Configuración editorial</h2>
+
+          <div class="field">
+            <label class="field-label" for="titulo">
+              Título del boletín
+            </label>
+
+            <input
+              id="titulo"
+              type="text"
+              value="Boletín Vecinal"
+              maxlength="100"
+            >
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="subtitulo">
+              Subtítulo
+            </label>
+
+            <input
+              id="subtitulo"
+              type="text"
+              value="Lo que sucede en tu comunidad"
+              maxlength="150"
+            >
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="introduccion">
+              Introducción
+            </label>
+
+            <textarea id="introduccion">Conoce las publicaciones más recientes de El Barrio. Descubre lo que sucede en tu comunidad y mantente conectado con tus vecinos.</textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="asunto">
+              Asunto del correo
+            </label>
+
+            <input
+              id="asunto"
+              type="text"
+              value="El Barrio | Boletín Vecinal"
+            >
+          </div>
+
+          <button id="copy-subject" class="btn">
+            Copiar asunto
+          </button>
+
+        </div>
+
+        <div class="panel">
+
+          <h2>02. Publicaciones</h2>
+
+          <input
+            type="search"
+            id="search"
+            placeholder="Buscar publicación..."
+          >
+
+          <div class="filters" id="filters">
+            <button class="chip active"
+                    data-filter="todos">
+              Todas
+            </button>
+
+            <button class="chip"
+                    data-filter="recientes">
+              Recientes
+            </button>
+
+            <button class="chip"
+                    data-filter="destacados">
+              Destacadas
+            </button>
+
+            <button class="chip"
+                    data-filter="urgentes">
+              Urgentes
+            </button>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="categoria">
+              Categoría
+            </label>
+
+            <select id="categoria"
+              style="
+                width:100%;
+                padding:11px;
+                border:1px solid #dce5ec;
+                border-radius:10px;
+                background:white;
+                color:#2c3e50;
+              ">
+              <option value="">Todas las categorías</option>
+            </select>
+          </div>
+
+          <div class="actions">
+
+            <button class="btn" id="select-all">
+              Seleccionar visibles
+            </button>
+
+            <button class="btn" id="clear-selection">
+              Limpiar
+            </button>
+
+          </div>
+
+          <div id="counter" class="counter"></div>
+
+          <div id="post-list" class="post-list"></div>
+
+        </div>
+
+      </section>
+
+      <section>
+
+        <div class="panel preview-panel">
+
+          <div class="preview-toolbar">
+
+            <h2>03. Vista previa</h2>
+
+            <button id="copy-design"
+                    class="btn btn-primary"
+                    disabled>
+              Copiar diseño para Gmail
+            </button>
+
+          </div>
+
+          <div class="preview-area">
+            <div id="email-preview"></div>
+          </div>
+
+        </div>
+
+        <div class="panel">
+
+          <h2>04. Enviar desde Gmail</h2>
+
+          <div class="help">
+
+            <ol>
+              <li>
+                Selecciona las publicaciones.
+              </li>
+
+              <li>
+                Personaliza el boletín.
+              </li>
+
+              <li>
+                Pulsa <strong>Copiar diseño para Gmail</strong>.
+              </li>
+
+              <li>
+                Abre Gmail y redacta un correo.
+              </li>
+
+              <li>
+                Pega el diseño con Cmd + V o Ctrl + V.
+              </li>
+
+              <li>
+                Copia el asunto desde este panel.
+              </li>
+
+              <li>
+                Utiliza CCO para proteger las
+                direcciones de los destinatarios.
+              </li>
+            </ol>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = id => document.getElementById(id);
+
+      const SITE = "https://elbarrio.me";
+
+      let publicaciones = [];
+      let seleccionados = new Set();
+      let filtro = "todos";
+
+      const escapar = valor => String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+      function mostrarEstado(mensaje, tipo = "") {
+        $("status").textContent = mensaje;
+        $("status").className = "status" +
+          (tipo ? " " + tipo : "");
+      }
+
+      function fecha(valor) {
+        if (!valor) return "";
+
+        const d = new Date(valor);
+
+        if (Number.isNaN(d.getTime())) return "";
+
+        return d.toLocaleDateString("es-MX", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      }
+
+      function fechaBoletin() {
+        return new Date().toLocaleDateString("es-MX", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      }
+
+      function urlImagen(valor) {
+        if (!valor) return "";
+
+        try {
+          const url = new URL(String(valor), SITE);
+
+          if (!["https:", "http:"].includes(url.protocol)) {
+            return "";
+          }
+
+          return url.href;
+
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function urlAviso(id) {
+        return SITE + "/aviso.html?id=" +
+          encodeURIComponent(id);
+      }
+
+      function textoMultilinea(valor) {
+        return escapar(valor).replace(/\n/g, "<br>");
+      }
+
+      function resumen(valor, limite = 380) {
+        const texto = String(valor || "")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (texto.length <= limite) return texto;
+
+        return texto.slice(0, limite).trim() + "…";
+      }
+
+      function obtenerVisibles() {
+        const busqueda = $("search").value
+          .trim()
+          .toLowerCase();
+
+        const categoria = $("categoria").value;
+
+        let lista = publicaciones.filter(p => {
+
+          const contenido = [
+            p.titulo,
+            p.contenido,
+            p.categoria,
+            p.ubicacion
+          ].join(" ").toLowerCase();
+
+          if (busqueda && !contenido.includes(busqueda)) {
+            return false;
+          }
+
+          if (categoria && p.categoria !== categoria) {
+            return false;
+          }
+
+          if (filtro === "destacados" && !p.destacado) {
+            return false;
+          }
+
+          if (filtro === "urgentes" && !p.urgente) {
+            return false;
+          }
+
+          return true;
+        });
+
+        if (filtro === "recientes") {
+          lista = lista.slice(0, 15);
+        }
+
+        return lista;
+      }
+
+      function cargarCategorias() {
+        const categorias = [
+          ...new Set(
+            publicaciones
+              .map(p => p.categoria)
+              .filter(Boolean)
+          )
+        ].sort((a, b) => a.localeCompare(b, "es"));
+
+        categorias.forEach(categoria => {
+          const option = document.createElement("option");
+
+          option.value = categoria;
+          option.textContent = categoria;
+
+          $("categoria").appendChild(option);
+        });
+      }
+
+      function renderLista() {
+        const lista = obtenerVisibles();
+
+        $("counter").textContent =
+          `${seleccionados.size} seleccionadas · ` +
+          `${lista.length} visibles · ` +
+          `${publicaciones.length} disponibles`;
+
+        const contenedor = $("post-list");
+
+        if (!lista.length) {
+          contenedor.innerHTML =
+            '<div class="empty">Sin publicaciones.</div>';
+          return;
+        }
+
+        contenedor.innerHTML = lista.map(p => {
+
+          const id = String(p.id);
+          const checked = seleccionados.has(id);
+          const img = urlImagen(p.imagen_url);
+
+          return `
+            <label class="post-item
+              ${checked ? "selected" : ""}">
+
+              <input type="checkbox"
+                data-id="${escapar(id)}"
+                ${checked ? "checked" : ""}>
+
+              ${img ? `
+                <img class="post-thumb"
+                  src="${escapar(img)}"
+                  alt=""
+                  loading="lazy">
+              ` : ""}
+
+              <div class="post-info">
+
+                <div class="post-title">
+                  ${escapar(p.titulo || "Publicación")}
+                </div>
+
+                <div class="post-meta">
+                  ${escapar(p.categoria || "General")}
+                  ${p.urgente ? " · Urgente" : ""}
+                  ${p.destacado ? " · Destacada" : ""}
+                </div>
+
+              </div>
+
+            </label>
+          `;
+
+        }).join("");
+
+        contenedor.querySelectorAll("input").forEach(input => {
+
+          input.addEventListener("change", () => {
+
+            if (input.checked) {
+              seleccionados.add(input.dataset.id);
+            } else {
+              seleccionados.delete(input.dataset.id);
+            }
+
+            input.closest(".post-item")
+              .classList.toggle("selected", input.checked);
+
+            actualizarContador();
+            generarBoletin();
+          });
+
+        });
+      }
+
+      function actualizarContador() {
+        $("counter").textContent =
+          `${seleccionados.size} seleccionadas · ` +
+          `${obtenerVisibles().length} visibles · ` +
+          `${publicaciones.length} disponibles`;
+      }
+
+      function tarjetaEmail(p) {
+
+        const imagen = urlImagen(p.imagen_url);
+
+        const etiqueta = p.urgente
+          ? "URGENTE"
+          : p.destacado
+            ? "DESTACADA"
+            : "";
+
+        const colorEtiqueta = p.urgente
+          ? "#c0392b"
+          : "#e67e22";
+
+        return `
+          <tr>
+            <td style="padding:0 0 18px 0;">
+
+              <table role="presentation"
+                width="100%" cellpadding="0"
+                cellspacing="0" border="0"
+                style="
+                  border:1px solid #dce5ec;
+                  border-radius:12px;
+                  overflow:hidden;
+                  background:#ffffff;
+                ">
+
+                ${imagen ? `
+                <tr>
+                  <td>
+                    <a href="${escapar(urlAviso(p.id))}"
+                      target="_blank">
+                      <img
+                        src="${escapar(imagen)}"
+                        alt="${escapar(p.titulo)}"
+                        width="100%"
+                        style="
+                          display:block;
+                          width:100%;
+                          max-width:620px;
+                          height:auto;
+                          border:0;
+                        ">
+                    </a>
+                  </td>
+                </tr>
+                ` : ""}
+
+                <tr>
+                  <td style="padding:18px;">
+
+                    ${etiqueta ? `
+                    <div style="
+                      color:${colorEtiqueta};
+                      font-size:11px;
+                      font-weight:bold;
+                      letter-spacing:1px;
+                      margin-bottom:8px;
+                    ">
+                      ${etiqueta}
+                    </div>
+                    ` : ""}
+
+                    <div style="
+                      font-family:Arial,Helvetica,sans-serif;
+                      font-size:21px;
+                      font-weight:bold;
+                      line-height:1.3;
+                      color:#2c3e50;
+                      margin-bottom:9px;
+                    ">
+                      ${escapar(p.titulo || "Publicación")}
+                    </div>
+
+                    <div style="
+                      font-family:Arial,Helvetica,sans-serif;
+                      font-size:12px;
+                      color:#667788;
+                      margin-bottom:12px;
+                      line-height:1.5;
+                    ">
+                      ${escapar(p.categoria || "General")}
+                      ${p.ubicacion
+                        ? " · " + escapar(p.ubicacion)
+                        : ""}
+                    </div>
+
+                    <div style="
+                      font-family:Arial,Helvetica,sans-serif;
+                      font-size:15px;
+                      line-height:1.6;
+                      color:#34495e;
+                      margin-bottom:16px;
+                    ">
+                      ${escapar(resumen(p.contenido))}
+                    </div>
+
+                    ${p.fecha_evento ? `
+                    <div style="
+                      font-size:13px;
+                      color:#34495e;
+                      margin-bottom:12px;
+                    ">
+                      Fecha del evento:
+                      ${escapar(fecha(p.fecha_evento))}
+                    </div>
+                    ` : ""}
+
+                    <table role="presentation"
+                      cellpadding="0" cellspacing="0"
+                      border="0">
+                      <tr>
+                        <td style="
+                          background:#2c3e50;
+                          border-radius:8px;
+                        ">
+                          <a href="${escapar(urlAviso(p.id))}"
+                            target="_blank"
+                            style="
+                              display:inline-block;
+                              padding:12px 20px;
+                              font-family:Arial,Helvetica,sans-serif;
+                              font-size:14px;
+                              font-weight:bold;
+                              color:#ffffff;
+                              text-decoration:none;
+                            ">
+                            Ver publicación →
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+
+                  </td>
+                </tr>
+
+              </table>
+
+            </td>
+          </tr>
+        `;
+      }
+
+      function generarBoletin() {
+
+        const posts = publicaciones.filter(
+          p => seleccionados.has(String(p.id))
+        );
+
+        const titulo = $("titulo").value.trim() ||
+          "Boletín Vecinal";
+
+        const subtitulo = $("subtitulo").value.trim();
+        const intro = $("introduccion").value.trim();
+
+        $("copy-design").disabled = posts.length === 0;
+
+        if (!posts.length) {
+          $("email-preview").innerHTML = `
+            <div class="empty">
+              Selecciona al menos una publicación
+              para generar el boletín.
+            </div>
+          `;
+          return;
+        }
+
+        $("email-preview").innerHTML = `
+
+          <table role="presentation"
+            width="100%" cellpadding="0"
+            cellspacing="0" border="0"
+            style="
+              max-width:650px;
+              margin:0 auto;
+              background:#ffffff;
+              font-family:Arial,Helvetica,sans-serif;
+              border-collapse:collapse;
+            ">
+
+            <tr>
+              <td style="
+                background:#2c3e50;
+                padding:28px 24px;
+                text-align:center;
+                color:#ffffff;
+              ">
+
+                <div style="
+                  font-size:32px;
+                  font-weight:bold;
+                  color:#ffffff;
+                  letter-spacing:-1px;
+                ">
+                  El <span style="color:#f5b042;">Barrio</span>
+                </div>
+
+                <div style="
+                  height:3px;
+                  width:65px;
+                  background:#f5b042;
+                  margin:15px auto;
+                "></div>
+
+                <div style="
+                  font-size:25px;
+                  font-weight:bold;
+                  color:#ffffff;
+                ">
+                  ${escapar(titulo)}
+                </div>
+
+                <div style="
+                  font-size:15px;
+                  color:#dce5ec;
+                  margin-top:8px;
+                ">
+                  ${escapar(subtitulo)}
+                </div>
+
+                <div style="
+                  font-size:12px;
+                  color:#c1d1de;
+                  margin-top:15px;
+                ">
+                  ${escapar(fechaBoletin())}
+                </div>
+
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:22px 20px 8px;">
+
+                <div style="
+                  font-size:16px;
+                  line-height:1.65;
+                  color:#34495e;
+                  margin-bottom:18px;
+                ">
+                  ${textoMultilinea(intro)}
+                </div>
+
+                <div style="
+                  border-bottom:2px solid #f5b042;
+                  padding-bottom:10px;
+                  margin-bottom:18px;
+                  font-size:19px;
+                  font-weight:bold;
+                  color:#2c3e50;
+                ">
+                  Publicaciones del Barrio
+                </div>
+
+                <table role="presentation"
+                  width="100%" cellpadding="0"
+                  cellspacing="0" border="0">
+
+                  ${posts.map(tarjetaEmail).join("")}
+
+                </table>
+
+              </td>
+            </tr>
+
+            <tr>
+              <td style="
+                background:#f1f5f8;
+                padding:22px;
+                text-align:center;
+              ">
+
+                <div style="
+                  font-size:17px;
+                  font-weight:bold;
+                  color:#2c3e50;
+                  margin-bottom:8px;
+                ">
+                  El Barrio
+                </div>
+
+                <div style="
+                  font-size:13px;
+                  line-height:1.6;
+                  color:#526778;
+                ">
+                  Una comunidad conectada.
+                </div>
+
+                <div style="margin-top:14px;">
+
+                  <a href="${SITE}"
+                    target="_blank"
+                    style="
+                      color:#2c3e50;
+                      font-size:14px;
+                      font-weight:bold;
+                      text-decoration:underline;
+                    ">
+                    Visitar El Barrio
+                  </a>
+
+                </div>
+
+              </td>
+            </tr>
+
+          </table>
+        `;
+      }
+
+      async function copiarDiseno() {
+
+        const contenido = $("email-preview");
+
+        try {
+
+          if (navigator.clipboard &&
+              window.ClipboardItem &&
+              window.isSecureContext) {
+
+            const html = contenido.innerHTML;
+            const texto = contenido.innerText;
+
+            const item = new ClipboardItem({
+              "text/html": new Blob(
+                [html],
+                { type: "text/html" }
+              ),
+              "text/plain": new Blob(
+                [texto],
+                { type: "text/plain" }
+              )
+            });
+
+            await navigator.clipboard.write([item]);
+
+          } else {
+
+            copiarSeleccionVisual(contenido);
+
+          }
+
+          mostrarEstado(
+            "Diseño copiado. Abre Gmail y pega el contenido en un correo nuevo.",
+            "success"
+          );
+
+        } catch (error) {
+
+          try {
+
+            copiarSeleccionVisual(contenido);
+
+            mostrarEstado(
+              "Diseño copiado. Ya puedes pegarlo en Gmail.",
+              "success"
+            );
+
+          } catch (_) {
+
+            mostrarEstado(
+              "El navegador bloqueó el portapapeles. Selecciona la vista previa y cópiala manualmente.",
+              "error"
+            );
+
+          }
+
+        }
+      }
+
+      function copiarSeleccionVisual(elemento) {
+
+        const seleccion = window.getSelection();
+        const rango = document.createRange();
+
+        rango.selectNodeContents(elemento);
+
+        seleccion.removeAllRanges();
+        seleccion.addRange(rango);
+
+        const resultado = document.execCommand("copy");
+
+        seleccion.removeAllRanges();
+
+        if (!resultado) {
+          throw new Error("No se pudo copiar");
+        }
+      }
+
+      async function copiarAsunto() {
+
+        try {
+
+          await navigator.clipboard.writeText(
+            $("asunto").value
+          );
+
+          mostrarEstado(
+            "Asunto copiado al portapapeles.",
+            "success"
+          );
+
+        } catch (_) {
+
+          $("asunto").focus();
+          $("asunto").select();
+
+          mostrarEstado(
+            "Presiona Cmd + C o Ctrl + C para copiar el asunto."
+          );
+
+        }
+      }
+
+      function eventos() {
+
+        $("search").addEventListener("input", renderLista);
+
+        $("categoria").addEventListener("change", renderLista);
+
+        $("filters").addEventListener("click", e => {
+
+          const boton = e.target.closest("[data-filter]");
+
+          if (!boton) return;
+
+          filtro = boton.dataset.filter;
+
+          document.querySelectorAll(".chip").forEach(b => {
+            b.classList.toggle("active", b === boton);
+          });
+
+          renderLista();
+
+        });
+
+        $("select-all").addEventListener("click", () => {
+
+          obtenerVisibles().forEach(p => {
+            seleccionados.add(String(p.id));
+          });
+
+          renderLista();
+          generarBoletin();
+
+        });
+
+        $("clear-selection").addEventListener("click", () => {
+
+          seleccionados.clear();
+
+          renderLista();
+          generarBoletin();
+
+        });
+
+        [
+          "titulo",
+          "subtitulo",
+          "introduccion"
+        ].forEach(id => {
+          $(id).addEventListener("input", generarBoletin);
+        });
+
+        $("copy-design")
+          .addEventListener("click", copiarDiseno);
+
+        $("copy-subject")
+          .addEventListener("click", copiarAsunto);
+
+      }
+
+      async function iniciar() {
+
+        try {
+
+          if (!window.Auth?.requireAuth) {
+            throw new Error(
+              "No se pudo inicializar la autenticación."
+            );
+          }
+
+          const usuario = await window.Auth.requireAuth();
+
+          if (!usuario?.id) {
+
+            mostrarEstado(
+              "Inicia sesión para acceder al boletín.",
+              "error"
+            );
+
+            return;
+          }
+
+          if (String(usuario.rol || "").toLowerCase()
+              !== "admin") {
+
+            mostrarEstado(
+              "Este módulo está reservado para administradores.",
+              "error"
+            );
+
+            return;
+          }
+
+          mostrarEstado("Cargando publicaciones...");
+
+          const client = await getSupabaseClient();
+
+          const { data, error } = await client
+            .from("avisos")
+            .select(`
+              id,
+              titulo,
+              contenido,
+              categoria,
+              ubicacion,
+              status,
+              created_at,
+              published_at,
+              fecha_evento,
+              imagen_url,
+              destacado,
+              urgente
+            `)
+            .eq("status", "activo")
+            .order("published_at", {
+              ascending: false,
+              nullsFirst: false
+            })
+            .order("created_at", {
+              ascending: false
+            })
+            .limit(500);
+
+          if (error) throw error;
+
+          publicaciones = data || [];
+
+          cargarCategorias();
+
+          eventos();
+
+          $("workspace").hidden = false;
+
+          renderLista();
+          generarBoletin();
+
+          mostrarEstado(
+            `${publicaciones.length} publicaciones activas disponibles.`
+          );
+
+        } catch (error) {
+
+          console.error("Boletín vecinal:", error);
+
+          mostrarEstado(
+            "No se pudieron cargar las publicaciones: " +
+            (error.message || "Error de conexión"),
+            "error"
+          );
+
+        }
+      }
+
+      iniciar();
+
+    })();
+  </script>
+
+</body>
+</html>
