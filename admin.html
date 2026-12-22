@@ -2693,6 +2693,38 @@
             #tab-usuarios .tabla-admin tbody tr { height:140px!important; min-height:140px!important; }
         }
 
+
+        /* Usuarios en escritorio: separar el monograma, nombre y estado. */
+        @media (min-width: 681px) {
+            #tab-usuarios .tabla-admin td[data-label="Nombre"] {
+                position:relative;
+                padding-left:52px!important;
+            }
+            #tab-usuarios .tabla-admin .usuario-monograma {
+                position:absolute;
+                left:8px;
+                top:50%;
+                transform:translateY(-50%);
+                display:grid;
+                place-items:center;
+                width:34px;
+                height:34px;
+                border-radius:10px;
+                background:#e9eff3;
+                color:#34495e;
+                font-size:13px;
+                font-weight:700;
+                line-height:1;
+            }
+            #tab-usuarios .usuario-card-nombre,
+            #tab-usuarios .usuario-card-meta { display:block; }
+            #tab-usuarios .usuario-card-meta {
+                margin-top:3px;
+                font-size:11px;
+                color:#64748b;
+            }
+        }
+
     </style>
 
     <!-- Inclusión de tus archivos JavaScript -->
