@@ -3857,6 +3857,28 @@
   }
 }
 
+/* Mi perfil debe tener exactamente el ancho útil de la barra .filtros. */
+@media (min-width:1024px) {
+  html body .admin-workspace > main.contenedor > #tab-perfil.activo {
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html body .admin-workspace > main.contenedor > #tab-perfil.activo > .perfil-page {
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:8px 0 28px!important;
+    box-sizing:border-box!important;
+  }
+}
+ 
 /* Corrección de ancho real: Mi perfil debe ocupar todo el espacio de escritorio. */
 @media (min-width:1024px) {
   html body .admin-workspace:has(#tab-perfil.activo) {
