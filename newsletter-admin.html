@@ -586,7 +586,7 @@
 
           <div class="preview-toolbar">
 
-            <h2>03. Vista previa</h2>
+            <h2>03. Mosaico del correo</h2>
 
             <button id="copy-design"
                     class="btn btn-primary"
@@ -876,148 +876,65 @@
           `${publicaciones.length} disponibles`;
       }
 
-      function tarjetaEmail(p) {
-
+      function tarjetaEmail(p, destacada = false) {
         const imagen = urlImagen(p.imagen_url);
-
-        const etiqueta = p.urgente
-          ? "URGENTE"
-          : p.destacado
-            ? "DESTACADA"
-            : "";
-
-        const colorEtiqueta = p.urgente
-          ? "#c0392b"
-          : "#e67e22";
+        const etiqueta = p.urgente ? "URGENTE" : p.destacado ? "DESTACADA" : "";
+        const colorEtiqueta = p.urgente ? "#c0392b" : "#e67e22";
+        const titulo = escapar(p.titulo || "Publicación");
+        const anchoImagen = destacada ? "610" : "285";
+        const tamTitulo = destacada ? "25px" : "18px";
+        const padding = destacada ? "22px" : "15px";
+        const extracto = resumen(p.contenido, destacada ? 440 : 210);
 
         return `
-          <tr>
-            <td style="padding:0 0 18px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+            style="width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #dce5ec;border-radius:12px;">
+            ${imagen ? `
+            <tr><td style="padding:0;">
+              <a href="${escapar(urlAviso(p.id))}" target="_blank" style="text-decoration:none;">
+                <img src="${escapar(imagen)}" width="${anchoImagen}" alt="${titulo}"
+                  style="display:block;width:100%;max-width:${anchoImagen}px;height:auto;border:0;outline:none;text-decoration:none;">
+              </a>
+            </td></tr>` : ""}
+            <tr><td style="padding:${padding};">
+              ${etiqueta ? `<div style="font-family:Arial,Helvetica,sans-serif;color:${colorEtiqueta};font-size:10px;font-weight:bold;letter-spacing:1px;margin:0 0 7px;">${etiqueta}</div>` : ""}
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:${tamTitulo};font-weight:bold;line-height:1.3;color:#2c3e50;margin:0 0 8px;">
+                <a href="${escapar(urlAviso(p.id))}" target="_blank" style="color:#2c3e50;text-decoration:none;">${titulo}</a>
+              </div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#718394;margin:0 0 9px;">
+                ${escapar(p.categoria || "General")}${p.ubicacion ? " · " + escapar(p.ubicacion) : ""}
+              </div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:${destacada ? "15px" : "13px"};line-height:1.55;color:#405568;margin:0 0 13px;">
+                ${escapar(extracto)}
+              </div>
+              ${p.fecha_evento ? `<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#526778;margin:0 0 12px;">Fecha del evento: ${escapar(fecha(p.fecha_evento))}</div>` : ""}
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td bgcolor="#2c3e50" style="background:#2c3e50;border-radius:7px;">
+                  <a href="${escapar(urlAviso(p.id))}" target="_blank"
+                    style="display:inline-block;padding:10px 15px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;line-height:1.2;color:#ffffff;text-decoration:none;">Ver publicación&nbsp;›</a>
+                </td>
+              </tr></table>
+            </td></tr>
+          </table>`;
+      }
 
-              <table role="presentation"
-                width="100%" cellpadding="0"
-                cellspacing="0" border="0"
-                style="
-                  border:1px solid #dce5ec;
-                  border-radius:12px;
-                  overflow:hidden;
-                  background:#ffffff;
-                ">
+      function generarMosaicoEmail(posts) {
+        if (!posts.length) return "";
+        let html = `
+          <tr><td colspan="2" style="padding:0 0 14px;">
+            ${tarjetaEmail(posts[0], true)}
+          </td></tr>`;
 
-                ${imagen ? `
-                <tr>
-                  <td>
-                    <a href="${escapar(urlAviso(p.id))}"
-                      target="_blank">
-                      <img
-                        src="${escapar(imagen)}"
-                        alt="${escapar(p.titulo)}"
-                        width="100%"
-                        style="
-                          display:block;
-                          width:100%;
-                          max-width:620px;
-                          height:auto;
-                          border:0;
-                        ">
-                    </a>
-                  </td>
-                </tr>
-                ` : ""}
-
-                <tr>
-                  <td style="padding:18px;">
-
-                    ${etiqueta ? `
-                    <div style="
-                      color:${colorEtiqueta};
-                      font-size:11px;
-                      font-weight:bold;
-                      letter-spacing:1px;
-                      margin-bottom:8px;
-                    ">
-                      ${etiqueta}
-                    </div>
-                    ` : ""}
-
-                    <div style="
-                      font-family:Arial,Helvetica,sans-serif;
-                      font-size:21px;
-                      font-weight:bold;
-                      line-height:1.3;
-                      color:#2c3e50;
-                      margin-bottom:9px;
-                    ">
-                      ${escapar(p.titulo || "Publicación")}
-                    </div>
-
-                    <div style="
-                      font-family:Arial,Helvetica,sans-serif;
-                      font-size:12px;
-                      color:#667788;
-                      margin-bottom:12px;
-                      line-height:1.5;
-                    ">
-                      ${escapar(p.categoria || "General")}
-                      ${p.ubicacion
-                        ? " · " + escapar(p.ubicacion)
-                        : ""}
-                    </div>
-
-                    <div style="
-                      font-family:Arial,Helvetica,sans-serif;
-                      font-size:15px;
-                      line-height:1.6;
-                      color:#34495e;
-                      margin-bottom:16px;
-                    ">
-                      ${escapar(resumen(p.contenido))}
-                    </div>
-
-                    ${p.fecha_evento ? `
-                    <div style="
-                      font-size:13px;
-                      color:#34495e;
-                      margin-bottom:12px;
-                    ">
-                      Fecha del evento:
-                      ${escapar(fecha(p.fecha_evento))}
-                    </div>
-                    ` : ""}
-
-                    <table role="presentation"
-                      cellpadding="0" cellspacing="0"
-                      border="0">
-                      <tr>
-                        <td style="
-                          background:#2c3e50;
-                          border-radius:8px;
-                        ">
-                          <a href="${escapar(urlAviso(p.id))}"
-                            target="_blank"
-                            style="
-                              display:inline-block;
-                              padding:12px 20px;
-                              font-family:Arial,Helvetica,sans-serif;
-                              font-size:14px;
-                              font-weight:bold;
-                              color:#ffffff;
-                              text-decoration:none;
-                            ">
-                            Ver publicación →
-                          </a>
-                        </td>
-                      </tr>
-                    </table>
-
-                  </td>
-                </tr>
-
-              </table>
-
-            </td>
-          </tr>
-        `;
+        for (let i = 1; i < posts.length; i += 2) {
+          const izquierda = tarjetaEmail(posts[i], false);
+          const derecha = posts[i + 1] ? tarjetaEmail(posts[i + 1], false) : "";
+          html += `
+            <tr>
+              <td width="50%" valign="top" style="width:50%;padding:0 7px 14px 0;">${izquierda}</td>
+              <td width="50%" valign="top" style="width:50%;padding:0 0 14px 7px;">${derecha}</td>
+            </tr>`;
+        }
+        return html;
       }
 
       function generarBoletin() {
@@ -1128,14 +1045,14 @@
                   font-weight:bold;
                   color:#2c3e50;
                 ">
-                  Publicaciones del Barrio
+                  Lo que sucede en El Barrio
                 </div>
 
                 <table role="presentation"
                   width="100%" cellpadding="0"
                   cellspacing="0" border="0">
 
-                  ${posts.map(tarjetaEmail).join("")}
+                  ${generarMosaicoEmail(posts)}
 
                 </table>
 
