@@ -109,9 +109,8 @@
 
         // Una sola implementación para todas las páginas.
         window.inicializarAtmosferaHeader?.(container);
-
-
-        this.inicializarMenuMovil(container);
+        // El menú y la sesión del encabezado tienen un único inicializador en auth.js.
+        window.inicializarHeaderAuth?.();
 
         // Estos scripts se inicializan aquí: los scripts insertados con innerHTML no se ejecutan.
         const loginLink = container.querySelector('#login-link');
@@ -190,56 +189,6 @@
       }
     },
 
-    inicializarMenuMovil(container = document) {
-      const toggle = container.querySelector('#header-menu-toggle');
-      const acciones = container.querySelector('#header-acciones');
-      if (!toggle || !acciones || toggle.dataset.menuInit === '1') return;
-
-      toggle.dataset.menuInit = '1';
-
-      const cerrar = (devolverFoco = false) => {
-        acciones.classList.remove('menu-open');
-        acciones.setAttribute('aria-hidden', 'true');
-        acciones.inert = true;
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Abrir menú');
-        if (devolverFoco) toggle.focus({ preventScroll: true });
-      };
-
-      const abrir = () => {
-        acciones.inert = false;
-        acciones.setAttribute('aria-hidden', 'false');
-        acciones.classList.add('menu-open');
-        toggle.setAttribute('aria-expanded', 'true');
-        toggle.setAttribute('aria-label', 'Cerrar menú');
-      };
-
-      // Mantiene el estado inicial coherente con el HTML compartido.
-      cerrar();
-
-      toggle.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        if (toggle.getAttribute('aria-expanded') === 'true') cerrar();
-        else abrir();
-      });
-
-      acciones.addEventListener('click', event => {
-        if (event.target.closest('a')) cerrar();
-      });
-
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') cerrar(true);
-      });
-
-      document.addEventListener('pointerdown', event => {
-        if (!acciones.contains(event.target) && !toggle.contains(event.target)) cerrar();
-      });
-
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 768) cerrar();
-      });
-    },
 
     mostrarMensaje(mensaje, tipo = 'info') {
       const container = document.getElementById('mensaje-container');
