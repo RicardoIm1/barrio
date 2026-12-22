@@ -76,6 +76,16 @@
     .promo:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-80px;bottom:-105px;border:1px solid rgba(44,62,80,.08);border-radius:50%;box-shadow:0 0 0 24px rgba(44,62,80,.025),0 0 0 50px rgba(44,62,80,.018)}
     .promo.featured{border-top:4px solid #d4a043;background:linear-gradient(145deg,#fff 20%,#fffaf0 100%)}
     .promo.urgent{border-top:4px solid #d66b55;background:linear-gradient(145deg,#fff 20%,#fff5f2 100%)}
+    /* Canica de URGENTE: mismo recorrido vertical que en la portada. */
+    .promo.urgent::before{
+      content:"●";position:absolute;top:2%;left:-4px;z-index:3;width:6px;
+      color:#dc3545;font-size:18px;font-weight:800;line-height:1;text-align:center;
+      animation:canicaSubeYBaja 7s ease-in-out infinite alternate;pointer-events:none;
+    }
+    @keyframes canicaSubeYBaja{
+      0%{top:2%;transform:scale(1)}
+      100%{top:94%;transform:scale(1.1)}
+    }
     .promo-label{display:inline-flex;align-items:center;gap:7px;margin-bottom:13px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.88);color:#526575;font-size:.68rem;font-weight:900;letter-spacing:.09em}
     .promo-mark{width:8px;height:8px;border-radius:50%;background:#d4a043}
     .urgent .promo-mark{background:#d66b55}
@@ -121,7 +131,7 @@
       .btn{flex:1 1 auto;padding:10px 13px;font-size:.82rem}
     }
     @media(max-width:360px){.hero{padding:23px 18px}.step{grid-template-columns:1fr}.step-no{width:36px;height:36px}.hero-actions{flex-direction:column}.btn{width:100%}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step,.btn{transition:none}.step:hover,.btn:hover{transform:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step,.btn{transition:none}.step:hover,.btn:hover{transform:none}.promo.urgent::before{animation:none;top:2%}}
   </style>
 </head>
 <body>
