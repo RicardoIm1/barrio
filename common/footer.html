@@ -84,6 +84,48 @@
   .modal-categorias .categoria-info p { font-size:.85rem; color:#444; line-height:1.5; margin:.35rem 0; }
   .modal-categorias .categoria-info small { display:block; color:#a33; margin-top:.45rem; }
   @keyframes modalFadeIn { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+
+    /* Marca de agua: logotipo oficial */
+    .footer-publico::before {
+        background-image: url('/img/EL-BARRIO-WEBP.webp');
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        filter: grayscale(1) brightness(0) invert(1);
+        opacity: .10;
+        width: clamp(230px, 34vw, 430px);
+        right: 3%;
+        top: 2%;
+    }
+
+    /* Botón de la guía: contraste alto sobre el fondo azul */
+    .footer-publico .btn-guia-categorias {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: .55rem 1rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #f5b042, #ff8c42);
+        color: #1a1a2e !important;
+        -webkit-text-fill-color: #1a1a2e !important;
+        font-weight: 700;
+        font-size: .78rem;
+        line-height: 1.2;
+        text-decoration: none;
+        border: 1px solid rgba(255,255,255,.18);
+        box-shadow: 0 3px 12px rgba(0,0,0,.18);
+        transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    }
+    .footer-publico .btn-guia-categorias:hover,
+    .footer-publico .btn-guia-categorias:focus-visible {
+        color: #172033 !important;
+        -webkit-text-fill-color: #172033 !important;
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 16px rgba(0,0,0,.24);
+        outline: 2px solid rgba(245,176,66,.45);
+        outline-offset: 3px;
+    }
 </style>
 <script>
   async function abrirModalCategorias() {
@@ -143,7 +185,7 @@
         right: 4%;
         top: 4%;
         opacity: .075;
-        background: url('/favicon.ico') center / contain no-repeat;
+        background: url('/img/EL-BARRIO-WEBP.webp') center / contain no-repeat;
         filter: grayscale(1) brightness(2.4);
     }
     .footer-publico .footer-ubicacion { margin-top: .8rem; font-size: .78rem; color: #929eaa; }
