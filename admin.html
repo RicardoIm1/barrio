@@ -377,6 +377,26 @@
         }
 
         .admin-panel-loading{padding:28px 18px;color:#718092;font-size:.84rem;text-align:center;border:1px dashed #d8e2e9;border-radius:14px;background:#f8fafb}
+        /* Estructura vertical: el footer baja al borde inferior cuando sobra espacio. */
+        html, body {
+            min-height: 100%;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        #header-container {
+            flex: 0 0 auto;
+        }
+        .admin-workspace {
+            flex: 1 0 auto;
+        }
+        #footer-container {
+            flex: 0 0 auto;
+            margin-top: auto !important;
+        }
+
         /* Distribución general del administrador: contenido, métricas y comunidad */
         .admin-workspace {
             display: grid;
