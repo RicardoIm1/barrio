@@ -3743,6 +3743,30 @@
         }
 
     
+/* Mi perfil: ancho completo del espacio de trabajo en escritorio. */
+@media(min-width:1024px){
+  .admin-workspace:has(#tab-perfil.activo){
+    grid-template-columns:minmax(0,1fr)!important;
+    max-width:none!important;
+    width:100%!important;
+  }
+  .admin-workspace:has(#tab-perfil.activo) > main.contenedor{
+    grid-column:1 / -1!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    box-sizing:border-box;
+  }
+  #tab-perfil.activo,
+  #tab-perfil.activo .perfil-page,
+  #tab-perfil.activo .perfil-layout{
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    box-sizing:border-box;
+  }
+}
+
 /* Mi perfil: aprovechar el ancho de escritorio sin alterar el móvil. */
 @media(min-width:1024px){
   #tab-perfil .perfil-page{max-width:1600px;width:100%;padding:8px 12px 28px;box-sizing:border-box}
