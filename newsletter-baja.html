@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C3E1C">
+  <title>Preferencias del boletín | El Barrio</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#f7f8f6;color:#26352b;font-family:Inter,Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column}
+    main{width:min(520px,calc(100% - 32px));margin:clamp(36px,9vh,90px) auto 48px}
+    .brand{font-size:14px;font-weight:800;letter-spacing:.12em;color:#315b39;text-transform:uppercase;margin-bottom:22px}
+    .panel{background:#fff;border:1px solid #e5eae5;border-radius:20px;padding:clamp(22px,5vw,36px);box-shadow:0 12px 36px rgba(28,49,33,.06)}
+    h1{font-size:clamp(25px,5vw,32px);line-height:1.2;letter-spacing:-.7px;margin:0 0 12px;color:#1d2c21}
+    p{font-size:15px;line-height:1.7;color:#657168;margin:0 0 20px}
+    label{display:block;font-size:13px;font-weight:700;color:#425247;margin-bottom:8px}
+    input{width:100%;padding:13px 14px;border:1px solid #dfe7df;border-radius:12px;font:inherit;color:#26352b;outline:none}
+    input:focus{border-color:#7c9b81;box-shadow:0 0 0 3px rgba(12,62,28,.08)}
+    button{width:100%;border:0;border-radius:12px;background:#0C3E1C;color:#fff;padding:14px 18px;margin-top:14px;font:inherit;font-weight:700;cursor:pointer}
+    button:hover{background:#174b2a}
+    button:disabled{opacity:.55;cursor:wait}
+    .status{display:none;margin-top:18px;padding:12px 14px;border-radius:11px;background:#f0f4ef;color:#425c46;font-size:13px;line-height:1.55}
+    .status.error{display:block;background:#fbf1ef;color:#a04438}
+    .status.success{display:block}
+    .status:not(:empty){display:block}
+    .fine{font-size:12px;color:#89938a;margin-top:20px}
+    .back{display:inline-block;margin-top:20px;color:#315b39;text-decoration:none;font-size:13px;font-weight:650}
+    .back:hover{text-decoration:underline}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">El Barrio · Boletín vecinal</div>
+    <section class="panel">
+      <div id="request-view">
+        <h1>Preferencias del boletín</h1>
+        <p>Si ya no deseas recibir el boletín vecinal, puedes darte de baja aquí. Enviaremos un enlace de verificación a tu correo para confirmar que eres su titular.</p>
+        <form id="request-form">
+          <label for="email">Correo electrónico registrado en El Barrio</label>
+          <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="tu@correo.com" required>
+          <button id="send-link" type="submit">Enviar enlace de verificación</button>
+        </form>
+        <div class="status" id="request-status" role="status" aria-live="polite"></div>
+        <p class="fine">La baja solo afecta al boletín por correo. Tu cuenta, publicaciones y demás notificaciones de El Barrio no cambian.</p>
+      </div>
+
+      <div id="confirm-view" hidden>
+        <h1>Confirma tu baja</h1>
+        <p id="confirm-description">Verificamos tu dirección. Confirma si deseas dejar de recibir el boletín vecinal.</p>
+        <button id="confirm-unsubscribe" type="button">Sí, darme de baja</button>
+        <div class="status" id="confirm-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div id="done-view" hidden>
+        <h1>Preferencia actualizada</h1>
+        <p>Tu dirección quedó excluida de los próximos envíos del boletín vecinal. Tu cuenta de El Barrio permanece activa.</p>
+        <a class="back" href="/index.html">Volver a El Barrio</a>
+      </div>
+    </section>
+    <a class="back" href="/index.html">← Volver al sitio</a>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const SUPABASE_URL = "https://gnjaumpjerbbwlkcgxqa.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_x01F_xzyh5b-sZdwhKh6FQ_OzQVxMpN";
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      const $ = id => document.getElementById(id);
+      const setStatus = (id, message, type = "") => {
+        const el = $(id);
+        el.textContent = message;
+        el.className = "status" + (type ? " " + type : "");
+      };
+
+      async function prepararConfirmacion() {
+        const { data, error } = await client.auth.getUser();
+        if (error || !data?.user?.id || !data.user.email) return;
+        $("request-view").hidden = true;
+        $("confirm-view").hidden = false;
+        $("confirm-description").textContent =
+          "La dirección " + data.user.email + " fue verificada. Confirma si deseas dejar de recibir el boletín vecinal.";
+        $("confirm-unsubscribe").dataset.userId = data.user.id;
+      }
+
+      $("request-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const email = $("email").value.trim().toLowerCase();
+        const button = $("send-link");
+        button.disabled = true;
+        setStatus("request-status", "Enviando enlace de verificación...");
+        try {
+          const { error } = await client.auth.signInWithOtp({
+            email,
+            options: {
+              shouldCreateUser: false,
+              emailRedirectTo: window.location.origin + "/newsletter-baja.html"
+            }
+          });
+          if (error) throw error;
+          setStatus("request-status", "Si la dirección corresponde a una cuenta existente, recibirás un enlace de verificación. Revisa también la carpeta de correo no deseado.", "success");
+        } catch (error) {
+          console.error("Solicitud de baja:", error);
+          setStatus("request-status", "No fue posible enviar el enlace. Verifica la dirección e inténtalo más tarde.", "error");
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      $("confirm-unsubscribe").addEventListener("click", async () => {
+        const button = $("confirm-unsubscribe");
+        button.disabled = true;
+        setStatus("confirm-status", "Actualizando tu preferencia...");
+        try {
+          const { data: authData, error: authError } = await client.auth.getUser();
+          if (authError || !authData?.user?.id) throw new Error("La sesión de verificación ya no está disponible. Solicita un nuevo enlace.");
+          const { data, error } = await client
+            .from("usuarios")
+            .update({ newsletter_activo: false })
+            .eq("id", authData.user.id)
+            .select("id")
+            .maybeSingle();
+          if (error) throw error;
+          if (!data?.id) throw new Error("No encontramos el perfil asociado a esta cuenta.");
+          $("confirm-view").hidden = true;
+          $("done-view").hidden = false;
+        } catch (error) {
+          console.error("Confirmación de baja:", error);
+          setStatus("confirm-status", error.message || "No se pudo actualizar tu preferencia.", "error");
+          button.disabled = false;
+        }
+      });
+
+      prepararConfirmacion().catch(error => console.warn("Verificación de sesión:", error));
+    })();
+  </script>
+</body>
+</html>
