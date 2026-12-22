@@ -195,9 +195,9 @@
         const usuario=obtenerUsuario();
         if(!esUsuarioNormal(usuario))return;
         instalarEstilos();
-        const footer=document.querySelector('.dashboard-footer .dashboard-shell') || document.querySelector('.dashboard-footer');
-        if(!footer)return;
-        crearContenedor(usuario,footer);
+        const panel=document.getElementById('tab-mis-estadisticas');
+        if(!panel)return;
+        crearContenedor(usuario,panel);
         if (cargaEnCurso) return;
         cargaEnCurso = true;
         try {
@@ -253,8 +253,12 @@
         const usuario = obtenerUsuario();
         if (!document.body || !esUsuarioNormal(usuario)) return;
         instalarEstilos();
+        document.addEventListener('elbarrio:admin-tab-change', event => {
+            if (event.detail?.tab === 'mis-estadisticas') cargar();
+        });
+        document.addEventListener('elbarrio:admin-panels-ready', () => cargar());
         const intentar = () => {
-            if (!document.querySelector('.dashboard-footer')) return false;
+            if (!document.getElementById('tab-mis-estadisticas')) return false;
             cargar();
             if (!window.__elBarrioPersonalMetricsTimer) {
                 window.__elBarrioPersonalMetricsTimer = window.setInterval(() => {
