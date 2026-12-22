@@ -2976,7 +2976,6 @@
       const estado=document.getElementById("guia-bienvenida-estado");
       const finalizar=document.getElementById("finalizar-guia-bienvenida");
       const cerrar=document.getElementById("cerrar-guia-bienvenida");
-      const abrir=document.getElementById("abrir-guia-bienvenida");
       if(!modal||!frame||!estado||!finalizar) return;
       let usuarioId=null, client=null, completada=false, llegoAlFinal=false, guardando=false;
       let focoAnterior=null;
@@ -3069,7 +3068,9 @@
         if(completada){cerrarModal();return;}
         await guardarLectura();
       });
-      abrir?.addEventListener("click",abrirModal);
+      document.addEventListener("click",event=>{
+        if(event.target?.closest?.("#abrir-guia-bienvenida")) abrirModal();
+      });
       document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("abierta")) cerrarModal();});
       if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",iniciar,{once:true});
       else iniciar();
@@ -3355,6 +3356,7 @@
         #admin-tabs .filtro{min-height:40px;padding:8px 10px!important;font-size:.77rem!important}
         #admin-tabs .filtro .filtro-icono{font-size:.92rem}
       }
+      #admin-tabs .filtro[hidden]{display:none!important}
 
     </style>
 
