@@ -377,24 +377,26 @@
         }
 
         .admin-panel-loading{padding:28px 18px;color:#718092;font-size:.84rem;text-align:center;border:1px dashed #d8e2e9;border-radius:14px;background:#f8fafb}
-        /* Estructura vertical: el footer baja al borde inferior cuando sobra espacio. */
-        html, body {
-            min-height: 100%;
-        }
+        /* Header y footer permanecen fuera del área desplazable en escritorio. */
+        html { height: 100%; }
         body {
-            min-height: 100vh;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
         }
-        #header-container {
-            flex: 0 0 auto;
-        }
+        #header-container { flex: 0 0 auto; }
         .admin-workspace {
-            flex: 1 0 auto;
+            flex: 1 1 0;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
         #footer-container {
             flex: 0 0 auto;
-            margin-top: auto !important;
+            margin-top: 0 !important;
         }
 
         /* Distribución general del administrador: contenido, métricas y comunidad */
@@ -433,8 +435,8 @@
         .admin-workspace > #chartOnline {
             grid-column: 2;
             grid-row: 1;
-            position: sticky;
-            top: 88px;
+            position: static;
+            top: auto;
             z-index: 5;
             display: flex;
             flex-direction: column;
@@ -442,8 +444,8 @@
             justify-content: flex-start;
             gap: 14px;
             width: 100%;
-            max-height: calc(100vh - 108px);
-            overflow-y: auto;
+            max-height: none;
+            overflow: visible;
             padding: 17px 14px;
             border: 1px solid #d5e2e9;
             border-radius: 17px;
@@ -506,7 +508,15 @@
         }
 
         @media (max-width: 1023px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow: visible;
+            }
             .admin-workspace {
+                flex: 0 0 auto;
+                min-height: auto;
+                overflow: visible;
                 display: flex;
                 flex-direction: column;
                 gap: 0;
@@ -1396,7 +1406,8 @@
         #tab-perfil .perfil-stat{padding:11px 9px;border:1px solid #e8eef3;border-radius:10px;background:#fff;text-align:center}
         #tab-perfil .perfil-stat strong{display:block;color:#2f4b62;font-size:1.12rem;font-weight:700;line-height:1.2}
         #tab-perfil .perfil-stat span{display:block;margin-top:5px;color:#8b99a5;font-size:.64rem;line-height:1.3}
-        #tab-perfil .perfil-notificaciones{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:16px;padding:17px 20px;border:1px solid #e7edf2;border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(35,55,75,.04)}
+        #tab-perfil .perfil-columna-secundaria{display:flex;flex-direction:column;gap:12px;min-width:0}
+        #tab-perfil .perfil-notificaciones{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:12px;margin-top:0;padding:15px 16px;border:1px solid #e7edf2;border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(35,55,75,.04)}
         #tab-perfil .perfil-notificaciones h3{margin:0;color:#2c4053;font-size:.92rem;font-weight:650}
         #tab-perfil .perfil-notificaciones p{margin:4px 0 0;color:#8795a2;font-size:.76rem}
         #tab-perfil .perfil-notificaciones .boton{flex:0 0 auto;min-height:38px;padding:8px 13px;border-radius:9px;font-size:.78rem}
@@ -1524,7 +1535,7 @@
 
         <div class="filtros" id="admin-tabs">
             <button class="filtro activo" data-tab="lista" title="Publicaciones" aria-label="Publicaciones"><span class="filtro-icono" aria-hidden="true">📋</span><span class="filtro-label">Publicaciones</span></button>
-            <button class="filtro" data-tab="usuarios" id="tab-usuarios-btn" style="display: none;" title="Usuarios" aria-label="Usuarios"><span class="filtro-icono" aria-hidden="true">👥</span><span class="filtro-label">Usuarios</span></button>
+            <button class="filtro" data-tab="usuarios" id="tab-usuarios-btn" hidden style="display: none;" title="Usuarios" aria-label="Usuarios"><span class="filtro-icono" aria-hidden="true">👥</span><span class="filtro-label">Usuarios</span></button>
             <button class="filtro" data-tab="perfil" title="Mi Perfil" aria-label="Mi Perfil"><span class="filtro-icono" aria-hidden="true">👤</span><span class="filtro-label">Mi Perfil</span></button>
             <button class="filtro" data-tab="desempeno" title="Desempeño de El Barrio" aria-label="Desempeño de El Barrio"><span class="filtro-icono" aria-hidden="true">▥</span><span class="filtro-label">Desempeño de El Barrio</span></button>
             <button class="filtro" data-tab="mis-estadisticas" title="Mis Estadísticas" aria-label="Mis Estadísticas"><span class="filtro-icono" aria-hidden="true">▤</span><span class="filtro-label">Mis Estadísticas</span></button>
@@ -1639,29 +1650,6 @@
         <div id="tab-perfil" class="tab">
             <div class="perfil-page">
                 <div id="perfil-info"></div>
-                <section class="perfil-notificaciones guia-perfil-acceso">
-                    <div>
-                        <span class="perfil-kicker">AYUDA Y ORIENTACIÓN</span>
-                        <h3>Conoce cómo funciona El Barrio</h3>
-                        <p>Consulta nuevamente la guía para explorar avisos, crear tu cuenta y publicar.</p>
-                    </div>
-                    <button type="button" class="notificaciones-toggle guia-abrir-btn" id="abrir-guia-bienvenida">
-                        <span class="guia-abrir-icono" aria-hidden="true">↗</span>
-                        <span class="toggle-label">Consultar guía</span>
-                    </button>
-                </section>
-                <section class="perfil-notificaciones">
-                    <div>
-                        <span class="perfil-kicker">PREFERENCIAS</span>
-                        <h3>Notificaciones</h3>
-                        <p>Recibe avisos relevantes de la actividad de El Barrio.</p>
-                    </div>
-                    <button type="button" class="notificaciones-toggle" id="activar-notificaciones"
-                        role="switch" aria-checked="false" aria-label="Activar notificaciones" title="Activar notificaciones">
-                        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
-                        <span class="toggle-label">Desactivadas</span>
-                    </button>
-                </section>
             </div>
         </div>
 
