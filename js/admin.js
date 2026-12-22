@@ -418,7 +418,6 @@ function actualizarFilaAvisoAdmin(aviso) {
   }
   async function configurarSelectorCategoria() {
     const select=document.getElementById("categoria"), campo=document.getElementById("campo-categoria-publicacion");
-    const ayuda=document.getElementById("ayuda-categoria-publicacion");
     if(!select) return;
     try {
       const permisos=await obtenerPermisosPublicacion();
@@ -428,12 +427,10 @@ function actualizarFilaAvisoAdmin(aviso) {
       });
       select.value=permisos.admin?"varios":(permisos.permitidas.includes("varios")?"varios":permisos.permitidas[0]);
       if(campo) campo.style.display="";
-      if(ayuda) ayuda.textContent=permisos.admin?"Como administrador puedes publicar en cualquiera de las siete categorías.":"Tu cuenta solo puede publicar en las categorías autorizadas por el administrador.";
     } catch(error) {
       select.replaceChildren();
       const option=document.createElement("option"); option.value="varios"; option.textContent="📢 VARIOS"; select.appendChild(option);
       select.disabled=true;
-      if(ayuda) ayuda.textContent=error.message||"No fue posible consultar tus permisos de publicación.";
       console.warn("No se pudieron cargar permisos de publicación:",error);
     }
   }
