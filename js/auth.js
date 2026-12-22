@@ -350,8 +350,12 @@ function inicializarHeaderAuth() {
   if (usuario) {
     if (login) login.style.display = 'none';
     if (userArea) userArea.style.display = 'flex';
+    if (logout) {
+      logout.hidden = false;
+      logout.style.display = 'flex';
+    }
     if (userName) {
-      userName.textContent = '👋 ' + (usuario.nombre || usuario.email || 'Usuario');
+      userName.textContent = 'Panel de ' + (usuario.nombre || usuario.email || 'usuario');
       userName.classList.add('admin-link');
       userName.title = 'Abrir panel de administración';
       userName.setAttribute('role', 'link');
@@ -367,6 +371,10 @@ function inicializarHeaderAuth() {
   } else {
     if (login) login.style.display = 'inline-flex';
     if (userArea) userArea.style.display = 'none';
+    if (logout) {
+      logout.hidden = true;
+      logout.style.display = 'none';
+    }
   }
   actualizarEnlacesAdminHeader(usuario);
 
