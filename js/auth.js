@@ -388,25 +388,33 @@ function inicializarHeaderAuth() {
 
   if (toggle && menu && toggle.dataset.menuInit !== '1') {
     toggle.dataset.menuInit = '1';
-    const cerrar = function () {
+
+    const cerrar = function (devolverFoco = false) {
       menu.classList.remove('menu-open');
       menu.setAttribute('aria-hidden', 'true');
       menu.inert = true;
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Abrir menú');
+      if (devolverFoco) toggle.focus({ preventScroll: true });
     };
+
+    const abrir = function () {
+      menu.inert = false;
+      menu.setAttribute('aria-hidden', 'false');
+      menu.classList.add('menu-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Cerrar menú');
+    };
+
+    cerrar();
     toggle.addEventListener('click', function (event) {
       event.preventDefault();
       event.stopPropagation();
-      if (toggle.getAttribute('aria-expanded') === 'true') {
-        cerrar();
-      } else {
-        menu.inert = false;
-        menu.setAttribute('aria-hidden', 'false');
-        menu.classList.add('menu-open');
-        toggle.setAttribute('aria-expanded', 'true');
-        toggle.setAttribute('aria-label', 'Cerrar menú');
-      }
+      if (toggle.getAttribute('aria-expanded') === 'true') cerrar();
+      else abrir();
+    });
+    menu.addEventListener('click', function (event) {
+      if (event.target.closest('a')) cerrar();
     });
   }
 }
