@@ -172,6 +172,7 @@ async function obtenerMetricasPublicacionesUsuario(client, usuarioId) {
           </div>
         </div>
       </form>`;
+    window.ElBarrioPush?.actualizarPreferencias?.();
     const form = document.getElementById("form-mi-perfil");
     if (form && form.dataset.init !== "1") {
       form.dataset.init = "1";
