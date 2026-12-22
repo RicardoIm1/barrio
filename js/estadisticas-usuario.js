@@ -169,9 +169,8 @@
             </div>
             <div class="eu-panel"><h3>Publicaciones de los últimos 30 días</h3><div class="eu-chart-wrap"><canvas id="eu-chart"></canvas></div></div>
             <div class="eu-panel"><h3>Rendimiento por aviso</h3><div class="eu-tabla-wrap"><table><thead><tr><th scope="col" title="Aviso" aria-label="Aviso">📣</th><th scope="col" title="Estado" aria-label="Estado">🚦</th><th scope="col" class="eu-num" title="Efectividad" aria-label="Efectividad">🎯</th><th scope="col" class="eu-num" title="Vistas" aria-label="Vistas">👁️</th><th scope="col" class="eu-num" title="Votos positivos" aria-label="Votos positivos">👍</th><th scope="col" class="eu-num" title="Votos negativos" aria-label="Votos negativos">👎</th><th scope="col" class="eu-num" title="Comentarios" aria-label="Comentarios">💬</th><th scope="col" class="eu-num" title="Interacciones" aria-label="Interacciones">⚡</th></tr></thead><tbody id="eu-tabla-cuerpo"><tr><td colspan="8" class="eu-vacio">Cargando estadísticas...</td></tr></tbody></table></div></div>`;
-        const nota = footer.querySelector('.dashboard-footnote');
-        if (nota) footer.insertBefore(section, nota);
-        else footer.appendChild(section);
+        footer.innerHTML = '';
+        footer.appendChild(section);
         return section;
     }
 
