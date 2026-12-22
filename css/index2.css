@@ -98,6 +98,8 @@
 
     .hero-button-wrapper { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5; width: 100%; display: flex; justify-content: center; }
     .hero-button-wrapper .btn-login { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); padding: 12px 24px; font-size: 1rem; animation: pulse 2s infinite; white-space: nowrap; }
+    .hero-button-wrapper #btnProbarNotificacion { background: linear-gradient(135deg, rgba(245, 176, 66, 0.68), rgba(255, 140, 66, 0.68)); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); border: 1px solid rgba(255, 255, 255, 0.28); }
+    .hero-button-wrapper #btnProbarNotificacion:hover { background: linear-gradient(135deg, rgba(245, 176, 66, 0.8), rgba(255, 140, 66, 0.8)); }
     @media (max-width: 767px) { .hero-button-wrapper { top: 40%; } .hero-button-wrapper .btn-login { padding: 10px 20px; font-size: 0.85rem; white-space: normal; } }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
     main { padding-top: 0.5rem; }
