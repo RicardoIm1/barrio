@@ -481,8 +481,9 @@
     lista.setAttribute('aria-label','Conversaciones privadas');
     button.setAttribute('aria-label','Actualizar conversaciones');
     button.addEventListener('click', () => mostrarBandeja());
-    panel.querySelector('.presence-content')?.append(button);
-    panel.append(lista);
+    const content = panel.querySelector('.presence-content');
+    if (!content) return;
+    content.append(button, lista);
     mostrarBandeja();
     actualizarContadorNoLeidos();
   }
