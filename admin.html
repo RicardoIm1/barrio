@@ -3789,6 +3789,57 @@
   #tab-perfil .perfil-columna-secundaria > .guia-perfil-acceso{grid-column:4;grid-row:2}
 }
 
+
+
+/* Corrección de ancho real: Mi perfil debe ocupar todo el espacio de escritorio. */
+@media (min-width:1024px) {
+  html body .admin-workspace:has(#tab-perfil.activo) {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding-left:clamp(18px,2vw,34px)!important;
+    padding-right:clamp(18px,2vw,34px)!important;
+    box-sizing:border-box!important;
+  }
+  html body .admin-workspace:has(#tab-perfil.activo) > main.contenedor {
+    grid-column:1!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html body #tab-perfil.activo,
+  html body #tab-perfil.activo .perfil-page,
+  html body #tab-perfil.activo .perfil-layout {
+    display:block;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  html body #tab-perfil.activo .perfil-layout {
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:clamp(12px,1.25vw,22px)!important;
+    align-items:start!important;
+  }
+  html body #tab-perfil.activo .perfil-layout > *,
+  html body #tab-perfil.activo .perfil-columna-secundaria > * {
+    min-width:0!important;
+    max-width:none!important;
+  }
+  html body #tab-perfil.activo .perfil-page {
+    padding:8px 0 28px!important;
+  }
+}
+
 </style>
 
     <script>
