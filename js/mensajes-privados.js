@@ -462,7 +462,7 @@
       button.setAttribute('aria-expanded',String(abrir));
       if(abrir) await mostrarBandeja();
     });
-    panel.querySelector('.presence-copy > div')?.append(button);
+    panel.querySelector('.presence-content')?.append(button);
     panel.append(lista);
     actualizarContadorNoLeidos();
   }
