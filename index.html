@@ -112,10 +112,11 @@
       position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;
       justify-content:center;align-items:center;gap:0;
       padding:24px;background:linear-gradient(135deg,#1e4620 0%,#245f2b 55%,#2b7a2b 100%);
-      opacity:1;visibility:visible;transition:opacity .48s ease,visibility .48s ease;
-      will-change:opacity;
+      opacity:1;visibility:visible;transform:scale(1);
+      transition:opacity 1.15s cubic-bezier(.22,.61,.36,1),visibility 1.15s ease,transform 1.15s cubic-bezier(.22,.61,.36,1);
+      will-change:opacity,transform;
     }
-    .splash-screen.splash-oculto{opacity:0;visibility:hidden;pointer-events:none}
+    .splash-screen.splash-oculto{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.012)}
     .splash-logo{display:block;width:clamp(76px,10vw,104px);height:auto;object-fit:contain;
       filter:drop-shadow(0 7px 18px rgba(0,0,0,.16));animation:splash-logo-breathe 2.2s ease-in-out infinite}
     .splash-message{margin-top:23px;color:#fff;font:500 .9rem/1.4 Inter,Manrope,system-ui,sans-serif;
@@ -129,7 +130,7 @@
     @keyframes splash-text-in{from{opacity:0;transform:translateY(5px)}to{opacity:.92;transform:translateY(0)}}
     @media(prefers-reduced-motion:reduce){
       .splash-logo,.splash-spinner,.splash-message{animation:none!important}
-      .splash-screen{transition:opacity .2s ease,visibility .2s ease}
+      .splash-screen{transition:opacity .35s ease,visibility .35s ease,transform .35s ease}
     }
   </style>
 </head>
@@ -211,7 +212,7 @@
       let portadaHeaderListo = false;
       let splashOcultado = false;
       const splashInicio = performance.now();
-      const SPLASH_DURACION_MINIMA = 850;
+      const SPLASH_DURACION_MINIMA = 1400;
 
       function intentarOcultarSplash(forzar = false) {
         if (splashOcultado) return;
@@ -225,7 +226,7 @@
         const splash = document.getElementById("splash-screen");
         if (!splash) return;
         splash.classList.add("splash-oculto");
-        setTimeout(() => splash.remove(), 550);
+        setTimeout(() => splash.remove(), 1250);
       }
 
       // Salvaguarda: un servicio lento o una conexión interrumpida nunca debe
