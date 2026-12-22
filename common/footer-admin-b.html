@@ -1,0 +1,62 @@
+<footer class="eb-admin-footer" aria-label="Información de El Barrio">
+  <div class="ebaf-shell">
+    <div class="ebaf-main">
+      <div class="ebaf-brand">
+        <a class="ebaf-logo" href="/index.html" aria-label="El Barrio, inicio"><span class="ebaf-mark">e</span><span>el barrio<span class="ebaf-period">.</span></span></a>
+        <p>Una comunidad más conectada comienza con información útil, cercana y compartida.</p>
+        <span class="ebaf-location"><span aria-hidden="true">⌖</span> Puerto Vallarta, Jalisco</span>
+      </div>
+      <div class="ebaf-column">
+        <h3>Plataforma</h3>
+        <a href="/index.html">Ir al inicio</a>
+        <a href="/como-funciona.html">Cómo funciona</a>
+        <a href="/faqs.html">Preguntas frecuentes</a>
+      </div>
+      <div class="ebaf-column">
+        <h3>Comunidad</h3>
+        <a href="/confianza.html">Centro de confianza</a>
+        <a href="/registro.html">Crear una cuenta</a>
+        <a href="/newsletter-admin.html">Boletín vecinal</a>
+      </div>
+      <div class="ebaf-column">
+        <h3>Administración</h3>
+        <a href="/admin.html">Panel de control</a>
+        <a href="/promociones-admin.html">Promociones</a>
+        <a href="/terminos.html">Términos y condiciones</a>
+      </div>
+    </div>
+    <div class="ebaf-bottom">
+      <div class="ebaf-copy"><span>© <span id="admin-footer-year">2026</span> El Barrio.</span><span>Hecho con propósito local por <a href="/jr/">Ricardo</a> y <a href="/deniz/">Mimi</a>.</span></div>
+      <nav class="ebaf-legal" aria-label="Enlaces legales">
+        <a href="/privacidad.html">Privacidad</a>
+        <a href="/cookies.html">Cookies</a>
+        <a href="/legal.html">Aviso legal</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<style>
+.eb-admin-footer{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;border-radius:20px 20px 0 0;background:radial-gradient(ellipse at 12% 0%,rgba(52,152,219,.19),transparent 36%),linear-gradient(135deg,#1d2d3b 0%,#263d50 58%,#1c2d3b 100%);color:#eaf0f4;font-family:Inter,Manrope,system-ui,sans-serif}
+.eb-admin-footer:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.ebaf-shell{position:relative;width:min(1200px,calc(100% - 42px));margin:auto}
+.ebaf-main{display:grid;grid-template-columns:1.65fr repeat(3,minmax(120px,1fr));gap:clamp(22px,4vw,58px);padding:38px 0 32px}
+.ebaf-brand{max-width:310px}
+.ebaf-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 1.28rem/1 Manrope,Inter,sans-serif;letter-spacing:-.045em}
+.ebaf-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#f5b042;color:#263b4d;font:900 1.35rem Manrope,sans-serif}
+.ebaf-period{color:#f5b042}
+.ebaf-brand p{max-width:290px;margin:15px 0 17px;color:#b9c7d1;font-size:.82rem;line-height:1.7}
+.ebaf-location{display:inline-flex;align-items:center;gap:7px;color:#8fa7b8;font-size:.73rem}
+.ebaf-location span{color:#f5b042;font-size:1.05rem}
+.ebaf-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.ebaf-column h3{margin:3px 0 5px;color:#fff;font:750 .76rem Manrope,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.ebaf-column a,.ebaf-legal a{color:#aebfcb;text-decoration:none;font-size:.77rem;transition:color .18s,transform .18s}
+.ebaf-column a:hover,.ebaf-legal a:hover{color:#f5b042;transform:translateX(2px)}
+.ebaf-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:17px 0 20px;border-top:1px solid rgba(220,233,242,.14)}
+.ebaf-copy{display:flex;gap:7px 18px;flex-wrap:wrap;color:#8fa2b1;font-size:.68rem}
+.ebaf-copy a{color:#d8e4eb;text-decoration:none}
+.ebaf-copy a:hover{color:#f5b042}
+.ebaf-legal{display:flex;gap:18px;flex-wrap:wrap}
+.ebaf-legal a{font-size:.68rem}
+@media(max-width:760px){.ebaf-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;padding:30px 0}.ebaf-brand{grid-column:1/-1;max-width:440px}.ebaf-bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.ebaf-shell{width:calc(100% - 30px)}.ebaf-main{gap:25px 16px}.ebaf-column a{font-size:.72rem}.ebaf-legal{gap:13px}}
+</style>
