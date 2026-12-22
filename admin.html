@@ -390,30 +390,29 @@
             padding: 0 18px;
             box-sizing: border-box;
         }
-        .admin-workspace > main.contenedor,
-        .admin-workspace > #footer-container {
+        .admin-workspace > main.contenedor {
             grid-column: 1;
             min-width: 0;
             width: 100%;
             max-width: none;
         }
-        /* El footer ocupa todo el ancho disponible, sin el acolchado del workspace. */
-        .admin-workspace > #footer-container {
-            grid-column: 1 / -1;
-            width: calc(100% + 36px);
+        /* El panel termina antes del footer: este queda fuera del contenedor centrado. */
+        #footer-container {
+            display: block;
+            width: 100%;
             max-width: none;
-            margin: 0 -18px !important;
+            margin: 0 !important;
             padding: 0;
-            min-width: 0;
         }
         #footer-container > .footer-admin-b {
+            display: block;
             width: 100%;
             max-width: none;
             margin: 0 !important;
         }
         .admin-workspace > #chartOnline {
             grid-column: 2;
-            grid-row: 1 / span 2;
+            grid-row: 1;
             position: sticky;
             top: 88px;
             z-index: 5;
@@ -487,13 +486,6 @@
         }
 
         @media (max-width: 1023px) {
-            .admin-workspace > #footer-container {
-                width: calc(100% + 24px);
-                margin: 0 -12px !important;
-            }
-            .admin-workspace > #footer-container > .footer-admin-b {
-                margin: 0 !important;
-            }
             .admin-workspace {
                 display: flex;
                 flex-direction: column;
@@ -1718,9 +1710,8 @@
         </section>
 
     </main>
-    <div id="footer-container"></div>
 
-    <!-- Aside global, independiente de las secciones y del contenido del footer -->
+    <!-- Aside del panel, independiente del footer -->
     <aside class="dashboard-section dashboard-presence admin-presence-feature" id="chartOnline" aria-label="Usuarios conectados ahora">
         <div class="presence-copy">
             <div class="presence-indicator" aria-label="Cantidad de usuarios conectados">
@@ -1735,6 +1726,7 @@
         </div>
     </aside>
     </div>
+    <div id="footer-container"></div>
     
     <!-- MODAL EDITAR - PONER ESTO ANTES DE CUALQUIER SCRIPT QUE LO USE -->
     <div id="modal-editar"
