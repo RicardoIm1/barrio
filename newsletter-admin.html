@@ -1444,35 +1444,34 @@
 
         try {
 
-          await cargarEncabezadoCompartido();
+          // Control de acceso: validar la sesión y el perfil antes de
+          // cargar el encabezado, consultar publicaciones o mostrar el panel.
           if (!window.Auth?.requireAuth) {
-            throw new Error(
-              "No se pudo inicializar la autenticación."
-            );
+            throw new Error("No se pudo inicializar la autenticación.");
           }
 
           const usuario = await window.Auth.requireAuth();
+          const rol = String(usuario?.rol || "").trim().toLowerCase();
+          const autorizado = Boolean(
+            usuario?.id &&
+            usuario?.activo !== false &&
+            rol === "admin"
+          );
 
-          if (!usuario?.id) {
+          if (!autorizado) {
+            const mensaje = usuario?.id
+              ? "Acceso restringido. Este módulo es exclusivo para administradores."
+              : "Necesitas iniciar sesión con una cuenta administradora.";
+            mostrarEstado(mensaje, "error");
 
-            mostrarEstado(
-              "Inicia sesión para acceder al boletín.",
-              "error"
-            );
-
+            // No dejamos el panel disponible ni siquiera manteniendo la URL.
+            window.setTimeout(() => {
+              window.location.replace("/index.html");
+            }, 900);
             return;
           }
 
-          if (String(usuario.rol || "").toLowerCase()
-              !== "admin") {
-
-            mostrarEstado(
-              "Este módulo está reservado para administradores.",
-              "error"
-            );
-
-            return;
-          }
+          await cargarEncabezadoCompartido();
 
           mostrarEstado("Cargando publicaciones...");
 
