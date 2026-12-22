@@ -67,7 +67,22 @@
     style.id = 'eb-mensajes-styles';
     style.textContent = `
 
-      #chartOnline .eb-inbox-list{display:flex;align-items:stretch;gap:9px;width:100%;min-width:0;margin:10px 0 2px;padding:3px 1px 7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+      /* Barra horizontal de mensajería: conversaciones visibles sin abrir la bandeja modal. */
+      #chartOnline.admin-presence-feature{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;width:100%!important;max-width:none!important;margin:0 0 14px!important;padding:9px clamp(12px,2vw,26px)!important;border:0!important;border-bottom:1px solid rgba(23,77,53,.12)!important;border-radius:0!important;background:rgba(248,252,248,.91)!important;box-shadow:0 4px 16px rgba(23,77,53,.07)!important;box-sizing:border-box!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+      #chartOnline .presence-copy{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;width:100%;min-width:0}
+      #chartOnline .presence-indicator{flex:0 0 auto}
+      #chartOnline .presence-content{display:flex!important;align-items:center!important;gap:10px!important;width:100%;min-width:0}
+      #chartOnline .presence-content h4,#chartOnline .presence-hint{display:none!important}
+      #chartOnline .eb-inbox-button{flex:0 0 auto;margin:0!important;padding:7px 11px!important;border:1px solid rgba(23,77,53,.18)!important;background:rgba(255,255,255,.82)!important;color:#174d35!important}
+      #chartOnline .eb-inbox-list{display:flex;align-items:stretch;gap:9px;width:100%;min-width:0;margin:0;padding:3px 2px 5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#c5d9cb transparent}
+      #chartOnline .eb-inbox-list[hidden]{display:flex!important}
+      #chartOnline #onlineUsersList{display:flex;flex:0 0 auto;flex-wrap:nowrap;gap:6px;max-width:28vw;margin:0;padding:0 0 2px;overflow-x:auto;overflow-y:hidden}
+      #chartOnline .eb-online-user{width:auto!important;max-width:150px!important;flex:0 0 auto;padding:6px 9px!important;white-space:nowrap!important;background:rgba(255,255,255,.72);color:#174d35}
+      #chartOnline .eb-inbox-conversation.has-unread{border-color:rgba(194,143,0,.52);background:rgba(255,249,216,.94);animation:ebUnreadPulse 2.8s ease-in-out infinite}
+      #chartOnline .eb-inbox-conversation.has-unread .eb-inbox-unread{background:#e0ad00;color:#263d2d;box-shadow:0 0 0 3px rgba(242,196,0,.15)}
+      @keyframes ebUnreadPulse{0%,100%{box-shadow:0 0 0 0 rgba(213,165,0,0)}50%{box-shadow:0 0 0 3px rgba(213,165,0,.15)}}
+      @media(max-width:700px){#chartOnline.admin-presence-feature{gap:8px!important;padding:8px 10px!important}#chartOnline .presence-copy{gap:8px!important}#chartOnline .presence-content{gap:7px!important}#chartOnline #onlineUsersList{max-width:32vw}#chartOnline .eb-inbox-button{font-size:11px!important;padding:6px 8px!important}#chartOnline .eb-inbox-conversation{flex-basis:190px}}
+      @media(prefers-reduced-motion:reduce){#chartOnline .eb-inbox-conversation.has-unread{animation:none!important}}
       #chartOnline .eb-inbox-list[hidden]{display:none!important}
       #chartOnline .eb-inbox-conversation{display:flex;flex:0 0 245px;min-width:0;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(23,77,53,.14);border-radius:12px;background:rgba(255,255,255,.9);color:#174d35;text-align:left;cursor:pointer;transition:background .18s,border-color .18s}
       #chartOnline .eb-inbox-conversation:hover{background:#fff9d9;border-color:#f2c400}
@@ -292,7 +307,8 @@
     data.forEach(item => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'eb-inbox-conversation';
+      button.className = 'eb-inbox-conversation' + (Number(item.mensajes_no_leidos) > 0 ? ' has-unread' : '');
+      button.setAttribute('aria-label',(item.nombre || 'Vecino') + (Number(item.mensajes_no_leidos) > 0 ? ', ' + item.mensajes_no_leidos + ' mensajes sin leer' : ''));
       const main = document.createElement('span');
       main.className = 'eb-inbox-conversation-main';
       const name = document.createElement('strong');
@@ -446,25 +462,20 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'eb-inbox-button';
-    button.append(document.createTextNode('Mis mensajes'));
+    button.append(document.createTextNode('Mensajes'));
     const count=document.createElement('span');
     count.className='eb-inbox-count';
     count.setAttribute('aria-live','polite');
     button.append(count);
     const lista=document.createElement('div');
     lista.className='eb-inbox-list';
-    lista.hidden=true;
+    lista.hidden=false;
     lista.setAttribute('aria-label','Conversaciones privadas');
-    button.setAttribute('aria-expanded','false');
-    button.addEventListener('click', async () => {
-      const abrir=lista.hidden;
-      lista.hidden=!abrir;
-      button.setAttribute('aria-expanded',String(abrir));
-      if(abrir) await mostrarBandeja();
-    });
+    button.setAttribute('aria-label','Actualizar conversaciones');
+    button.addEventListener('click', () => mostrarBandeja());
     panel.querySelector('.presence-content')?.append(button);
     panel.append(lista);
-    actualizarContadorNoLeidos();
+    mostrarBandeja();
   }
 
   function instalarRealtime() {
@@ -531,7 +542,7 @@
     await abrirConversacionDesdeNotificacion();
     if (intervalo) clearInterval(intervalo);
     intervalo = window.setInterval(() => {
-      if (!document.hidden) { cargarUsuariosConectados(); actualizarContadorNoLeidos(); }
+      if (!document.hidden) { cargarUsuariosConectados(); mostrarBandeja(); actualizarContadorNoLeidos(); }
     }, 20000);
   }
 
