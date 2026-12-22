@@ -15,18 +15,32 @@
 
   <style>
     :root {
-      --primary: #2c3e50;
-      --secondary: #34495e;
-      --blue: #3498db;
-      --gold: #f5b042;
-      --orange: #e67e22;
-      --bg: #f3f6f9;
-      --border: #dce5ec;
-      --text: #263746;
-      --muted: #687b8c;
+      --color-primario: #2c3e50;
+      --color-secundario: #34495e;
+      --color-acento: #3498db;
+      --color-fondo: #f8f9fa;
+      --color-texto: #2c3e50;
+      --color-texto-claro: #7f8c8d;
+      --color-borde: #ecf0f1;
+      --color-error: #e74c3c;
+      --color-exito: #27ae60;
+      --color-urgente: #e67e22;
+      --color-verde: #2b7a2b;
+      --color-naranja: #f5b042;
+      --color-dorado: #d4a043;
+
+      --primary: var(--color-primario);
+      --secondary: var(--color-secundario);
+      --blue: var(--color-acento);
+      --gold: var(--color-naranja);
+      --orange: var(--color-urgente);
+      --bg: var(--color-fondo);
+      --border: var(--color-borde);
+      --text: var(--color-texto);
+      --muted: var(--color-texto-claro);
       --white: #ffffff;
-      --green: #27834a;
-      --red: #c0392b;
+      --green: var(--color-exito);
+      --red: var(--color-error);
     }
 
     * {
@@ -37,7 +51,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif;
       font-size: 15px;
     }
 
@@ -551,7 +565,7 @@
               style="
                 width:100%;
                 padding:11px;
-                border:1px solid #dce5ec;
+                border:1px solid #ecf0f1;
                 border-radius:10px;
                 background:white;
                 color:#2c3e50;
@@ -879,7 +893,7 @@
       function tarjetaEmail(p, destacada = false) {
         const imagen = urlImagen(p.imagen_url);
         const etiqueta = p.urgente ? "URGENTE" : p.destacado ? "DESTACADA" : "";
-        const colorEtiqueta = p.urgente ? "#c0392b" : "#e67e22";
+        const colorEtiqueta = p.urgente ? "#e74c3c" : "#e67e22";
         const titulo = escapar(p.titulo || "Publicación");
         const anchoImagen = destacada ? "610" : "285";
         const tamTitulo = destacada ? "25px" : "18px";
@@ -897,7 +911,7 @@
               </a>
             </td></tr>` : ""}
             <tr><td style="padding:${padding};">
-              ${etiqueta ? `<div style="font-family:Arial,Helvetica,sans-serif;color:${colorEtiqueta};font-size:10px;font-weight:bold;letter-spacing:1px;margin:0 0 7px;">${etiqueta}</div>` : ""}
+              ${etiqueta ? `<div style="font-family:'Inter','Manrope',Arial,Helvetica,sans-serif;color:${colorEtiqueta};font-size:10px;font-weight:bold;letter-spacing:1px;margin:0 0 7px;">${etiqueta}</div>` : ""}
               <div style="font-family:Arial,Helvetica,sans-serif;font-size:${tamTitulo};font-weight:bold;line-height:1.3;color:#2c3e50;margin:0 0 8px;">
                 <a href="${escapar(urlAviso(p.id))}" target="_blank" style="color:#2c3e50;text-decoration:none;">${titulo}</a>
               </div>
@@ -907,7 +921,7 @@
               <div style="font-family:Arial,Helvetica,sans-serif;font-size:${destacada ? "15px" : "13px"};line-height:1.55;color:#405568;margin:0 0 13px;">
                 ${escapar(extracto)}
               </div>
-              ${p.fecha_evento ? `<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#526778;margin:0 0 12px;">Fecha del evento: ${escapar(fecha(p.fecha_evento))}</div>` : ""}
+              ${p.fecha_evento ? `<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#7f8c8d;margin:0 0 12px;">Fecha del evento: ${escapar(fecha(p.fecha_evento))}</div>` : ""}
               <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
                 <td bgcolor="#2c3e50" style="background:#2c3e50;border-radius:7px;">
                   <a href="${escapar(urlAviso(p.id))}" target="_blank"
@@ -975,53 +989,29 @@
             ">
 
             <tr>
-              <td style="
-                background:#2c3e50;
-                padding:28px 24px;
-                text-align:center;
-                color:#ffffff;
-              ">
+              <td style="padding:0;background:#2c3e50;">
+                <a href="${SITE}" target="_blank" style="display:block;text-decoration:none;">
+                  <img
+                    src="${SITE}/img/image_8bd99bdb.webp"
+                    width="650"
+                    alt="El Barrio"
+                    style="display:block;width:100%;max-width:650px;height:auto;border:0;outline:none;text-decoration:none;"
+                  >
+                </a>
+              </td>
+            </tr>
 
-                <div style="
-                  font-size:32px;
-                  font-weight:bold;
-                  color:#ffffff;
-                  letter-spacing:-1px;
-                ">
-                  El <span style="color:#f5b042;">Barrio</span>
-                </div>
-
-                <div style="
-                  height:3px;
-                  width:65px;
-                  background:#f5b042;
-                  margin:15px auto;
-                "></div>
-
-                <div style="
-                  font-size:25px;
-                  font-weight:bold;
-                  color:#ffffff;
-                ">
+            <tr>
+              <td style="background:#2c3e50;padding:23px 24px 25px;text-align:center;color:#ffffff;">
+                <div style="font-family:'Inter','Manrope',Arial,Helvetica,sans-serif;font-size:25px;font-weight:800;line-height:1.25;color:#ffffff;">
                   ${escapar(titulo)}
                 </div>
-
-                <div style="
-                  font-size:15px;
-                  color:#dce5ec;
-                  margin-top:8px;
-                ">
+                <div style="font-family:'Inter','Manrope',Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#ecf0f1;margin-top:8px;">
                   ${escapar(subtitulo)}
                 </div>
-
-                <div style="
-                  font-size:12px;
-                  color:#c1d1de;
-                  margin-top:15px;
-                ">
+                <div style="font-family:'Inter','Manrope',Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;color:#d4a043;margin-top:13px;">
                   ${escapar(fechaBoletin())}
                 </div>
-
               </td>
             </tr>
 
@@ -1061,7 +1051,7 @@
 
             <tr>
               <td style="
-                background:#f1f5f8;
+                background:#f8f9fa;
                 padding:22px;
                 text-align:center;
               ">
