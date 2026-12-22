@@ -112,45 +112,7 @@
         // El menú y la sesión del encabezado tienen un único inicializador en auth.js.
         window.inicializarHeaderAuth?.();
 
-        // Estos scripts se inicializan aquí: los scripts insertados con innerHTML no se ejecutan.
-        const loginLink = container.querySelector('#login-link');
-        const userArea = container.querySelector('#user-area');
-        const userName = container.querySelector('#user-name');
-        const logoutLink = container.querySelector('#cerrar-sesion');
-        const usuario = usuarioConSesion();
-        if (usuario) {
-          if (loginLink) loginLink.style.display = 'none';
-          if (userArea) userArea.style.display = 'flex';
-          if (userName) {
-            userName.textContent = '👋 ' + (usuario.nombre || usuario.email || 'Usuario');
-            userName.classList.add('admin-link');
-            userName.title = 'Abrir panel de administración';
-            userName.setAttribute('role', 'link');
-            userName.setAttribute('tabindex', '0');
-            userName.onclick = () => { window.location.href = '/admin.html'; };
-            userName.onkeydown = (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); window.location.href = '/admin.html'; } };
-          }
-        } else {
-          if (loginLink) loginLink.style.display = 'inline-flex';
-          if (userArea) userArea.style.display = 'none';
-        }
-        if (logoutLink && !logoutLink.dataset.logoutInit) {
-          logoutLink.dataset.logoutInit = '1';
-          logoutLink.addEventListener('click', async (event) => {
-            event.preventDefault();
-            try {
-              let client = window.__elBarrioSupabaseClient || null;
-              if (!client && typeof window.obtenerSupabaseClient === 'function') client = await window.obtenerSupabaseClient();
-              if (client && client.auth && client.auth.signOut) await client.auth.signOut();
-            } catch (error) {
-              console.warn('No se pudo cerrar la sesión de Supabase:', error);
-            } finally {
-              localStorage.removeItem('usuario');
-              localStorage.removeItem('api_key');
-              window.location.href = '/index.html';
-            }
-          });
-        }
+        // La sesión, permisos y cierre de sesión del encabezado los gestiona auth.js.
 
         const buscadorHeader = container.querySelector('#buscador-input-header');
         const contenedorBuscador = buscadorHeader?.closest('.header-buscador');
