@@ -155,6 +155,7 @@
   }
 
   async function iniciar(){
+    if (typeof window.cargarHeaderCompartido === 'function') await window.cargarHeaderCompartido();
     client=await obtenerSupabaseClient();
     usuario=await Auth.requireAuth();
     if(!usuario){window.location.href='/login.html?redirect='+encodeURIComponent('/promocionar.html');return;}
