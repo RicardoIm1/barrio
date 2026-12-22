@@ -397,6 +397,20 @@
             width: 100%;
             max-width: none;
         }
+        /* El footer ocupa todo el ancho disponible, sin el acolchado del workspace. */
+        .admin-workspace > #footer-container {
+            grid-column: 1 / -1;
+            width: calc(100% + 36px);
+            max-width: none;
+            margin: 0 -18px !important;
+            padding: 0;
+            min-width: 0;
+        }
+        #footer-container > .footer-admin-b {
+            width: 100%;
+            max-width: none;
+            margin: 0 !important;
+        }
         .admin-workspace > #chartOnline {
             grid-column: 2;
             grid-row: 1 / span 2;
@@ -473,6 +487,13 @@
         }
 
         @media (max-width: 1023px) {
+            .admin-workspace > #footer-container {
+                width: calc(100% + 24px);
+                margin: 0 -12px !important;
+            }
+            .admin-workspace > #footer-container > .footer-admin-b {
+                margin: 0 !important;
+            }
             .admin-workspace {
                 display: flex;
                 flex-direction: column;
