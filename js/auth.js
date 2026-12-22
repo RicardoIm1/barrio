@@ -262,6 +262,11 @@ function actualizarEnlacesAdminHeader(usuario) {
     link.hidden = !esAdmin;
     link.style.display = esAdmin ? 'flex' : 'none';
   });
+
+  document.querySelectorAll('.admin-only-footer-link').forEach(link => {
+    link.hidden = !esAdmin;
+    link.style.display = esAdmin ? 'inline-block' : 'none';
+  });
 }
 
 function guardarCompatibilidad(usuario, session) {
