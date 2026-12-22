@@ -404,25 +404,28 @@
     desactivar: desactivarPush,
     alternar: alternarPush,
     sincronizar: sincronizarPushSiYaExiste,
+    actualizarPreferencias: actualizarBotonPreferencias,
   };
 
   document.addEventListener("DOMContentLoaded", () => {
     if (preferenciasPushActivas()) sincronizarPushSiYaExiste();
-    const botonActivar = document.getElementById("activar-notificaciones");
-    if (botonActivar) {
-      botonActivar.addEventListener("click", async () => {
-        botonActivar.disabled = true;
-        try {
-          await alternarPush();
-        } catch (error) {
-          console.error("Web Push:", error);
-          if (typeof showToast === "function") showToast("No se pudo cambiar la preferencia de notificaciones.", 2500);
-        } finally {
-          botonActivar.disabled = false;
-          actualizarBotonPreferencias();
-        }
-      });
-    }
+
+    // Delegación: el control vive dentro de Mi Perfil y se crea dinámicamente.
+    document.addEventListener("click", async (event) => {
+      const botonActivar = event.target?.closest?.("#activar-notificaciones");
+      if (!botonActivar) return;
+      botonActivar.disabled = true;
+      try {
+        await alternarPush();
+      } catch (error) {
+        console.error("Web Push:", error);
+        if (typeof showToast === "function") showToast("No se pudo cambiar la preferencia de notificaciones.", 2500);
+      } finally {
+        botonActivar.disabled = false;
+        actualizarBotonPreferencias();
+      }
+    });
+
     actualizarBotonPreferencias();
     setTimeout(actualizarControlPush, 500);
   });
