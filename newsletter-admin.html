@@ -1097,67 +1097,85 @@
         const destacada = nivel === "destacado";
         const urgente = nivel === "urgente";
         const etiqueta = urgente ? "URGENTE" : destacada ? "DESTACADA" : "";
-        const colorEtiqueta = urgente ? "#c44732" : "#b7791f";
+        const colorEtiqueta = urgente ? "#ffd0c7" : "#ffe0a3";
         const titulo = escapar(p.titulo || "Publicación");
         const enlaceAviso = escapar(urlAviso(p.id));
-        const anchoImagen = destacada ? "1040" : "520";
-        const altoImagen = destacada ? "230px" : urgente ? "145px" : "115px";
+        const altoCard = destacada ? "390px" : urgente ? "330px" : "290px";
         const tamTitulo = destacada ? "26px" : urgente ? "20px" : "17px";
         const tamTexto = destacada ? "15px" : urgente ? "14px" : "13px";
-        const padding = destacada ? "22px" : urgente ? "17px" : "14px";
+        const padding = destacada ? "24px" : urgente ? "18px" : "15px";
         const radio = destacada ? "18px" : "15px";
-        const extracto = resumen(p.contenido, destacada ? 430 : urgente ? 280 : 210);
+        const extracto = resumen(p.contenido, destacada ? 300 : urgente ? 190 : 135);
+        const fondoImagen = imagen
+          ? `background-image:linear-gradient(180deg,rgba(8,20,12,.12) 0%,rgba(8,20,12,.82) 100%),url('${escapar(imagen)}');background-position:center center;background-size:cover;background-repeat:no-repeat;`
+          : "background-image:linear-gradient(145deg,#263b2d,#101d15);";
 
-        const bloqueMultimedia = imagen ? `
-            <tr><td style="padding:0;border-radius:${radio} ${radio} 0 0;overflow:hidden;">
-              <a href="${enlaceAviso}" target="_blank" style="display:block;text-decoration:none;border-radius:${radio} ${radio} 0 0;overflow:hidden;">
-                <img src="${escapar(imagen)}" width="${anchoImagen}" alt="${titulo}${tieneVideo ? " · Ver video" : ""}"
-                  style="display:block;width:100%;max-width:${anchoImagen}px;height:${altoImagen};object-fit:cover;border:0;outline:none;text-decoration:none;border-radius:${radio} ${radio} 0 0;">
-              </a>
-            </td></tr>` : tieneVideo ? `
-            <tr><td align="center" valign="middle" bgcolor="#edf3f5"
-              style="height:${altoImagen};padding:18px 12px;background:#edf3f5;border-radius:${radio} ${radio} 0 0;">
-              <a href="${enlaceAviso}" target="_blank" style="display:inline-block;color:#2c3e50;text-decoration:none;font-family:Arial,Helvetica,sans-serif;">
-                <span style="display:inline-block;width:42px;height:42px;line-height:42px;border-radius:50%;background:#2c3e50;color:#ffffff;font-size:19px;text-align:center;">&#9654;</span>
-                <br><span style="display:inline-block;margin-top:9px;font-size:11px;font-weight:bold;letter-spacing:1.5px;color:#526777;">VIDEO DISPONIBLE</span>
-              </a>
-            </td></tr>` : "";
+        const contenido = `
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+            style="width:100%;height:${altoCard};border-collapse:collapse;">
+            <tr>
+              <td valign="bottom" style="height:${altoCard};padding:${padding};vertical-align:bottom;background-color:#18291d;background-image:linear-gradient(180deg,rgba(8,20,12,.12) 0%,rgba(8,20,12,.86) 100%);">
+                ${etiqueta ? `<div style="font-family:Arial,Helvetica,sans-serif;color:${colorEtiqueta};font-size:10px;font-weight:bold;letter-spacing:1.2px;margin:0 0 8px;">${etiqueta}</div>` : ""}
+                ${tieneVideo ? `<div style="font-family:Arial,Helvetica,sans-serif;color:#d9edf5;font-size:10px;font-weight:bold;letter-spacing:1px;margin:0 0 7px;">▶ VIDEO</div>` : ""}
+                <div style="font-family:Arial,Helvetica,sans-serif;font-size:${tamTitulo};font-weight:bold;line-height:1.25;color:#ffffff;margin:0 0 8px;">
+                  <a href="${enlaceAviso}" target="_blank" style="color:#ffffff;text-decoration:none;">${titulo}</a>
+                </div>
+                <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;color:#e1e9e2;margin:0 0 8px;">
+                  ${escapar(p.categoria || "General")}${p.ubicacion ? " · " + escapar(p.ubicacion) : ""}
+                </div>
+                <div style="font-family:Arial,Helvetica,sans-serif;font-size:${tamTexto};line-height:1.45;color:#f0f3ef;margin:0 0 10px;">
+                  ${escapar(extracto)}
+                </div>
+                ${p.fecha_evento ? `<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#e1e9e2;margin:0 0 10px;">Fecha del evento: ${escapar(fecha(p.fecha_evento))}</div>` : ""}
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+                  <tr>
+                    <td align="center" valign="middle" bgcolor="#ffffff"
+                      style="background:#ffffff;border:1px solid #ffffff;border-radius:8px;mso-padding-alt:9px 13px;">
+                      <a href="${enlaceAviso}" target="_blank"
+                        style="display:inline-block;padding:9px 13px;border-radius:8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;line-height:1.3;color:#0C3E1C;text-decoration:none;text-align:center;white-space:nowrap;">
+                        <font color="#0C3E1C">${tieneVideo ? "Ver publicación y video" : "Ver publicación"}&nbsp;›</font>
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>`;
+
+        if (imagen) {
+          return `
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+              style="width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dce4dc;border-radius:${radio};overflow:hidden;background-color:#18291d;">
+              <tr>
+                <td width="100%" height="${altoCard}" valign="bottom" background="${escapar(imagen)}"
+                  style="width:100%;height:${altoCard};vertical-align:bottom;border-radius:${radio};overflow:hidden;${fondoImagen}">
+                  ${contenido}
+                </td>
+              </tr>
+            </table>`;
+        }
+
+        if (tieneVideo) {
+          return `
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+              style="width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dce4dc;border-radius:${radio};overflow:hidden;background:#263b2d;">
+              <tr><td valign="bottom" style="height:${altoCard};padding:0;border-radius:${radio};">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr><td align="center" style="padding:15px 12px 0;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px;">▶ VIDEO DISPONIBLE</td></tr>
+                  <tr><td>${contenido}</td></tr>
+                </table>
+              </td></tr>
+            </table>`;
+        }
 
         return `
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-            style="width:100%;border-collapse:separate;border-spacing:0;background:#ffffff;border:1px solid #e5eae5;border-radius:${radio};overflow:hidden;">
-            ${bloqueMultimedia}
-            <tr><td style="padding:${padding};">
-              ${etiqueta ? `<div style="font-family:'Inter','Manrope',Arial,Helvetica,sans-serif;color:${colorEtiqueta};font-size:10px;font-weight:bold;letter-spacing:1px;margin:0 0 6px;">${etiqueta}</div>` : ""}
-              ${tieneVideo ? `<div style="font-family:Arial,Helvetica,sans-serif;color:#477083;font-size:10px;font-weight:bold;letter-spacing:1px;margin:0 0 6px;">VIDEO</div>` : ""}
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:${tamTitulo};font-weight:bold;line-height:1.3;color:#26352b;margin:0 0 7px;">
-                <a href="${enlaceAviso}" target="_blank" style="color:#26352b;text-decoration:none;">${titulo}</a>
-              </div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.45;color:#78827a;margin:0 0 7px;">
-                ${escapar(p.categoria || "General")}${p.ubicacion ? " · " + escapar(p.ubicacion) : ""}
-              </div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:${tamTexto};line-height:1.55;color:#536057;margin:0 0 10px;">
-                ${escapar(extracto)}
-              </div>
-              ${p.fecha_evento ? `<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#7f8c8d;margin:0 0 9px;">Fecha del evento: ${escapar(fecha(p.fecha_evento))}</div>` : ""}
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
-                <tr>
-                  <td align="center" valign="middle" bgcolor="#0C3E1C"
-                    style="background-color:#0C3E1C;border:1px solid #0C3E1C;border-radius:9px;mso-padding-alt:10px 15px;">
-                    <a href="${enlaceAviso}" target="_blank" bgcolor="#0C3E1C"
-                      style="display:inline-block;background-color:#0C3E1C;padding:10px 15px;border:1px solid #0C3E1C;border-radius:8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;line-height:1.3;color:#FFFFFF;text-decoration:none;text-align:center;white-space:nowrap;">
-                      <font color="#FFFFFF" style="color:#FFFFFF;text-decoration:none;">
-                        <span style="color:#FFFFFF !important;background-color:#0C3E1C;">${tieneVideo ? "Ver publicación y video" : "Ver publicación"}&nbsp;›</span>
-                      </font>
-                    </a>
-                  </td>
-                </tr>
-              </table>
-            </td></tr>
+            style="width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dce4dc;border-radius:${radio};overflow:hidden;background:#263b2d;">
+            <tr><td>${contenido}</td></tr>
           </table>`;
       }
 
-      function generarMosaicoEmail(posts) {
+            function generarMosaicoEmail(posts) {
         if (!posts.length) return "";
 
         // Jerarquía editorial: destacados a todo lo ancho; urgentes y normales en tiles de dos columnas.
