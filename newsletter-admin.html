@@ -7,6 +7,9 @@
 
   <title>Boletín Vecinal | El Barrio</title>
 
+  <link rel="stylesheet" href="/css/estilo.css">
+  <link rel="stylesheet" href="/css/index2.css?v=20261221-4">
+  <script src="/common/header-atmosfera.js?v=20261221-1"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/api.js"></script>
 
@@ -432,20 +435,7 @@
 
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div>
-        <div class="brand">
-          El <span>Barrio</span>
-        </div>
-        <small>Administración editorial</small>
-      </div>
-
-      <a class="back-link" href="/admin.html">
-        ← Panel
-      </a>
-    </div>
-  </header>
+  <div id="header-container"></div>
 
   <main class="container">
 
@@ -1360,9 +1350,28 @@
 
       }
 
+      async function cargarEncabezadoCompartido() {
+        const contenedor = $("header-container");
+        if (!contenedor) throw new Error("No se encontró el contenedor del encabezado.");
+
+        const respuesta = await fetch("/common/header.html", { cache: "no-cache" });
+        if (!respuesta.ok) throw new Error("No se pudo cargar el encabezado compartido.");
+
+        contenedor.innerHTML = await respuesta.text();
+
+        if (typeof window.inicializarAtmosferaHeader === "function") {
+          window.inicializarAtmosferaHeader(contenedor);
+        }
+        if (typeof window.inicializarHeaderAuth === "function") {
+          window.inicializarHeaderAuth();
+        }
+      }
+
       async function iniciar() {
 
         try {
+
+          await cargarEncabezadoCompartido();
 
           if (!window.Auth?.requireAuth) {
             throw new Error(
