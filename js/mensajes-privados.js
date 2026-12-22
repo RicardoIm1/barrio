@@ -99,6 +99,13 @@
         #chartOnline.admin-presence-feature .eb-inbox-list[hidden]{display:none!important}
         #chartOnline.admin-presence-feature .eb-inbox-conversation{flex:0 0 240px!important;width:240px!important;min-width:240px!important;max-width:240px!important;min-height:38px!important;padding:5px 14px!important}
         #chartOnline.admin-presence-feature .eb-inbox-empty{padding:5px 12px!important}
+        /* Escritorio: reservar ancho real para la bandeja, sin colapsar el contenido flex. */
+        #chartOnline.admin-presence-feature .presence-copy{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;width:100%!important;min-width:0!important}
+        #chartOnline.admin-presence-feature .presence-indicator{display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:max-content!important}
+        #chartOnline.admin-presence-feature .presence-content{display:flex!important;flex:1 1 auto!important;flex-direction:row!important;align-items:center!important;width:calc(100% - 110px)!important;min-width:0!important;max-width:none!important;overflow:hidden!important}
+        #chartOnline.admin-presence-feature .eb-inbox-button{display:inline-flex!important;flex:0 0 auto!important;width:auto!important}
+        #chartOnline.admin-presence-feature .eb-inbox-list{display:flex!important;visibility:visible!important;flex:1 1 auto!important;width:1px!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important}
+        #chartOnline.admin-presence-feature .eb-inbox-list[hidden]{display:none!important}
       }
       @media(max-width:1023px){
         #chartOnline.admin-presence-feature{padding:5px 9px!important;margin:0 0 7px!important}
