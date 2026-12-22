@@ -194,15 +194,51 @@
       const toggle = container.querySelector('#header-menu-toggle');
       const acciones = container.querySelector('#header-acciones');
       if (!toggle || !acciones || toggle.dataset.menuInit === '1') return;
+
       toggle.dataset.menuInit = '1';
-      const cerrar = () => { acciones.classList.remove('menu-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Abrir menú'); };
-      toggle.addEventListener('click', () => {
+
+      const cerrar = (devolverFoco = false) => {
+        acciones.classList.remove('menu-open');
+        acciones.setAttribute('aria-hidden', 'true');
+        acciones.inert = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menú');
+        if (devolverFoco) toggle.focus({ preventScroll: true });
+      };
+
+      const abrir = () => {
+        acciones.inert = false;
+        acciones.setAttribute('aria-hidden', 'false');
+        acciones.classList.add('menu-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Cerrar menú');
+      };
+
+      // Mantiene el estado inicial coherente con el HTML compartido.
+      cerrar();
+
+      toggle.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
         if (toggle.getAttribute('aria-expanded') === 'true') cerrar();
-        else { acciones.classList.add('menu-open'); toggle.setAttribute('aria-expanded', 'true'); toggle.setAttribute('aria-label', 'Cerrar menú'); }
+        else abrir();
       });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
-      document.addEventListener('pointerdown', e => { if (!acciones.contains(e.target) && !toggle.contains(e.target)) cerrar(); });
-      window.addEventListener('resize', () => { if (window.innerWidth > 768) cerrar(); });
+
+      acciones.addEventListener('click', event => {
+        if (event.target.closest('a')) cerrar();
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') cerrar(true);
+      });
+
+      document.addEventListener('pointerdown', event => {
+        if (!acciones.contains(event.target) && !toggle.contains(event.target)) cerrar();
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) cerrar();
+      });
     },
 
     mostrarMensaje(mensaje, tipo = 'info') {
