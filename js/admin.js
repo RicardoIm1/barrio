@@ -264,6 +264,8 @@ async function obtenerMetricasPublicacionesUsuario(client, usuarioId) {
     );
     if (tabName === "perfil" && typeof window.cargarPerfilAdmin === "function")
       window.cargarPerfilAdmin();
+    document.dispatchEvent(new CustomEvent("elbarrio:admin-tab-change", { detail: { tab: tabName } }));
+    if (tabName === "desempeno" || tabName === "mis-estadisticas") requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
     console.log(`📑 Pestaña admin activa: ${tabName}`);
   }
   function instalar() {
@@ -960,15 +962,15 @@ function actualizarFilaAvisoAdmin(aviso) {
   }
 
   function observar() {
-    const contenedor = document.getElementById("footer-container");
+    const contenedor = document.getElementById("tab-desempeno");
     if (!contenedor) return;
     const iniciar = () => {
-      if (!document.querySelector(".dashboard-footer")) return;
+      if (!contenedor.querySelector(".dashboard-footer")) return;
       if (!timer) timer = setInterval(cargar, 30000);
       cargar();
     };
     const obs = new MutationObserver(() => {
-      if (document.querySelector(".dashboard-footer")) {
+      if (contenedor.querySelector(".dashboard-footer")) {
         obs.disconnect();
         iniciar();
       }
@@ -1597,25 +1599,29 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 if (typeof UI !== "undefined" && UI.cargarHeader) UI.cargarHeader();
-fetch("/common/footer-admin.html?v=20261110-2")
-  .then((response) => (response.ok ? response.text() : Promise.reject()))
-  .then((data) => {
-    const footerContainer = document.getElementById("footer-container");
+(async function cargarPanelesYFooterAdmin() {
+  const panelDesempeno = document.getElementById("tab-desempeno");
+  const footerContainer = document.getElementById("footer-container");
+  try {
+    const [dashboardResponse, footerResponse] = await Promise.all([
+      fetch("/common/footer-admin.html?v=20261222-tabs1"),
+      fetch("/common/footer-admin-b.html?v=20261222-1")
+    ]);
+    if (!dashboardResponse.ok || !footerResponse.ok) throw new Error("No se pudieron cargar los componentes administrativos");
+    const [dashboardHtml, footerHtml] = await Promise.all([dashboardResponse.text(), footerResponse.text()]);
+    if (panelDesempeno) panelDesempeno.innerHTML = dashboardHtml;
     if (footerContainer) {
-      footerContainer.innerHTML = data;
-      const yearSpan = footerContainer.querySelector("#copyright-year");
-      if (yearSpan)
-        yearSpan.innerHTML = `&copy; ${new Date().getFullYear()} - El Barrio. Todos los derechos reservados.`;
-      const scripts = footerContainer.querySelectorAll("script");
-      scripts.forEach((oldScript) => {
-        const newScript = document.createElement("script");
-        newScript.textContent = oldScript.textContent;
-        document.body.appendChild(newScript);
-        oldScript.remove();
-      });
+      footerContainer.innerHTML = footerHtml;
+      const yearSpan = footerContainer.querySelector("#admin-footer-year");
+      if (yearSpan) yearSpan.textContent = new Date().getFullYear();
     }
-  })
-  .catch(() => console.log("Footer no disponible"));
+    document.dispatchEvent(new CustomEvent("elbarrio:admin-panels-ready"));
+  } catch (error) {
+    console.error("No se pudieron cargar los paneles del administrador:", error);
+    if (panelDesempeno) panelDesempeno.innerHTML = '<div class="admin-panel-loading">No fue posible cargar el desempeño de la plataforma.</div>';
+    if (footerContainer) footerContainer.innerHTML = '<footer class="admin-footer-error">El Barrio · Panel administrativo</footer>';
+  }
+})();
 console.log("✅ Script de administración cargado - Conectado a API real");
 
 
