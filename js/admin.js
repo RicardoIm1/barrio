@@ -1615,6 +1615,7 @@ if (typeof UI !== "undefined" && UI.cargarHeader) UI.cargarHeader();
       const yearSpan = footerContainer.querySelector("#admin-footer-year");
       if (yearSpan) yearSpan.textContent = new Date().getFullYear();
     }
+    window.__ELBARRIO_ADMIN_PANELS_READY__ = true;
     document.dispatchEvent(new CustomEvent("elbarrio:admin-panels-ready"));
   } catch (error) {
     console.error("No se pudieron cargar los paneles del administrador:", error);
