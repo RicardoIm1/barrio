@@ -37,7 +37,6 @@
         <div class="header-acciones" id="header-acciones" aria-hidden="true" inert>
             <div class="user-area" id="user-area" style="display:none;">
                 <span class="user-name" id="user-name"></span>
-                <a href="#" id="cerrar-sesion" class="btn-logout" aria-label="Cerrar sesión" title="Cerrar sesión"><span class="btn-text">Cerrar Sesión</span></a>
             </div>
             <a href="/login.html" id="login-link" class="btn-login">🔑 <span class="btn-text">Iniciar sesión</span></a>
             <nav class="header-menu-links" aria-label="Información de El Barrio">
@@ -47,6 +46,7 @@
                 <a href="/promociones-admin.html" class="admin-only-menu-link" hidden>🧾 Gestión de promociones</a>
                 <a href="/consumo.html" class="admin-only-menu-link" hidden>📊 Consumo de infraestructura</a>
             </nav>
+            <a href="#" id="cerrar-sesion" class="btn-logout" aria-label="Cerrar sesión" title="Cerrar sesión" hidden><span class="btn-text">Cerrar sesión</span></a>
         </div>
     </div>
 </header>
@@ -76,6 +76,29 @@
     .header-acciones .btn-login,.header-acciones .btn-logout { justify-content:center; width:100%; min-height:42px; }\n    .header-acciones .btn-logout { color:#34495e !important; border:1px solid rgba(212,160,67,.65) !important; background:rgba(255,255,255,.78) !important; }
     .header-menu-links { display:flex; flex-direction:column; gap:4px; padding-top:9px; border-top:1px solid rgba(212,160,67,.38); }
     .header-menu-links a.admin-only-menu-link[hidden] { display:none !important; }
+    .header-acciones .btn-logout[hidden] { display:none !important; }
+    .header-acciones > .btn-logout {
+        align-self:flex-end;
+        width:auto !important;
+        min-height:30px !important;
+        margin-top:3px;
+        padding:5px 10px !important;
+        border:1px solid rgba(108,122,137,.18) !important;
+        border-radius:9px;
+        background:transparent !important;
+        color:#7b8792 !important;
+        font-size:.76rem;
+        font-weight:500;
+        opacity:.82;
+        box-shadow:none !important;
+        transition:background .2s ease,color .2s ease,opacity .2s ease;
+    }
+    .header-acciones > .btn-logout:hover,
+    .header-acciones > .btn-logout:focus-visible {
+        background:rgba(108,122,137,.08) !important;
+        color:#526170 !important;
+        opacity:1;
+    }
     .header-menu-links a { display:flex; align-items:center; min-height:44px; padding:10px 13px; border-radius:12px; color:#34495e; text-decoration:none; font-size:.9rem; font-weight:600; transition:background .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),color .22s ease; }
     .header-menu-links a:hover,.header-menu-links a:focus-visible { background:linear-gradient(100deg,rgba(245,176,66,.20),rgba(125,172,191,.16)); color:#243746; transform:translateX(3px); }\n    @media (prefers-reduced-motion:reduce) { .header-menu-toggle,.header-menu-icon i,.header-acciones,.header-menu-links a { transition:none !important; } }
     .header-menu-toggle:focus-visible,.header-acciones a:focus-visible,.header-acciones .user-name:focus-visible { outline:3px solid #f5b042; outline-offset:3px; }
