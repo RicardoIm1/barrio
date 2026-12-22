@@ -1,6 +1,7 @@
 <footer class="footer footer-admin-b" aria-label="Información de El Barrio">
     <div class="contenedor footer-contenido">
         <div class="footer-columna">
+            <img class="footer-logo" src="https://elbarrio.me/icons/logo-elbarrio.png" alt="El Barrio">
             <h4>El Barrio</h4>
             <p>Una comunidad más conectada comienza con información útil, cercana y compartida.</p>
             <p class="footer-admin-location">Puerto Vallarta, Jalisco</p>
@@ -50,18 +51,16 @@
 </footer>
 <style>
 .footer-admin-b { margin:30px 0 0; }
-.footer-admin-b::before {
-    content:"";
-    position:absolute;
-    z-index:-1;
-    pointer-events:none;
-    width:clamp(190px,29vw,360px);
-    aspect-ratio:1;
-    right:4%;
-    top:4%;
-    opacity:.075;
-    background:url('/img/EL-BARRIO-WEBP.webp') center / contain no-repeat;
-    filter:grayscale(1) brightness(2.4);
+.footer-admin-b .footer-logo {
+    display:block;
+    width:112px;
+    height:auto;
+    max-height:76px;
+    object-fit:contain;
+    object-position:left center;
+    margin:0 0 18px;
+    opacity:1;
+    filter:none;
 }
 .footer-admin-b .footer-contenido { grid-template-columns:1.5fr repeat(3,minmax(0,1fr)); }
 .footer-admin-b .footer-admin-location { margin-top:12px; color:#929eaa; font-size:.82rem; }
