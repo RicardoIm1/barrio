@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="/css/estilo.css">
   <link rel="stylesheet" href="/css/index2.css?v=20261221-4">
   <script src="/common/header-atmosfera.js?v=20261221-1"></script>
-  <script src="/common/header-init.js?v=20261221-footer1"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/api.js"></script>
 
@@ -148,7 +147,7 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       align-items: start;
     }
@@ -358,7 +357,7 @@
     }
 
     #email-preview {
-      max-width: 650px;
+      max-width: 1100px;
       margin: auto;
     }
 
@@ -792,7 +791,6 @@
 
   </main>
 
-  <div id="footer-container"></div>
 
   <script>
     (() => {
@@ -1028,14 +1026,14 @@
         const etiqueta = urgente ? "URGENTE" : destacada ? "DESTACADA" : "";
         const colorEtiqueta = urgente ? "#c44732" : "#b7791f";
         const titulo = escapar(p.titulo || "Publicación");
-        const anchoImagen = destacada ? "1040" : urgente ? "520" : "340";
-        const tamTitulo = destacada ? "28px" : urgente ? "22px" : "18px";
-        const padding = destacada ? "26px" : urgente ? "20px" : "16px";
-        const extracto = resumen(p.contenido, destacada ? 560 : urgente ? 360 : 230);
+        const anchoImagen = destacada ? "1040" : "520";
+        const tamTitulo = destacada ? "32px" : urgente ? "24px" : "21px";
+        const padding = destacada ? "30px" : urgente ? "24px" : "22px";
+        const extracto = resumen(p.contenido, destacada ? 600 : urgente ? 430 : 340);
 
         return `
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-            style="width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #e5eae5;border-radius:16px;">
+            style="width:100%;border-collapse:separate;border-spacing:0;background:#ffffff;border:1px solid #e5eae5;border-radius:20px;overflow:hidden;">
             ${imagen ? `
             <tr><td style="padding:0;border-radius:14px 14px 0 0;overflow:hidden;">
               <a href="${escapar(urlAviso(p.id))}" target="_blank" style="display:block;text-decoration:none;border-radius:14px 14px 0 0;overflow:hidden;">
@@ -1051,7 +1049,7 @@
               <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#78827a;margin:0 0 9px;">
                 ${escapar(p.categoria || "General")}${p.ubicacion ? " · " + escapar(p.ubicacion) : ""}
               </div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:${destacada ? "15px" : "13px"};line-height:1.55;color:#536057;margin:0 0 13px;">
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:${destacada ? "17px" : urgente ? "16px" : "15px"};line-height:1.65;color:#536057;margin:0 0 13px;">
                 ${escapar(extracto)}
               </div>
               ${p.fecha_evento ? `<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#7f8c8d;margin:0 0 12px;">Fecha del evento: ${escapar(fecha(p.fecha_evento))}</div>` : ""}
@@ -1068,8 +1066,7 @@
       function generarMosaicoEmail(posts) {
         if (!posts.length) return "";
 
-        // Prioridad visual: destacado (ancho completo), urgente (dos columnas),
-        // normal (tres columnas). Se conserva el orden dentro de cada grupo.
+        // Jerarquía editorial: destacados a todo lo ancho; urgentes y normales en tiles de dos columnas.
         const destacados = posts.filter(p => p.destacado);
         const urgentes = posts.filter(p => !p.destacado && p.urgente);
         const normales = posts.filter(p => !p.destacado && !p.urgente);
@@ -1078,7 +1075,7 @@
         destacados.forEach(p => {
           html += `
             <tr>
-              <td colspan="3" width="100%" valign="top" style="width:100%;padding:0 6px 18px;">
+              <td colspan="2" width="100%" valign="top" style="width:100%;padding:0 8px 20px;">
                 ${tarjetaEmail(p, "destacado")}
               </td>
             </tr>`;
@@ -1086,22 +1083,22 @@
 
         for (let i = 0; i < urgentes.length; i += 2) {
           const celdas = urgentes.slice(i, i + 2).map(p => `
-            <td width="50%" valign="top" style="width:50%;padding:0 6px 16px;">
+            <td width="50%" valign="top" style="width:50%;padding:0 8px 18px;">
               ${tarjetaEmail(p, "urgente")}
             </td>`);
           if (celdas.length === 1) {
-            celdas.push('<td width="50%" style="width:50%;padding:0 6px 16px;"></td>');
+            celdas.push('<td width="50%" style="width:50%;padding:0 8px 18px;"></td>');
           }
           html += `<tr>${celdas.join("")}</tr>`;
         }
 
-        for (let i = 0; i < normales.length; i += 3) {
-          const celdas = normales.slice(i, i + 3).map(p => `
-            <td width="33.333%" valign="top" style="width:33.333%;padding:0 6px 14px;">
+        for (let i = 0; i < normales.length; i += 2) {
+          const celdas = normales.slice(i, i + 2).map(p => `
+            <td width="50%" valign="top" style="width:50%;padding:0 8px 18px;">
               ${tarjetaEmail(p, "normal")}
             </td>`);
-          while (celdas.length < 3) {
-            celdas.push('<td width="33.333%" style="width:33.333%;padding:0 6px 14px;"></td>');
+          if (celdas.length === 1) {
+            celdas.push('<td width="50%" style="width:50%;padding:0 8px 18px;"></td>');
           }
           html += `<tr>${celdas.join("")}</tr>`;
         }
@@ -1208,47 +1205,58 @@
             </tr>
 
             <tr>
-              <td style="
-                background:#f7f8f6;
-                padding:22px;
-                text-align:center;
-              ">
-
-                <div style="
-                  font-size:17px;
-                  font-weight:bold;
-                  color:#26352b;
-                  margin-bottom:8px;
-                ">
-                  El Barrio
-                </div>
-
-                <div style="
-                  font-size:13px;
-                  line-height:1.6;
-                  color:#78827a;
-                ">
-                  Una comunidad conectada.
-                </div>
-
-                <div style="margin-top:14px;">
-
-                  <a href="${SITE}"
-                    target="_blank"
-                    style="
-                      color:#26352b;
-                      font-size:14px;
-                      font-weight:bold;
-                      text-decoration:underline;
-                    ">
-                    Visitar El Barrio
-                  </a>
-
-                </div>
-
+              <td style="background:#f4f6f3;padding:30px 24px 22px;border-top:1px solid #e5eae5;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                  <tr>
+                    <td colspan="2" style="padding:0 0 22px;font-family:Arial,Helvetica,sans-serif;">
+                      <div style="font-size:21px;line-height:1.3;font-weight:bold;color:#26352b;margin:0 0 8px;">El Barrio</div>
+                      <div style="font-size:15px;line-height:1.7;color:#59665c;">
+                        La red social y herramienta de organización donde los vecinos de Puerto Vallarta publican avisos, ofrecen servicios y mejoran su comunidad. Gratis, local y de confianza.
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td width="50%" valign="top" style="width:50%;padding:0 12px 18px 0;font-family:Arial,Helvetica,sans-serif;">
+                      <div style="font-size:13px;font-weight:bold;letter-spacing:.4px;color:#26352b;margin:0 0 10px;">ENLACES RÁPIDOS</div>
+                      <div style="font-size:14px;line-height:1.9;color:#59665c;">
+                        <a href="${SITE}/" style="color:#315b39;text-decoration:none;">Inicio</a><br>
+                        <a href="${SITE}/registro.html" style="color:#315b39;text-decoration:none;">Registro</a><br>
+                        <a href="${SITE}/faqs.html" style="color:#315b39;text-decoration:none;">Anunciarse en El Barrio</a><br>
+                        <a href="${SITE}/confianza.html" style="color:#315b39;text-decoration:none;">Centro de Confianza</a>
+                      </div>
+                    </td>
+                    <td width="50%" valign="top" style="width:50%;padding:0 0 18px 12px;font-family:Arial,Helvetica,sans-serif;">
+                      <div style="font-size:13px;font-weight:bold;letter-spacing:.4px;color:#26352b;margin:0 0 10px;">CATEGORÍAS</div>
+                      <div style="font-size:14px;line-height:1.9;color:#59665c;">
+                        <a href="${SITE}/index.html?categoria=urgente" style="color:#315b39;text-decoration:none;">Urgentes</a><br>
+                        <a href="${SITE}/index.html?categoria=escuelas" style="color:#315b39;text-decoration:none;">Escuelas</a><br>
+                        <a href="${SITE}/index.html?categoria=servicios" style="color:#315b39;text-decoration:none;">Servicios</a><br>
+                        <a href="${SITE}/index.html?categoria=comercios" style="color:#315b39;text-decoration:none;">Comercios</a><br>
+                        <a href="${SITE}/index.html?categoria=eventos" style="color:#315b39;text-decoration:none;">Eventos</a><br>
+                        <a href="${SITE}/index.html?categoria=gobierno" style="color:#315b39;text-decoration:none;">Gobierno y comunidad</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" style="border-top:1px solid #dfe6de;padding:18px 0 0;text-align:center;font-family:Arial,Helvetica,sans-serif;">
+                      <div style="font-size:13px;line-height:1.7;color:#78827a;">
+                        Una herramienta diseñada para los vecinos de El Pitillal, Las Juntas, Fluvial Vallarta, Zona Romántica, Conchas Chinas y todas las colonias de Puerto Vallarta.
+                      </div>
+                      <div style="font-size:13px;line-height:1.8;color:#78827a;margin-top:10px;">
+                        Por <a href="${SITE}/jr/" style="color:#315b39;text-decoration:none;font-weight:bold;">Ricardo</a> y <a href="${SITE}/deniz/" style="color:#315b39;text-decoration:none;font-weight:bold;">Mimi</a>
+                      </div>
+                      <div style="font-size:12px;line-height:1.8;color:#8a948b;margin-top:16px;">
+                        © ${new Date().getFullYear()} El Barrio. Todos los derechos reservados.<br>
+                        <a href="${SITE}/terminos.html" style="color:#78827a;text-decoration:underline;">Términos</a> ·
+                        <a href="${SITE}/cookies.html" style="color:#78827a;text-decoration:underline;">Cookies</a> ·
+                        <a href="${SITE}/privacidad.html" style="color:#78827a;text-decoration:underline;">Privacidad</a> ·
+                        <a href="${SITE}/legal.html" style="color:#78827a;text-decoration:underline;">Aviso legal</a>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
               </td>
             </tr>
-
           </table>
         `;
       }
@@ -1437,10 +1445,6 @@
         try {
 
           await cargarEncabezadoCompartido();
-          if (typeof window.cargarFooterCompartido === "function") {
-            await window.cargarFooterCompartido();
-          }
-
           if (!window.Auth?.requireAuth) {
             throw new Error(
               "No se pudo inicializar la autenticación."
