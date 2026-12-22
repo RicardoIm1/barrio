@@ -1469,6 +1469,15 @@
       #form-aviso .boton { min-height:36px; padding:8px 15px; border-radius:7px!important; font-size:.8rem; box-shadow:none; }
       #form-aviso .boton:hover { transform:translateY(-1px); box-shadow:none; }
       #form-aviso #vista-previa-multimedia { margin-top:7px!important; }
+      /* Escritorio: categoría 15% y título 85% del ancho del formulario. */
+      @media(min-width:701px) {
+        #form-aviso { grid-template-columns:repeat(20,minmax(0,1fr)); }
+        #form-aviso > .campo:has(#categoria) { grid-column:span 3!important; }
+        #form-aviso > .campo:has(#titulo) { grid-column:span 17!important; }
+        #form-aviso > .campo:has(#ubicacion),
+        #form-aviso > .campo:has(#contacto),
+        #form-aviso > .campo:has(#fecha_evento) { grid-column:span 6; }
+      }
       @media(max-width:700px) {
         #form-aviso { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
         #form-aviso > .campo:has(#categoria),
