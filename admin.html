@@ -1524,10 +1524,81 @@
   <link rel="stylesheet" href="/css/tipografia-global.css?v=20261106-1">
 
     <link rel="stylesheet" href="/css/botones-global.css?v=20261221-2">
+
+    <style>
+      /* Ticker bursátil de mensajes privados: compacto, horizontal y adaptable. */
+      .admin-workspace { grid-template-columns:minmax(0,1fr)!important; }
+      .admin-workspace > main.contenedor { grid-column:1!important; }
+      #chartOnline.admin-presence-feature {
+        display:flex!important; flex-direction:row!important; align-items:center!important;
+        gap:14px!important; width:100%; max-width:1500px; min-height:46px;
+        margin:0 auto 12px!important; padding:7px 18px!important; box-sizing:border-box;
+        border:0!important; border-radius:0!important; border-bottom:1px solid rgba(255,255,255,.12)!important;
+        background:#172b3a!important; color:#fff!important; box-shadow:0 4px 13px rgba(20,38,53,.13)!important;
+        overflow:hidden!important;
+      }
+      #chartOnline .presence-copy { display:flex!important; flex-direction:row!important; align-items:center!important; gap:13px!important; width:100%; min-width:0; }
+      #chartOnline .presence-indicator { display:flex!important; flex:0 0 auto; align-items:center!important; gap:7px!important; min-height:30px!important; }
+      #chartOnline .presence-dot { width:7px; height:7px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px rgba(74,222,128,.65); }
+      #chartOnline .online-badge { color:#fff!important; font-size:11px!important; white-space:nowrap; }
+      #chartOnline .presence-content { display:flex!important; align-items:center!important; flex:1 1 auto; min-width:0; overflow:hidden; }
+      #chartOnline .presence-content h4, #chartOnline .presence-hint { display:none!important; }
+      #chartOnline #onlineUsersList {
+        display:flex!important; flex:1 1 auto; flex-wrap:nowrap!important; align-items:center!important;
+        gap:9px!important; width:100%; min-width:0; margin:0!important; padding:2px 0!important;
+        overflow:hidden!important; white-space:nowrap;
+        mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%);
+      }
+      #chartOnline #onlineUsersList:not(:has(.eb-chat-empty-inline)) { width:max-content; min-width:max-content; animation:ebTickerPrivados 32s linear infinite; }
+      #chartOnline:hover #onlineUsersList, #chartOnline:focus-within #onlineUsersList { animation-play-state:paused!important; }
+      #chartOnline .eb-online-user {
+        flex:0 0 auto!important; width:auto!important; max-width:260px!important; min-height:29px;
+        padding:6px 11px!important; border:1px solid rgba(255,255,255,.2)!important; border-radius:5px!important;
+        background:#263f53!important; color:#fff!important; font-size:11px!important; white-space:nowrap!important;
+      }
+      #chartOnline .eb-online-user:hover { background:#34546c!important; border-color:#e67e22!important; }
+      #chartOnline .eb-online-dot { background:#4ade80!important; }
+      #chartOnline .eb-chat-empty-inline { color:#d7e2e9!important; font-size:11px!important; white-space:nowrap; }
+      #chartOnline .eb-inbox-button {
+        flex:0 0 auto!important; align-self:center!important; margin:0!important; padding:7px 12px!important;
+        border:1px solid #e67e22!important; border-radius:5px!important; background:#e67e22!important;
+        color:#fff!important; font-size:11px!important; font-weight:750!important; white-space:nowrap;
+      }
+      #chartOnline .eb-inbox-button:hover { background:#cf6e16!important; border-color:#cf6e16!important; }
+      #chartOnline .eb-inbox-count { background:#fff!important; color:#b9570b!important; }
+      @keyframes ebTickerPrivados { from { transform:translateX(0); } to { transform:translateX(-32%); } }
+      @media(max-width:1023px) {
+        #chartOnline.admin-presence-feature { order:0!important; margin:0 0 10px!important; padding:7px 12px!important; }
+        .admin-workspace { grid-template-columns:minmax(0,1fr)!important; }
+      }
+      @media(max-width:520px) {
+        #chartOnline.admin-presence-feature { gap:8px!important; min-height:42px; padding:6px 9px!important; }
+        #chartOnline .presence-copy { gap:8px!important; }
+        #chartOnline .online-badge { font-size:10px!important; max-width:65px; overflow:hidden; text-overflow:ellipsis; }
+        #chartOnline .eb-inbox-button { padding:6px 9px!important; font-size:10px!important; }
+        #chartOnline .eb-online-user { max-width:190px!important; }
+      }
+      @media(prefers-reduced-motion:reduce) { #chartOnline #onlineUsersList { animation:none!important; } }
+    </style>
 </head>
 
 <body>
     <div id="header-container"></div>
+
+    <!-- Cinta horizontal de presencia y acceso a mensajes privados -->
+    <aside class="dashboard-section dashboard-presence admin-presence-feature" id="chartOnline" aria-label="Usuarios conectados y mensajes privados">
+        <div class="presence-copy">
+            <div class="presence-indicator" aria-label="Cantidad de usuarios conectados">
+                <span class="presence-dot" aria-hidden="true"></span>
+                <strong class="online-badge" id="onlineCount">—</strong>
+            </div>
+            <div class="presence-content">
+                <h4>Usuarios conectados ahora</h4>
+                <p class="presence-hint">Selecciona un vecino para iniciar una conversación privada.</p>
+                <div id="onlineUsersList" aria-live="polite">Inicia sesión para consultar usuarios conectados.</div>
+            </div>
+        </div>
+    </aside>
 
     <div class="admin-workspace">
     <main class="contenedor">
@@ -1719,20 +1790,6 @@
 
     </main>
 
-    <!-- Aside del panel, independiente del footer -->
-    <aside class="dashboard-section dashboard-presence admin-presence-feature" id="chartOnline" aria-label="Usuarios conectados ahora">
-        <div class="presence-copy">
-            <div class="presence-indicator" aria-label="Cantidad de usuarios conectados">
-                <span class="presence-dot" aria-hidden="true"></span>
-                <strong class="online-badge" id="onlineCount">—</strong>
-            </div>
-            <div class="presence-content">
-                <h4>Usuarios conectados ahora</h4>
-                <p class="presence-hint">Selecciona un vecino para iniciar una conversación privada.</p>
-                <div id="onlineUsersList" aria-live="polite">Inicia sesión para consultar usuarios conectados.</div>
-            </div>
-        </div>
-    </aside>
     </div>
     <div id="footer-container"></div>
     
