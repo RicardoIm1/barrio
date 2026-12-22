@@ -255,9 +255,8 @@
         document.addEventListener('elbarrio:admin-tab-change', event => {
             if (event.detail?.tab === 'mis-estadisticas') cargar();
         });
-        document.addEventListener('elbarrio:admin-panels-ready', () => cargar());
-        const intentar = () => {
-            if (!document.getElementById('tab-mis-estadisticas')) return false;
+        const iniciarCarga = () => {
+            if (!document.getElementById('tab-mis-estadisticas')) return;
             cargar();
             if (!window.__elBarrioPersonalMetricsTimer) {
                 window.__elBarrioPersonalMetricsTimer = window.setInterval(() => {
@@ -265,14 +264,9 @@
                 }, 45000);
                 window.addEventListener('focus', cargar);
             }
-            return true;
         };
-        if (intentar()) return;
-        const observador = new MutationObserver(() => {
-            if (intentar()) observador.disconnect();
-        });
-        observador.observe(document.body, { childList: true, subtree: true });
-        window.setTimeout(() => observador.disconnect(), 15000);
+        document.addEventListener('elbarrio:admin-panels-ready', iniciarCarga, { once: true });
+        if (window.__ELBARRIO_ADMIN_PANELS_READY__) iniciarCarga();
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
 })();
