@@ -1129,6 +1129,149 @@
         return html;
       }
 
+      function generarEcosistemaEmail() {
+        const proyectos = [
+          {
+            nombre: "ECLIPSE",
+            categoria: "JUEGO",
+            descripcion: "Haz una pausa, juega y pon a prueba tus reflejos.",
+            enlace: "/game/",
+            accion: "JUGAR AHORA",
+            fondo: "#172536",
+            acento: "#f5b042",
+            texto: "#ffffff",
+            secundario: "#cbd5e1"
+          },
+          {
+            nombre: "PISCIS DIGITAL",
+            categoria: "EVENTOS",
+            descripcion: "Herramientas para organizar celebraciones y experiencias.",
+            enlace: "/eventos/",
+            accion: "CONOCER",
+            fondo: "#f2e9dc",
+            acento: "#34495e",
+            texto: "#34495e",
+            secundario: "#596873"
+          },
+          {
+            nombre: "ECONÓMICA MÉXICO",
+            categoria: "DATOS Y ECONOMÍA",
+            descripcion: "Indicadores y análisis para mirar más allá de los números.",
+            enlace: "/financiero/",
+            accion: "EXPLORAR",
+            fondo: "#172536",
+            acento: "#d4a043",
+            texto: "#ffffff",
+            secundario: "#cbd5e1"
+          },
+          {
+            nombre: "MINDS UNDER THE PALM",
+            categoria: "EXPERIENCIAS",
+            descripcion: "Una propuesta conceptual para explorar nuevas perspectivas.",
+            enlace: "/retreat/",
+            accion: "DESCUBRIR",
+            fondo: "#17191f",
+            acento: "#e5a39a",
+            texto: "#ffffff",
+            secundario: "#cbd5e1"
+          },
+          {
+            nombre: "SALUDABLEMENTE",
+            categoria: "BIENESTAR",
+            descripcion: "Un espacio para comprender lo que sientes y encontrar nuevas formas de avanzar.",
+            enlace: "/saludablemente/",
+            accion: "CONOCER",
+            fondo: "#f9e5df",
+            acento: "#814e4b",
+            texto: "#654b49",
+            secundario: "#765c59",
+            anchoCompleto: true
+          }
+        ];
+
+        const tarjeta = proyecto => `
+          <td ${proyecto.anchoCompleto ? 'colspan="2" width="100%"' : 'width="50%"'}
+            valign="top" style="width:${proyecto.anchoCompleto ? "100%" : "50%"};padding:0 7px 14px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+              style="width:100%;background:${proyecto.fondo};border-collapse:separate;border-spacing:0;border-radius:13px;">
+              <tr><td style="padding:15px 15px 14px;border-radius:13px;">
+                <div style="font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:1.4;font-weight:bold;letter-spacing:1.3px;color:${proyecto.acento};margin:0 0 7px;">
+                  ${proyecto.categoria}
+                </div>
+                <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.25;font-weight:bold;color:${proyecto.texto};margin:0 0 7px;">
+                  ${proyecto.nombre}
+                </div>
+                <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.55;color:${proyecto.secundario};margin:0 0 12px;">
+                  ${proyecto.descripcion}
+                </div>
+                <a href="${SITE}${proyecto.enlace}" target="_blank"
+                  style="font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.4;font-weight:bold;letter-spacing:.5px;color:${proyecto.acento};text-decoration:none;">
+                  ${proyecto.accion} &rsaquo;
+                </a>
+              </td></tr>
+            </table>
+          </td>`;
+
+        return `
+          <tr>
+            <td style="padding:27px 13px 10px;background:#ffffff;">
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.4;font-weight:bold;letter-spacing:1.6px;color:#8a948b;margin:0 0 8px;">
+                EL UNIVERSO DE EL BARRIO
+              </div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:23px;line-height:1.25;font-weight:bold;color:#26352b;margin:0 0 8px;">
+                Hay más por descubrir.
+              </div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#667269;margin:0 0 17px;">
+                Además de lo que sucede en tu comunidad, conoce proyectos, herramientas y experiencias que también forman parte de este ecosistema.
+              </div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="width:100%;border-collapse:collapse;">
+                <tr>
+                  ${tarjeta(proyectos[0])}
+                  ${tarjeta(proyectos[1])}
+                </tr>
+                <tr>
+                  ${tarjeta(proyectos[2])}
+                  ${tarjeta(proyectos[3])}
+                </tr>
+                <tr>
+                  ${tarjeta(proyectos[4])}
+                </tr>
+              </table>
+            </td>
+          </tr>`;
+      }
+
+      function generarFranjaPatrocinadoresEmail() {
+        const logo = SITE + "/icons/logo-elbarrio.png";
+        return `
+          <tr>
+            <td style="padding:22px 20px 25px;background:#f7f8f6;border-top:1px solid #e5eae5;border-bottom:1px solid #e5eae5;">
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.4;font-weight:bold;letter-spacing:1.7px;color:#89938a;text-align:center;margin:0 0 13px;">
+                ESPACIO PARA MARCAS QUE APOYAN A LA COMUNIDAD
+              </div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" valign="middle" style="padding:5px 8px;">
+                    <img src="${logo}" width="62" height="62" alt="El Barrio"
+                      style="display:block;width:62px;height:62px;object-fit:contain;border:0;opacity:.18;">
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding:0 8px 3px;font-family:Arial,Helvetica,sans-serif;">
+                    <div style="font-size:16px;line-height:1.4;font-weight:bold;color:#aeb7ae;">
+                      Tu marca puede estar aquí
+                    </div>
+                    <div style="font-size:12px;line-height:1.6;color:#9aa49b;margin-top:4px;">
+                      Un espacio reservado para futuros patrocinadores de El Barrio.
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>`;
+      }
+
       function generarBoletin() {
 
         const posts = publicaciones.filter(
@@ -1226,6 +1369,10 @@
 
               </td>
             </tr>
+
+            ${generarEcosistemaEmail()}
+
+            ${generarFranjaPatrocinadoresEmail()}
 
             <tr>
               <td style="background:#f4f6f3;padding:30px 24px 22px;border-top:1px solid #e5eae5;">
