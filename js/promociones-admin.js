@@ -10,7 +10,6 @@
   let client,admin,solicitudes=[],pagos=[],promociones=[],usuarios=new Map(),urls=new Map();
 
   function aviso(msg,error=false){const el=$('#promo-feedback');el.textContent=msg;el.classList.toggle('error',error);if(msg)setTimeout(()=>{if(el.textContent===msg)el.textContent='';},7000);}
-  async function header(){try{const r=await fetch('/common/header.html');if(r.ok){$('#header-container').innerHTML=await r.text();window.inicializarAtmosferaHeader?.(document);}}catch(e){console.warn(e);}}
   async function firmarComprobantes(){
     urls.clear();
     for(const p of pagos){
