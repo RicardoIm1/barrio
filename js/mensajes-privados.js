@@ -213,6 +213,24 @@
 /* Presentación final de la barra: discreta, legible y consistente en todos los tamaños. */
 #chartOnline #onlineUsersList{display:none!important;max-width:0!important;width:0!important;flex:0 0 0!important;overflow:hidden!important}
 
+/* Distribución determinista: indicador a la izquierda, bandeja ocupando todo el espacio restante. */
+#chartOnline.admin-presence-feature{display:block!important;width:100vw!important;max-width:100vw!important;left:50%!important;transform:translateX(-50%)!important;overflow:hidden!important}
+#chartOnline .presence-copy{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;align-items:center!important;column-gap:18px!important;width:100%!important;min-width:0!important;margin:0!important}
+#chartOnline .presence-indicator{grid-column:1!important;grid-row:1!important;min-width:max-content!important}
+#chartOnline .presence-content{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;width:100%!important;min-width:0!important;max-width:none!important;overflow:hidden!important;margin:0!important;padding:0!important}
+#chartOnline .presence-content h4,#chartOnline .presence-content .presence-hint,#chartOnline #onlineUsersList{display:none!important}
+#chartOnline .eb-inbox-button{flex:0 0 auto!important;width:auto!important;min-width:max-content!important;margin:0!important;padding:4px 0!important}
+#chartOnline .eb-inbox-list{display:flex!important;flex:1 1 0%!important;width:0!important;min-width:0!important;max-width:none!important;overflow-x:auto!important;overflow-y:hidden!important}
+#chartOnline .eb-inbox-conversation{flex:0 0 210px!important;width:210px!important;min-width:210px!important;max-width:210px!important}
+@media(max-width:1023px){
+ #chartOnline .presence-copy{display:block!important;width:100%!important}
+ #chartOnline .presence-indicator{display:none!important}
+ #chartOnline .presence-content{display:flex!important;width:100%!important;gap:10px!important}
+ #chartOnline .eb-inbox-list{flex:1 1 0%!important;width:0!important;min-width:0!important}
+ #chartOnline .eb-inbox-conversation{flex-basis:190px!important;width:190px!important;min-width:190px!important;max-width:190px!important}
+}
+
+
 #chartOnline.admin-presence-feature{display:flex!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important;flex-direction:row!important;align-items:center!important;gap:0!important;width:100vw!important;max-width:100vw!important;min-height:42px!important;margin:0 0 10px!important;padding:5px clamp(12px,2vw,26px)!important;box-sizing:border-box!important;overflow:hidden!important;border:0!important;border-bottom:1px solid #d6ded8!important;border-radius:0!important;background:#e9ecea!important;box-shadow:none!important;color:#245c3d!important}
 #chartOnline .presence-copy{display:flex!important;flex-direction:row!important;align-items:center!important;flex:1 1 auto!important;gap:12px!important;width:100%!important;min-width:0!important}
 #chartOnline .presence-indicator{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:6px!important;min-height:28px!important}
