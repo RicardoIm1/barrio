@@ -8,108 +8,214 @@
   <title>Tu primera visita | El Barrio</title>
   <link rel="stylesheet" href="/css/tipografia-global.css?v=20261106-1">
   <style>
-    :root{color-scheme:light;--ink:#2c3e50;--muted:#687887;--blue:#3498db;--line:#e5ebef;--soft:#f5f8fa}
+    :root{
+      color-scheme:light;
+      --ink:#2c3e50;--blue:#3498db;--teal:#2b7a78;--gold:#d4a043;
+      --muted:#687887;--line:#e3eaf0;--paper:#f5f8fa;
+    }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
-    .guide{width:min(850px,100%);margin:0 auto;padding:clamp(18px,4vw,34px)}
-    .hero{padding:clamp(22px,4vw,34px);border-radius:22px;color:#fff;background:linear-gradient(125deg,#243746,#2c5b70 62%,#2b7a6c)}
-    .eyebrow{margin:0 0 9px;color:#d5e8eb;font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-    h1{margin:0 0 10px;color:#fff;font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.08;letter-spacing:-.035em}
-    .hero p:last-child{max-width:650px;margin:0;color:rgba(255,255,255,.88);font-size:1rem;line-height:1.65}
-    section{margin-top:26px}
-    h2{margin:0 0 12px;font-size:1.35rem;letter-spacing:-.02em}
-    h3{margin:0 0 5px;font-size:1rem}
-    p{line-height:1.62}
-    .intro{margin:0;color:var(--muted);font-size:.94rem}
-    .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-    .step{display:flex;gap:12px;padding:15px;border:1px solid var(--line);border-radius:15px;background:#fff}
-    .num{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:#edf5f8;color:#236b87;font-weight:850}
-    .step p{margin:0;color:var(--muted);font-size:.88rem}
-    .promo-intro{margin:0 0 13px;color:var(--muted);font-size:.92rem}
-    .promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .promo{padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--soft)}
-    .promo.featured{border-top:4px solid #d4a043}
-    .promo.urgent{border-top:4px solid #d66b55}
-    .tag{display:inline-block;margin-bottom:9px;padding:5px 9px;border-radius:99px;background:#fff;color:#536777;font-size:.68rem;font-weight:850;letter-spacing:.07em}
-    .promo p{margin:6px 0 0;color:var(--muted);font-size:.88rem}
+    body{
+      margin:0;color:var(--ink);font-family:Inter,Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:radial-gradient(ellipse at 8% 0%,rgba(52,152,219,.075),transparent 34rem),
+                 radial-gradient(ellipse at 95% 42%,rgba(43,122,120,.055),transparent 30rem),#f7f9fb;
+      -webkit-font-smoothing:antialiased;
+    }
+    .guide{width:min(1080px,calc(100% - 36px));margin:0 auto;padding:clamp(18px,3.8vw,42px) 0 34px}
+    .hero{
+      position:relative;isolation:isolate;overflow:hidden;display:grid;
+      grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);align-items:center;gap:28px;
+      padding:clamp(28px,5vw,56px);border:1px solid rgba(255,255,255,.15);border-radius:30px;
+      color:#fff;background:linear-gradient(125deg,#243746 0%,#2c5b70 58%,#2b7a6c 100%);
+      box-shadow:0 22px 55px rgba(35,58,73,.18);
+    }
+    .hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+    .hero:before{width:390px;height:390px;right:-130px;top:-190px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 78px rgba(255,255,255,.025)}
+    .hero:after{width:180px;height:180px;left:43%;bottom:-140px;box-shadow:0 0 0 25px rgba(255,255,255,.025)}
+    .eyebrow{margin:0 0 12px;color:#d7e8ed;font-size:.72rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+    h1{max-width:650px;margin:0 0 14px;color:#fff;font-size:clamp(2rem,5.2vw,3.45rem);line-height:1.04;letter-spacing:-.045em}
+    .hero-copy{max-width:650px;margin:0;color:rgba(255,255,255,.88);font-size:clamp(.96rem,1.5vw,1.08rem);line-height:1.75}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:45px;padding:11px 18px;border:1px solid transparent;border-radius:999px;text-decoration:none;font-size:.88rem;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-gold{background:#f5b042;color:#243746;box-shadow:0 9px 23px rgba(0,0,0,.16)}
+    .btn-glass{color:#fff;border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.09);backdrop-filter:blur(8px)}
+    .hero-visual{display:grid;place-items:center;min-height:220px}
+    .mini-board{width:min(100%,275px);padding:17px;border:1px solid rgba(255,255,255,.25);border-radius:22px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);transform:rotate(2.5deg);box-shadow:0 20px 42px rgba(0,0,0,.16)}
+    .board-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.2);color:#e5f1f2;font-size:.7rem;font-weight:850;letter-spacing:.12em}
+    .live-dot{width:9px;height:9px;border-radius:50%;background:#f5b042;box-shadow:0 0 0 5px rgba(245,176,66,.16)}
+    .board-item{display:flex;align-items:center;gap:11px;padding:12px 0 3px}
+    .board-thumb{flex:none;width:53px;height:48px;border-radius:12px;background:linear-gradient(135deg,#e9bd75,#6e9a88)}
+    .board-thumb.alt{background:linear-gradient(135deg,#8eb7c2,#e4c17d)}
+    .board-thumb.third{background:linear-gradient(135deg,#c6a2a0,#799d85)}
+    .board-lines{flex:1}
+    .board-lines i{display:block;height:7px;margin:6px 0;border-radius:8px;background:rgba(255,255,255,.7)}
+    .board-lines i:last-child{width:63%;background:rgba(255,255,255,.32)}
+    .section{margin-top:clamp(30px,5vw,52px)}
+    .section-head{max-width:760px;margin-bottom:18px}
+    .section-kicker{margin:0 0 7px;color:#2b7a78;font-size:.7rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+    h2{margin:0;color:var(--ink);font-size:clamp(1.45rem,3vw,2.05rem);letter-spacing:-.03em;line-height:1.15}
+    .section-intro{margin:9px 0 0;color:var(--muted);font-size:.96rem;line-height:1.7}
+    .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .step{
+      display:grid;grid-template-columns:48px minmax(0,1fr);gap:13px;align-items:start;
+      padding:19px;border:1px solid var(--line);border-radius:20px;
+      background:linear-gradient(145deg,#fff,#fbfcfd);box-shadow:0 9px 26px rgba(44,62,80,.055);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .step:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(44,62,80,.09)}
+    .step-no{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;color:#fff;font-size:.95rem;font-weight:900;background:linear-gradient(145deg,#2c7da0,#2b7a78);box-shadow:0 7px 16px rgba(44,125,160,.2)}
+    h3{margin:2px 0 6px;color:var(--ink);font-size:1.02rem;letter-spacing:-.015em}
+    .step p{margin:0;color:var(--muted);font-size:.89rem;line-height:1.65}
+    .promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .promo{
+      position:relative;isolation:isolate;overflow:hidden;min-height:220px;padding:24px;
+      border:1px solid var(--line);border-radius:23px;background:#fff;
+      box-shadow:0 12px 30px rgba(44,62,80,.07);
+    }
+    .promo:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-80px;bottom:-105px;border:1px solid rgba(44,62,80,.08);border-radius:50%;box-shadow:0 0 0 24px rgba(44,62,80,.025),0 0 0 50px rgba(44,62,80,.018)}
+    .promo.featured{border-top:4px solid #d4a043;background:linear-gradient(145deg,#fff 20%,#fffaf0 100%)}
+    .promo.urgent{border-top:4px solid #d66b55;background:linear-gradient(145deg,#fff 20%,#fff5f2 100%)}
+    .promo-label{display:inline-flex;align-items:center;gap:7px;margin-bottom:13px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.88);color:#526575;font-size:.68rem;font-weight:900;letter-spacing:.09em}
+    .promo-mark{width:8px;height:8px;border-radius:50%;background:#d4a043}
+    .urgent .promo-mark{background:#d66b55}
+    .promo h3{margin:0 0 9px;font-size:1.42rem}
+    .promo p{max-width:600px;margin:0 0 9px;color:var(--muted);font-size:.91rem;line-height:1.7}
     .promo strong{color:var(--ink)}
-    .note{margin:13px 0 0;padding:13px 15px;border-radius:13px;background:#fff8eb;color:#66583d;font-size:.86rem;line-height:1.6}
-    .contact{padding:17px;border:1px solid var(--line);border-radius:16px}
-    .contact p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
-    .closing{margin-top:25px;padding:22px;border-radius:18px;background:#eef5f5;text-align:center}
-    .closing h2{margin-bottom:6px}
-    .closing p{margin:0 auto 14px;max-width:580px;color:var(--muted);font-size:.91rem}
-    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 17px;border-radius:999px;background:#2c3e50;color:#fff;text-decoration:none;font-size:.88rem;font-weight:750}
-    .btn.primary{background:#e9ad45;color:#263746}
-    .fine{margin:14px 0 0;color:#84919a;text-align:center;font-size:.74rem}
-    @media(max-width:620px){.guide{padding:14px}.hero{border-radius:17px}.steps,.promos{grid-template-columns:1fr}.step{padding:13px}section{margin-top:22px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .decision{
+      display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;
+      margin-top:15px;padding:17px 19px;border:1px solid #efdfbd;border-radius:17px;
+      background:linear-gradient(110deg,#fff8e9,#fffdf8);color:#65583f;
+    }
+    .decision-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#f8edcf;color:#87652d;font-size:1.1rem;font-weight:900}
+    .decision p{margin:0;font-size:.88rem;line-height:1.7}
+    .decision strong{color:#51452f}
+    .trust{
+      display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;
+      padding:21px;border:1px solid #dce8e8;border-radius:20px;background:linear-gradient(125deg,#f0f7f6,#f8fafb);
+    }
+    .trust-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:#dcefed;color:#286d6b;font-size:1.2rem;font-weight:900}
+    .trust p{margin:0;color:var(--muted);font-size:.91rem;line-height:1.7}
+    .closing{
+      position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(30px,5vw,52px);
+      padding:clamp(26px,4.5vw,42px);border:1px solid #dce9e8;border-radius:25px;
+      background:linear-gradient(125deg,#edf6f4,#f3f7fa);text-align:center;
+    }
+    .closing:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;left:-110px;top:-145px;border:1px solid rgba(43,122,120,.13);border-radius:50%;box-shadow:0 0 0 25px rgba(43,122,120,.035),0 0 0 52px rgba(43,122,120,.025)}
+    .closing h2{font-size:clamp(1.55rem,3vw,2.1rem)}
+    .closing p{max-width:630px;margin:9px auto 18px;color:var(--muted);font-size:.94rem;line-height:1.7}
+    .closing .btn-gold{background:#2c3e50;color:#fff;box-shadow:0 8px 20px rgba(44,62,80,.15)}
+    .closing .btn-outline{border-color:#d4e0e5;background:#fff;color:#2c3e50}
+    .fine{margin:16px 0 0;color:#84919a;text-align:center;font-size:.74rem;line-height:1.55}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}.hero-visual{display:none}}
+    @media(max-width:620px){
+      .guide{width:calc(100% - 22px);padding:12px 0 24px}
+      .hero{padding:27px 22px;border-radius:23px}
+      .steps,.promos{grid-template-columns:1fr}
+      .step{padding:16px;grid-template-columns:42px minmax(0,1fr);gap:11px}
+      .step-no{width:40px;height:40px;border-radius:13px}
+      .promo{min-height:0;padding:20px}
+      .decision,.trust{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:15px}
+      .decision-icon,.trust-icon{width:34px;height:34px;border-radius:11px}
+      .hero-actions{gap:8px}
+      .btn{flex:1 1 auto;padding:10px 13px;font-size:.82rem}
+    }
+    @media(max-width:360px){.hero{padding:23px 18px}.step{grid-template-columns:1fr}.step-no{width:36px;height:36px}.hero-actions{flex-direction:column}.btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step,.btn{transition:none}.step:hover,.btn:hover{transform:none}}
   </style>
 </head>
 <body>
   <main class="guide">
     <header class="hero">
-      <p class="eyebrow">EL BARRIO · GUÍA DE INICIO</p>
-      <h1>¡Bienvenido a tu comunidad!</h1>
-      <p>El Barrio te ayuda a descubrir lo que sucede cerca de ti, compartir tus avisos y conectar con vecinos, clientes y comercios. En dos minutos conocerás lo esencial para empezar.</p>
+      <div>
+        <p class="eyebrow">EL BARRIO · GUÍA DE INICIO</p>
+        <h1>¡Bienvenido a tu comunidad!</h1>
+        <p class="hero-copy">El Barrio te ayuda a descubrir lo que sucede cerca de ti, compartir tus avisos y conectar con vecinos, clientes y comercios. En dos minutos conocerás lo esencial para empezar.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/index.html">Explorar avisos <span aria-hidden="true">→</span></a>
+          <a class="btn btn-glass" href="#publicar">Quiero publicar</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mini-board">
+          <div class="board-top"><span>EL BARRIO</span><span class="live-dot"></span></div>
+          <div class="board-item"><div class="board-thumb"></div><div class="board-lines"><i></i><i></i></div></div>
+          <div class="board-item"><div class="board-thumb alt"></div><div class="board-lines"><i></i><i></i></div></div>
+          <div class="board-item"><div class="board-thumb third"></div><div class="board-lines"><i></i><i></i></div></div>
+        </div>
+      </div>
     </header>
 
-    <section>
-      <h2>Explora y encuentra</h2>
-      <p class="intro">En la portada encontrarás publicaciones de la comunidad. Puedes recorrerlas o utilizar el buscador para localizar un producto, servicio, actividad o tema que te interese.</p>
+    <section class="section" id="explorar">
+      <div class="section-head">
+        <p class="section-kicker">01 · Descubre tu comunidad</p>
+        <h2>Explora y encuentra</h2>
+        <p class="section-intro">En la portada encontrarás publicaciones de la comunidad. Puedes recorrerlas o utilizar el buscador para localizar un producto, servicio, actividad o tema que te interese.</p>
+      </div>
       <div class="steps">
-        <article class="step"><span class="num">1</span><div><h3>Abre un aviso</h3><p>Consulta su descripción, fotografías, video, ubicación y demás información disponible.</p></div></article>
-        <article class="step"><span class="num">2</span><div><h3>Conecta directamente</h3><p>Si te interesa, utiliza el medio de contacto que haya compartido quien publicó. Confirma los detalles antes de llegar a un acuerdo.</p></div></article>
+        <article class="step"><span class="step-no">01</span><div><h3>Abre un aviso</h3><p>Consulta su descripción, fotografías, video, ubicación y demás información disponible.</p></div></article>
+        <article class="step"><span class="step-no">02</span><div><h3>Conecta directamente</h3><p>Si te interesa, utiliza el medio de contacto que haya compartido quien publicó. Confirma los detalles antes de llegar a un acuerdo.</p></div></article>
       </div>
     </section>
 
-    <section>
-      <h2>Tu espacio para publicar</h2>
-      <p class="intro">Desde tu panel puedes crear avisos, revisar su estado, administrar tus publicaciones y mantener actualizados tus datos de contacto.</p>
+    <section class="section" id="publicar">
+      <div class="section-head">
+        <p class="section-kicker">02 · Comparte lo que haces</p>
+        <h2>Tu espacio para publicar</h2>
+        <p class="section-intro">Desde tu panel puedes crear avisos, revisar su estado, administrar tus publicaciones y mantener actualizados tus datos de contacto.</p>
+      </div>
       <div class="steps">
-        <article class="step"><span class="num">3</span><div><h3>Crea tu aviso</h3><p>Entra en «Crear aviso». Escribe un título claro, explica lo importante y agrega contacto, ubicación o fecha cuando sean útiles.</p></div></article>
-        <article class="step"><span class="num">4</span><div><h3>Agrega imágenes y publica</h3><p>Una buena fotografía ayuda a entender lo que ofreces o anuncias. Revisa la información y pulsa «Publicar».</p></div></article>
+        <article class="step"><span class="step-no">03</span><div><h3>Crea tu aviso</h3><p>Entra en «Crear aviso». Escribe un título claro, explica lo importante y agrega contacto, ubicación o fecha cuando sean útiles.</p></div></article>
+        <article class="step"><span class="step-no">04</span><div><h3>Agrega imágenes y publica</h3><p>Una buena fotografía ayuda a entender lo que ofreces o anuncias. Revisa la información y pulsa «Publicar».</p></div></article>
       </div>
     </section>
 
-    <section>
-      <h2>Haz que tu publicación llegue más lejos</h2>
-      <p class="promo-intro">Cuando quieras darle un impulso adicional a un aviso, puedes solicitar una promoción. Hay dos opciones, pensadas para objetivos distintos:</p>
+    <section class="section" id="promociones">
+      <div class="section-head">
+        <p class="section-kicker">03 · Dale impulso a tu aviso</p>
+        <h2>Haz que tu publicación llegue más lejos</h2>
+        <p class="section-intro">Cuando quieras darle un impulso adicional a un aviso, puedes solicitar una promoción. Hay dos opciones, pensadas para objetivos distintos.</p>
+      </div>
       <div class="promos">
         <article class="promo featured">
-          <span class="tag">MÁS VISIBILIDAD</span>
+          <span class="promo-label"><i class="promo-mark"></i>MÁS VISIBILIDAD</span>
           <h3>Destacado</h3>
           <p>Ideal para negocios, servicios, productos, eventos y ofertas que merecen sobresalir. Da mayor presencia a tu publicación para que más vecinos la descubran.</p>
           <p><strong>Elige Destacado cuando tu objetivo sea darte a conocer y atraer interés.</strong></p>
         </article>
         <article class="promo urgent">
-          <span class="tag">ATENCIÓN PRIORITARIA</span>
+          <span class="promo-label"><i class="promo-mark"></i>ATENCIÓN PRIORITARIA</span>
           <h3>Urgente</h3>
           <p>Para avisos que necesitan llamar la atención de la comunidad con prioridad: una situación importante, un servicio que se requiere pronto o información que no puede esperar.</p>
           <p><strong>Elige Urgente cuando el mensaje necesita atención pronta, no solo más exposición.</strong></p>
         </article>
       </div>
-      <p class="note"><strong>¿Cuál te conviene?</strong> Si quieres promover lo que vendes, ofreces o estás organizando, considera Destacado. Si necesitas que la comunidad atienda pronto un asunto importante, considera Urgente. Son opciones independientes y puedes solicitar una o ambas. Consulta en «Promocionar» los precios y la vigencia disponibles. Toda solicitud pasa por revisión antes del pago y la activación.</p>
-    </section>
-
-    <section>
-      <h2>Participa con confianza</h2>
-      <div class="contact">
-        <h3>Cuida tu información y verifica los acuerdos</h3>
-        <p>Comparte información clara y respetuosa. Confirma identidad, precios, disponibilidad y condiciones directamente con la otra persona. Nunca compartas contraseñas ni códigos de seguridad. La información de cada aviso es responsabilidad de quien lo publica.</p>
+      <div class="decision">
+        <span class="decision-icon" aria-hidden="true">✦</span>
+        <p><strong>¿Cuál te conviene?</strong> Si quieres promover lo que vendes, ofreces o estás organizando, considera Destacado. Si necesitas que la comunidad atienda pronto un asunto importante, considera Urgente. Son opciones independientes y puedes solicitar una o ambas. Consulta en <a href="/promocionar.html" style="color:#236b87;font-weight:850;text-decoration:none">Promocionar</a> los precios y la vigencia disponibles. Toda solicitud pasa por revisión antes del pago y la activación.</p>
       </div>
     </section>
 
-    <footer class="closing">
+    <section class="section">
+      <div class="section-head">
+        <p class="section-kicker">04 · Una comunidad confiable</p>
+        <h2>Participa con confianza</h2>
+      </div>
+      <div class="trust">
+        <span class="trust-icon" aria-hidden="true">✓</span>
+        <p><strong>Cuida tu información y verifica los acuerdos.</strong> Comparte información clara y respetuosa. Confirma identidad, precios, disponibilidad y condiciones directamente con la otra persona. Nunca compartas contraseñas ni códigos de seguridad. La información de cada aviso es responsabilidad de quien lo publica.</p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="section-kicker">EL BARRIO · PUERTO VALLARTA</p>
       <h2>Tu comunidad ya está aquí.</h2>
       <p>Explora los avisos, publica algo útil o dale mayor visibilidad a lo que haces. El Barrio funciona mejor cuando participamos.</p>
-      <div class="actions">
-        <a class="btn primary" href="/index.html">Explorar avisos</a>
-        <a class="btn" href="/promocionar.html">Conocer promociones</a>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-gold" href="/index.html">Explorar avisos</a>
+        <a class="btn btn-outline" href="/promocionar.html">Conocer promociones</a>
       </div>
-    </footer>
+    </section>
     <p class="fine">El Barrio · Puerto Vallarta, Jalisco</p>
   </main>
 </body>
