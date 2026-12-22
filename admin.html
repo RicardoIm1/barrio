@@ -3933,7 +3933,16 @@
   html body #tab-perfil.activo .perfil-page {
     padding:8px 0 28px!important;
   }
-}
+  /* El contenido generado del perfil debe ocupar todo el ancho de .perfil-page. */
+  html body #tab-perfil.activo #perfil-info {
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+  }
 
 </style>
 
