@@ -1486,6 +1486,21 @@
         #form-aviso > .campo:has(#contacto),
         #form-aviso > .campo:has(#fecha_evento) { grid-column:span 1; }
       }
+      /* Escritorio: acciones compactas, sin estirarse a todo el ancho. */
+      @media(min-width:701px) {
+        #form-aviso > .grupo-botones {
+          display:flex!important;
+          justify-content:flex-end!important;
+          align-items:center!important;
+          gap:10px!important;
+        }
+        #form-aviso > .grupo-botones > .boton {
+          flex:0 0 auto!important;
+          width:auto!important;
+          min-width:112px!important;
+          max-width:145px!important;
+        }
+      }
       @media(max-width:480px) {
         #form-aviso { grid-template-columns:minmax(0,1fr); }
         #form-aviso > .campo,
