@@ -74,7 +74,7 @@
       #chartOnline .presence-dot{width:6px!important;height:6px!important;border-radius:50%!important;background:#2b9a68!important;box-shadow:none!important}
       #chartOnline .online-badge{color:#287a4b!important;font-size:10px!important;font-weight:400!important;white-space:nowrap!important;background:transparent!important}
       #chartOnline.admin-presence-feature .presence-content{display:flex!important;flex:1 1 0%!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:auto!important;min-width:0!important;max-width:none!important;overflow:hidden!important;margin:0!important;padding:0!important}
-      #chartOnline .presence-content h4,#chartOnline .presence-hint,#chartOnline #onlineUsersList{display:none!important}
+      #chartOnline .presence-content h4,#chartOnline .presence-hint{display:none!important}
       #chartOnline.admin-presence-feature .eb-inbox-button{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:30px!important;margin:0!important;padding:3px 5px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#21834d!important;font:400 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;letter-spacing:.3px!important;text-transform:uppercase!important;white-space:nowrap!important;cursor:pointer!important}
       #chartOnline .eb-inbox-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;height:auto!important;padding:0!important;border:0!important;background:transparent!important;color:#21834d!important;font-size:10px!important}
       #chartOnline .eb-inbox-count:empty{display:none!important}
@@ -106,6 +106,9 @@
         #chartOnline.admin-presence-feature .eb-inbox-button{display:inline-flex!important;flex:0 0 auto!important;width:auto!important}
         #chartOnline.admin-presence-feature .eb-inbox-list{display:flex!important;visibility:visible!important;flex:1 1 auto!important;width:1px!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important}
         #chartOnline.admin-presence-feature .eb-inbox-list[hidden]{display:none!important}
+        /* Escritorio: mantener visibles y seleccionables los usuarios conectados. */
+        #chartOnline.admin-presence-feature #onlineUsersList{display:flex!important;flex:0 1 30%!important;width:clamp(160px,30vw,360px)!important;min-width:160px!important;max-width:360px!important;overflow:hidden!important;pointer-events:auto!important;position:relative!important;z-index:2!important}
+        #chartOnline.admin-presence-feature #onlineUsersList .eb-online-user{pointer-events:auto!important;position:relative!important;z-index:3!important}
       }
       @media(max-width:1023px){
         #chartOnline.admin-presence-feature{padding:5px 9px!important;margin:0 0 7px!important}
