@@ -109,6 +109,7 @@
     await cargar();
   }
   async function init(){
+    if (typeof window.cargarHeaderCompartido === 'function') await window.cargarHeaderCompartido();
     client=await obtenerSupabaseClient();
     admin=await Auth.requireAuth();
     if(!admin){window.location.href='/login.html?redirect='+encodeURIComponent('/promociones-admin.html');return;}
