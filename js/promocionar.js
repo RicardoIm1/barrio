@@ -16,13 +16,6 @@
     if(message) setTimeout(()=>{if(node.textContent===message)node.textContent='';},6500);
   }
 
-  async function cargarHeader(){
-    try{
-      const response=await fetch('/common/header.html');
-      if(response.ok){$('#header-container').innerHTML=await response.text();window.inicializarAtmosferaHeader?.(document);}
-    }catch(error){console.warn('Header:',error);}
-  }
-
   async function cargarAvisos(){
     const {data,error}=await client.from('avisos').select('id,titulo,categoria,urgente,destacado,status,created_at')
       .eq('created_by',usuario.id).eq('status','activo').order('created_at',{ascending:false});
@@ -162,7 +155,6 @@
   }
 
   async function iniciar(){
-    await cargarHeader();
     client=await obtenerSupabaseClient();
     usuario=await Auth.requireAuth();
     if(!usuario){window.location.href='/login.html?redirect='+encodeURIComponent('/promocionar.html');return;}
