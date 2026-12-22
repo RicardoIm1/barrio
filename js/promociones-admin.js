@@ -110,7 +110,6 @@
     await cargar();
   }
   async function init(){
-    await header();
     client=await obtenerSupabaseClient();
     admin=await Auth.requireAuth();
     if(!admin){window.location.href='/login.html?redirect='+encodeURIComponent('/promociones-admin.html');return;}
