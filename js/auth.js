@@ -211,7 +211,7 @@ async function iniciarPresencia() {
   detenerPresencia();
   const registrarSiCorresponde = async (forzar = false) => {
     const ahora = Date.now();
-    if (!forzar && ahora - ultimaPresenciaRegistrada < 20000) return;
+    if (!forzar && ahora - ultimaPresenciaRegistrada < 60000) return;
     const ok = await registrarPresencia();
     if (ok) ultimaPresenciaRegistrada = Date.now();
   };
@@ -219,7 +219,7 @@ async function iniciarPresencia() {
   await registrarSiCorresponde(true);
   presenciaIntervalo = window.setInterval(() => {
     registrarSiCorresponde(true);
-  }, 45000);
+  }, 90000);
 
   presenciaActivityHandler = () => registrarSiCorresponde(false);
   ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(evento =>
@@ -227,7 +227,7 @@ async function iniciarPresencia() {
   );
 
   presenciaVisibilityHandler = () => {
-    if (!document.hidden) registrarSiCorresponde(true);
+    if (!document.hidden) registrarSiCorresponde(false);
   };
   document.addEventListener('visibilitychange', presenciaVisibilityHandler);
   return true;
