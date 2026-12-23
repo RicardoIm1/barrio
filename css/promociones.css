@@ -134,3 +134,49 @@
   .promo-product-urgent::before{animation:none;top:2%}
 }
 
+
+
+/* Ajustes exclusivos de escritorio para las tarjetas y acciones de promoción. */
+@media(min-width:1024px){
+  /* Solicitudes: botones contenidos y centrados dentro de cada tarjeta. */
+  .promo-products .promo-product > .promo-button{
+    display:block!important;
+    width:50%!important;
+    margin:0 auto!important;
+  }
+
+  /* Destacado: lenguaje visual de los avisos destacados de portada. */
+  .promo-product-featured{
+    position:relative;
+    border-top:1px solid #e0e8ed!important;
+    border-left:6px solid #d36d24!important;
+    border-radius:20px!important;
+    background:linear-gradient(150deg,#fff 0%,#fffdf8 100%)!important;
+    box-shadow:0 4px 12px rgba(0,0,0,.05),0 8px 24px rgba(35,55,75,.045)!important;
+  }
+  .promo-product-featured .promo-product-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:4px 10px;
+    border-radius:999px;
+    background:linear-gradient(135deg,#d4a043,#f0c66d);
+    color:#fff!important;
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:.06em;
+    box-shadow:0 2px 7px rgba(0,0,0,.12);
+  }
+  .promo-product-featured .promo-product-mark{
+    background:#fcf4e3;
+    color:#a66a24;
+  }
+
+  /* El botón de comprobante queda compacto, sin ocupar toda la fila. */
+  .promo-payment-form > button.promo-button{
+    width:100%!important;
+    max-width:20%!important;
+    justify-self:start!important;
+    white-space:normal;
+  }
+}
