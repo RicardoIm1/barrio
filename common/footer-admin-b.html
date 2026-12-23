@@ -1,10 +1,10 @@
 <footer class="footer footer-admin-b" aria-label="Información de El Barrio">
-    <div class="footer-admin-compact" aria-hidden="true">
+    <button type="button" class="footer-admin-compact" aria-expanded="false" aria-controls="footer-admin-content" aria-label="Mostrar u ocultar enlaces e información del sitio">
         <span class="footer-compact-brand">© <span id="admin-footer-year-compact">2026</span> El Barrio</span>
         <span class="footer-compact-location">Puerto Vallarta, Jalisco</span>
         <span class="footer-compact-hint">Información del sitio <span aria-hidden="true">↑</span></span>
-    </div>
-    <div class="contenedor footer-contenido">
+    </button>
+    <div class="contenedor footer-contenido" id="footer-admin-content">
         <div class="footer-columna">
             <h4>El Barrio</h4>
             <p>Una comunidad más conectada comienza con información útil, cercana y compartida.</p>
@@ -237,6 +237,19 @@
 /* Footer plegable para escritorio y equipos medianos con cursor. */
 .footer-admin-b .footer-admin-compact {
     display:none;
+    appearance:none;
+    width:100%;
+    border:0;
+    font:inherit;
+    text-align:left;
+    background:transparent;
+    color:inherit;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+}
+.footer-admin-b .footer-admin-compact:focus-visible {
+    outline:3px solid #f5b042;
+    outline-offset:-3px;
 }
 @media (min-width:577px) and (hover:hover) and (pointer:fine) {
     .footer-admin-b {
@@ -294,7 +307,8 @@
         transition:opacity .28s ease, transform .38s ease, visibility 0s linear .28s;
     }
     .footer-admin-b:hover,
-    .footer-admin-b:focus-within {
+    .footer-admin-b:focus-within,
+    .footer-admin-b.is-expanded {
         max-height:620px;
         padding-top:28px!important;
         box-shadow:0 -12px 34px rgba(8,18,35,.18);
@@ -304,18 +318,23 @@
     .footer-admin-b:hover .footer-copyright,
     .footer-admin-b:focus-within .footer-contenido,
     .footer-admin-b:focus-within .footer-logo-fondo,
-    .footer-admin-b:focus-within .footer-copyright {
+    .footer-admin-b:focus-within .footer-copyright,
+    .footer-admin-b.is-expanded .footer-contenido,
+    .footer-admin-b.is-expanded .footer-logo-fondo,
+    .footer-admin-b.is-expanded .footer-copyright {
         opacity:1;
         visibility:visible;
         pointer-events:auto;
         transition-delay:0s;
     }
     .footer-admin-b:hover .footer-contenido,
-    .footer-admin-b:focus-within .footer-contenido {
+    .footer-admin-b:focus-within .footer-contenido,
+    .footer-admin-b.is-expanded .footer-contenido {
         transform:translateY(0);
     }
     .footer-admin-b:hover .footer-compact-hint span,
-    .footer-admin-b:focus-within .footer-compact-hint span {
+    .footer-admin-b:focus-within .footer-compact-hint span,
+    .footer-admin-b.is-expanded .footer-compact-hint span {
         transform:rotate(180deg);
     }
 }
@@ -323,3 +342,40 @@
     .footer-admin-b * { transition:none!important; }
 }
 </style>
+
+/* En móviles, la franja compacta también es un control táctil para desplegar el footer. */
+@media(max-width:576px) {
+  .footer-admin-b .footer-admin-compact {
+    display:flex!important;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-height:58px;
+    padding:0 12px;
+    font-size:.68rem;
+    cursor:pointer;
+  }
+  .footer-admin-b .footer-compact-location {display:none}
+  .footer-admin-b .footer-compact-hint {margin-left:auto}
+  .footer-admin-b .footer-contenido,
+  .footer-admin-b .footer-logo-fondo,
+  .footer-admin-b .footer-copyright {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .2s ease,visibility 0s linear .2s;
+  }
+  .footer-admin-b.is-expanded {
+    max-height:70dvh!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+  }
+  .footer-admin-b.is-expanded .footer-contenido,
+  .footer-admin-b.is-expanded .footer-logo-fondo,
+  .footer-admin-b.is-expanded .footer-copyright {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transition-delay:0s;
+  }
+}
