@@ -202,6 +202,10 @@
       let hasMore = true;
       let currentSearchTerm = "";
       let allAvisos = [];
+      let paginaAvisosServidor = 1;
+      let totalAvisosServidor = 0;
+      let cargandoPaginaServidor = false;
+      const AVISOS_POR_CARGA = 24;
       let filteredAvisos = [];
       let renderedCount = 0;
       let searchRenderVersion = 0;
@@ -828,7 +832,7 @@
         searchRenderVersion++;
         isLoading = false;
         renderedCount = 0;
-        hasMore = filteredAvisos.length > 0;
+        hasMore = filteredAvisos.length > 0 || allAvisos.length < totalAvisosServidor;
         const container = document.getElementById("avisos-container");
         const loadingTrigger = document.getElementById("loading-trigger");
         if (container) container.innerHTML = "";
@@ -849,8 +853,38 @@
       // El buscador del encabezado invoca esta función después de cada cambio.
       window.applyFiltersAndSearch = applyFiltersAndSearch;
 
-      function loadMoreAvisos() {
+      async function loadMoreAvisos() {
         if (isLoading || !hasMore) return;
+        if (renderedCount >= filteredAvisos.length && allAvisos.length < totalAvisosServidor) {
+          if (cargandoPaginaServidor) return;
+          cargandoPaginaServidor = true;
+          isLoading = true;
+          const loadingTrigger = document.getElementById("loading-trigger");
+          if (loadingTrigger) loadingTrigger.style.display = "block";
+          try {
+            const siguientePagina = paginaAvisosServidor + 1;
+            const resultado = await API.listarPublicos({}, { pagina: siguientePagina, limite: AVISOS_POR_CARGA });
+            if (!resultado?.success && !Array.isArray(resultado?.datos)) throw new Error("No se pudo cargar la siguiente página");
+            const nuevos = (resultado.datos || []).filter(a => a.status === "activo" || a.status === undefined);
+            paginaAvisosServidor = siguientePagina;
+            totalAvisosServidor = Number(resultado.total || totalAvisosServidor);
+            const enriquecidos = await enriquecerAvisosConUsuarios(nuevos);
+            allAvisos = allAvisos.concat(enriquecidos);
+            allAvisos.sort((a, b) => {
+              const prioridad = aviso => (aviso.destacado === true || aviso.destacado === "TRUE" || aviso.destacado === "true" || aviso.destacado === 1 || aviso.destacado === "1") ? 0 : (aviso.urgente === true || aviso.urgente === "TRUE" || aviso.urgente === "true" || aviso.urgente === 1 || aviso.urgente === "1") ? 1 : 2;
+              const diferencia = prioridad(a) - prioridad(b);
+              return diferencia || ((new Date(b.created_at || 0).getTime() || 0) - (new Date(a.created_at || 0).getTime() || 0));
+            });
+            applyFiltersAndSearch();
+          } catch (error) {
+            console.warn("No se pudo cargar más avisos:", error);
+            isLoading = false;
+          } finally {
+            cargandoPaginaServidor = false;
+            if (loadingTrigger) loadingTrigger.style.display = hasMore ? "block" : "none";
+          }
+          return;
+        }
         isLoading = true;
         const versionDeRender = searchRenderVersion;
         const loadingTrigger = document.getElementById("loading-trigger");
@@ -870,7 +904,7 @@
             renderedCount = end;
           }
 
-          hasMore = end < filteredAvisos.length;
+          hasMore = end < filteredAvisos.length || allAvisos.length < totalAvisosServidor;
           if (loadingTrigger)
             loadingTrigger.style.display = hasMore ? "block" : "none";
           isLoading = false;
@@ -1129,6 +1163,7 @@
       }
 
       // Los nombres se enriquecen solo para una sesión real de Supabase.
+      const cacheNombresAutores = new Map();
       async function enriquecerAvisosConUsuarios(avisos) {
         if (!Array.isArray(avisos) || avisos.length === 0) return avisos;
         try {
@@ -1148,7 +1183,7 @@
                   "obtener_nombre_autor",
                   { p_usuario_id: id },
                 );
-                if (error || !nombre) return;
+                if (error || !nombre) return;\n                cacheNombresAutores.set(id, String(nombre));\n                cacheNombresAutores.set(id, String(nombre));
                 avisos.forEach((aviso) => {
                   const autorId = aviso?.created_by || aviso?.usuario_id;
                   if (autorId && String(autorId) === id) {
@@ -1178,9 +1213,11 @@
           await actualizarEstadoSesionAutores();
           const resultado = await API.listarPublicos(
             {},
-            { pagina: 1, limite: 200 },
+            { pagina: 1, limite: AVISOS_POR_CARGA },
           );
           if (resultado && resultado.datos) {
+            paginaAvisosServidor = 1;
+            totalAvisosServidor = Number(resultado.total || resultado.datos.length);
             allAvisos = resultado.datos.filter(
               (a) => a.status === "activo" || a.status === undefined,
             );
@@ -1295,7 +1332,7 @@
         setupInfiniteScroll();
         cargarAvisos();
 
-        fetch("/common/header.html?v=20261221-header-central1")
+        fetch("/common/header.html?v=20261223-egress1")
           .then((res) => (res.ok ? res.text() : Promise.reject()))
           .then((html) => {
             const headerContainer = document.getElementById("header-container");
