@@ -7,7 +7,7 @@
     autorizada:['Autorizada','good'],pago_reportado:['Pago reportado','wait'],pago_rechazado:['Pago rechazado','bad'],
     activacion_pendiente:['Pendiente de activación','wait'],activa:['Activa','good'],vencida:['Vencida',''],rechazada:['Rechazada','bad'],cancelada:['Cancelada','']
   };
-  let client,admin,solicitudes=[],pagos=[],promociones=[],usuarios=new Map(),urls=new Map();
+  let client,admin,solicitudes=[],pagos=[],promociones=[],usuarios=new Map(),urls=new Map(),avisos=new Map();
 
   function aviso(msg,error=false){const el=$('#promo-feedback');el.textContent=msg;el.classList.toggle('error',error);if(msg)setTimeout(()=>{if(el.textContent===msg)el.textContent='';},7000);}
   async function firmarComprobantes(){
@@ -28,6 +28,10 @@
     for(const r of [s,p,m,u])if(r.error)throw r.error;
     solicitudes=s.data||[];pagos=p.data||[];promociones=m.data||[];
     usuarios=new Map((u.data||[]).map(x=>[x.id,x]));
+    const ids=[...new Set(solicitudes.map(x=>x.aviso_id).filter(Boolean))];
+    const a=ids.length?await client.from("avisos").select("id,imagen_url,video_url").in("id",ids):{data:[],error:null};
+    if(a.error)throw a.error;
+    avisos=new Map((a.data||[]).map(x=>[String(x.id),x]));
     await firmarComprobantes();
     render();
   }
@@ -71,6 +75,34 @@
     const conservar=!!p.conservar_al_vencer;
     return '<article class="promo-admin-card"><div class="promo-admin-card-top"><div><h3>'+esc(p.aviso_titulo_snapshot)+'</h3><p>'+esc(p.tipo.toUpperCase())+' · Inicio: '+fmt(p.fecha_inicio)+'</p><p>Vence: <strong>'+fmt(p.fecha_fin)+'</strong></p><p>Propietario: '+esc(userLabel(p.usuario_id))+'</p></div><span class="promo-state '+st[1]+'">'+esc(st[0])+'</span></div><label class="promo-preserve"><input type="checkbox" data-preserve="'+esc(p.id)+'" '+(conservar?'checked':'')+'> Conservar el distintivo al vencer</label><p>Si queda desmarcado, se retirará automáticamente al cumplirse el plazo.</p></article>';
   }
+  function prepararAcordeones(){
+    document.querySelectorAll('.promo-admin-card').forEach(card=>{
+      const top=card.querySelector('.promo-admin-card-top');
+      if(!top)return;
+      const details=document.createElement('details');
+      details.className='admin-record';
+      const summary=document.createElement('summary');
+      summary.className='admin-record-summary';
+      const id=card.querySelector('[data-id]')?.dataset.id;
+      const solicitud=solicitudes.find(x=>String(x.id)===String(id));
+      const pago=pagos.find(x=>String(x.id)===String(id));
+      const promo=promociones.find(x=>String(x.id)===String(card.querySelector('[data-activate],[data-preserve]')?.dataset.activate||card.querySelector('[data-preserve]')?.dataset.preserve));
+      const origen=solicitud||solicitudes.find(x=>x.id===pago?.solicitud_id)||solicitudes.find(x=>x.id===promo?.solicitud_id);
+      const aviso=avisos.get(String(origen?.aviso_id||''));
+      const thumb=document.createElement('div');
+      thumb.className='admin-record-thumb';
+      if(aviso?.video_url&&window.ElBarrioUI?.videoThumbnailHTML){
+        thumb.innerHTML=window.ElBarrioUI.videoThumbnailHTML(aviso.video_url,aviso.imagen_url,'Miniatura del aviso');
+      }else if(aviso?.imagen_url){
+        const img=document.createElement('img');img.src=aviso.imagen_url;img.alt='';img.loading='lazy';img.decoding='async';thumb.append(img);
+      }else{thumb.textContent='EB';thumb.classList.add('is-placeholder');}
+      const chevron=document.createElement('span');chevron.className='admin-record-chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='⌄';
+      summary.append(thumb,top,chevron);
+      const body=document.createElement('div');body.className='admin-record-body';
+      while(card.firstChild)body.append(card.firstChild);
+      details.append(summary,body);card.append(details);
+    });
+  }
   function render(){
     const pendientes=solicitudes.filter(s=>['solicitada','en_revision','requiere_ajustes'].includes(s.estado));
     const pagosPendientes=pagos.filter(p=>p.estado==='reportado');
@@ -84,6 +116,7 @@
     $('#admin-payments').innerHTML=pagos.length?pagos.map(cardPago).join(''):'<p class="promo-admin-empty">No hay comprobantes reportados.</p>';
     $('#admin-activation').innerHTML=activacion.length?activacion.map(cardActivation).join(''):'<p class="promo-admin-empty">No hay promociones pendientes de activación.</p>';
     $('#admin-active').innerHTML=activas.length?activas.map(cardActive).join(''):'<p class="promo-admin-empty">No hay promociones activas en este momento.</p>';
+    prepararAcordeones();
   }
   async function revisar(id,state){
     const note=document.querySelector('[data-notes="'+id+'"]')?.value||null;
