@@ -2881,7 +2881,7 @@
     <script src="/js/auth.js?v=20261221-header-central1"></script>
     <script src="/js/api.js?v=20261221-media1"></script>
     <script src="/js/ui.js?v=20261221-header-central1"></script>
-    <script src="/js/admin.js?v=20261222-tabs-footer1"></script>
+    <script src="/js/admin.js?v=20261223-mobile-footer2"></script>
     <script src="/js/estadisticas-usuario.js?v=20261222-tabs1" data-el-barrio-estadisticas-usuario="1"></script>
     <script src="/js/mensajes-privados.js?v=20261222-desktop2"></script>
     <!-- Acciones de avisos gestionadas únicamente por admin.js para evitar botones duplicados. -->
@@ -3944,6 +3944,126 @@
     padding:0!important;
     box-sizing:border-box!important;
   }
+
+
+/* Correcciones finales de navegación móvil y menú del administrador. */
+#header-container #cerrar-sesion { display:none!important; }
+@media(max-width:560px) {
+  #admin-tabs.filtros {
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:7px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0 0 12px!important;
+    padding:9px!important;
+    overflow:visible!important;
+    border:1px solid #dce5ec!important;
+    border-radius:14px!important;
+    background:#f7f9fb!important;
+    box-sizing:border-box!important;
+  }
+  #admin-tabs > .filtro {
+    display:flex!important;
+    position:relative!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:48px!important;
+    min-height:48px!important;
+    margin:0!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    border:1px solid #cbd8e2!important;
+    border-radius:10px!important;
+    background:#fff!important;
+    color:#2c3e50!important;
+    box-shadow:0 2px 5px rgba(35,60,80,.08)!important;
+    transform:none!important;
+    overflow:hidden!important;
+  }
+  #admin-tabs > .filtro.activo {
+    border-color:#3498db!important;
+    background:#eaf4fa!important;
+    color:#203c50!important;
+    box-shadow:0 3px 8px rgba(52,152,219,.18)!important;
+  }
+  #admin-tabs > .filtro .filtro-label { display:none!important; }
+  #admin-tabs > .filtro .filtro-icono {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:0!important;
+    height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    font-size:19px!important;
+    line-height:1!important;
+  }
+  #admin-tabs .buscador-universal {
+    grid-column:1/-1!important;
+    order:initial!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:3px 0 0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    box-sizing:border-box!important;
+  }
+  #admin-tabs .buscador-input-wrapper { width:100%!important; min-width:0!important; }
+  #admin-tabs .buscador-universal-input {
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    min-height:44px!important;
+    padding:10px 39px 10px 38px!important;
+    border:1px solid #cbd8e2!important;
+    border-radius:12px!important;
+    background:#fff!important;
+    color:#2c3e50!important;
+    font-size:16px!important;
+    line-height:1.3!important;
+    box-sizing:border-box!important;
+    box-shadow:0 2px 6px rgba(35,60,80,.05)!important;
+  }
+  #admin-tabs .buscador-icon { left:12px!important; }
+  #admin-tabs .buscador-limpiar { right:9px!important; }
+}
+/* El footer se mantiene accesible y desplegable en pantallas táctiles. */
+@media(max-width:1023px) {
+  #footer-container {
+    flex:0 0 auto!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:58px!important;
+    max-height:70dvh!important;
+    overflow:visible!important;
+    position:relative!important;
+    z-index:20!important;
+  }
+  #footer-container > .footer-admin-b {
+    width:100%!important;
+    max-height:58px!important;
+    min-height:58px!important;
+    height:auto!important;
+    overflow:hidden!important;
+    padding:0!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  #footer-container > .footer-admin-b.is-expanded {
+    max-height:70dvh!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+  }
+}
 
 </style>
 
