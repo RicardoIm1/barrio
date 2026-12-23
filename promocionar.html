@@ -10,6 +10,15 @@
   <link rel="stylesheet" href="/css/estilo.css">
   <link rel="stylesheet" href="/css/tipografia-global.css">
   <link rel="stylesheet" href="/css/promociones.css?v=20261222-fondo-aviso1">
+  <style>
+    .promo-payment-overlay{position:fixed;inset:0;z-index:1000;background:rgba(20,35,48,.58);display:grid;place-items:center;padding:18px}
+    .promo-payment-overlay[hidden]{display:none}
+    .promo-payment-dialog{position:relative;width:min(520px,100%);display:grid;gap:13px;padding:26px;border-radius:20px;background:#fff;box-shadow:0 20px 70px #172b3b55}
+    .promo-payment-dialog h2{margin:0;color:#2c3e50}
+    .promo-payment-dialog label{display:grid;gap:6px;font-size:.85rem;font-weight:650;color:#2c3e50}
+    .promo-payment-dialog input,.promo-payment-dialog select{width:100%;min-width:0;padding:11px;border:1px solid #dce5eb;border-radius:10px;font:inherit}
+    .promo-payment-close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:1.7rem;color:#71818e;cursor:pointer}
+  </style>
   <script src="/common/header-atmosfera.js?v=20261109-2" defer></script>
 
     <link rel="stylesheet" href="/css/botones-global.css?v=20261221-1">
@@ -85,7 +94,7 @@
       <div class="promo-products" id="promo-products"><p class="promo-muted">Cargando catálogo…</p></div>
       <div class="promo-info-note">
         <span class="promo-info-icon">i</span>
-        <p><strong>Antes de solicitar:</strong> la promoción no cambia la categoría de tu aviso ni se activa automáticamente. Primero revisamos la solicitud; cuando sea autorizada podrás realizar el pago y enviar el comprobante.</p>
+        <p><strong>Una sola solicitud:</strong> elige tu aviso, realiza el pago y adjunta el comprobante. Revisaremos en conjunto el contenido y el pago. Si se autoriza, la promoción se activa automáticamente.</p>
       </div>
     </section>
 
@@ -95,10 +104,9 @@
         <h2>De la solicitud a la publicación promocionada</h2>
       </div>
       <ol class="promo-process-list">
-        <li><span>1</span><div><strong>Solicitas</strong><p>Eliges el aviso y el tipo de promoción.</p></div></li>
-        <li><span>2</span><div><strong>Revisamos</strong><p>Te notificamos si fue autorizada o requiere ajustes.</p></div></li>
-        <li><span>3</span><div><strong>Realizas el pago</strong><p>Al autorizarse, envías el comprobante desde esta página.</p></div></li>
-        <li><span>4</span><div><strong>Activamos</strong><p>Validamos el pago y completamos la activación.</p></div></li>
+        <li><span>1</span><div><strong>Solicitas y reportas</strong><p>Eliges el aviso, realizas el pago y adjuntas el comprobante.</p></div></li>
+        <li><span>2</span><div><strong>Revisamos</strong><p>El administrador valida el pago y el contenido del aviso en una sola revisión.</p></div></li>
+        <li><span>3</span><div><strong>Resolución</strong><p>Si se autoriza, la promoción se activa automáticamente. Si se rechaza, recibirás el motivo y se gestionará el reintegro cuando corresponda.</p></div></li>
       </ol>
     </section>
 
@@ -118,6 +126,16 @@
     </section>
 
     <div id="promo-feedback" class="promo-feedback" role="status" aria-live="polite"></div>
+    <div id="promo-pago-modal" class="promo-payment-overlay" hidden>
+      <form id="promo-nueva-solicitud-form" class="promo-payment-dialog" data-new-payment-form>
+        <button type="button" class="promo-payment-close" id="promo-pago-cerrar" aria-label="Cerrar">×</button>
+        <p class="promo-eyebrow">SOLICITUD Y PAGO</p><h2 id="promo-pago-titulo">Completa tu solicitud</h2><p id="promo-pago-resumen" class="promo-muted"></p>
+        <label>Método de pago<select name="metodo" required><option value="transferencia">Transferencia</option><option value="deposito">Depósito</option></select></label>
+        <label>Referencia (opcional)<input name="referencia" maxlength="120" placeholder="Folio o referencia"></label>
+        <label>Comprobante de pago · JPG, PNG o WebP, máximo 5 MB<input name="comprobante" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <button class="promo-button" type="submit">Enviar solicitud y comprobante</button>
+      </form>
+    </div>
 
     <aside class="promo-storage-note">
       <strong>Sobre tus comprobantes</strong>
