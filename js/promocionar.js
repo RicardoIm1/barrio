@@ -226,6 +226,11 @@
     const btn=form.querySelector('button[type="submit"]');
     if(form.dataset.paymentForm){await reportarPago(form);if(form.dataset.paymentComplete==='1'){$('#promo-pago-modal').hidden=true;delete form.dataset.paymentForm;delete form.dataset.paymentComplete;await cargarAvisos();}return;}
     const tipo=form.dataset.promoType, paquete=paquetes.find(p=>p.tipo===tipo);
+    const archivo=form.querySelector('[name="comprobante"]').files[0];
+    if(!archivo){feedback('Selecciona la imagen del comprobante.',true);return;}
+    if(!['image/jpeg','image/png','image/webp'].includes(archivo.type)||archivo.size>5*1024*1024){
+      feedback('El comprobante debe ser JPG, PNG o WebP y no superar 5 MB.',true);return;
+    }
     btn.disabled=true;btn.textContent='Registrando solicitud…';
     try{
       const creada=await client.rpc('crear_solicitud_promocion',{p_aviso_id:form.dataset.avisoId,p_tipo:tipo,p_paquete_id:paquete.id,p_nota_usuario:null});
