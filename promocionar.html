@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/estilo.css">
   <link rel="stylesheet" href="/css/tipografia-global.css">
-  <link rel="stylesheet" href="/css/promociones.css?v=20261222-miniatura1">
+  <link rel="stylesheet" href="/css/promociones.css?v=20261222-carrusel1">
   <script src="/common/header-atmosfera.js?v=20261109-2" defer></script>
 
     <link rel="stylesheet" href="/css/botones-global.css?v=20261221-1">
@@ -57,12 +57,19 @@
         </div>
         <span class="promo-section-number">01</span>
       </div>
-      <div class="promo-select-wrap">
-        <label class="promo-label" for="promo-aviso">Mis publicaciones activas</label>
-        <select id="promo-aviso" class="promo-control">
-          <option value="">Cargando tus avisos…</option>
-        </select>
-        <p id="promo-aviso-meta" class="promo-muted"></p>
+      <div class="promo-select-wrap promo-avisos-picker">
+        <div class="promo-carousel-heading">
+          <label class="promo-label">Mis publicaciones activas</label>
+          <div class="promo-carousel-controls" aria-label="Controles del carrusel">
+            <button type="button" class="promo-carousel-arrow" data-aviso-scroll="-1" aria-label="Ver publicaciones anteriores">‹</button>
+            <button type="button" class="promo-carousel-arrow" data-aviso-scroll="1" aria-label="Ver más publicaciones">›</button>
+          </div>
+        </div>
+        <div id="promo-aviso-carousel" class="promo-aviso-carousel" role="group" aria-label="Selecciona la publicación que quieres impulsar">
+          <p class="promo-muted">Cargando tus publicaciones…</p>
+        </div>
+        <input type="hidden" id="promo-aviso" value="">
+        <p id="promo-aviso-meta" class="promo-muted">Selecciona una publicación para consultar las opciones disponibles.</p>
       </div>
     </section>
 
@@ -128,6 +135,6 @@
   <script src="/js/supabase.js"></script>
   <script src="/js/auth.js?v=20261221-headercentral3"></script>
   <script src="/common/header-init.js?v=20261221-headercentral2"></script>
-  <script src="/js/promocionar.js?v=20261222-miniatura1"></script>
+  <script src="/js/promocionar.js?v=20261222-carrusel1"></script>
 </body>
 </html>
