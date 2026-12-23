@@ -1179,10 +1179,6 @@
           await Promise.all(
             ids.map(async (id) => {
               try {
-                const { data: nombre, error } = await client.rpc(
-                  "obtener_nombre_autor",
-                  { p_usuario_id: id },
-                );
                 if (cacheNombresAutores.has(id)) {
                   const nombreCache = cacheNombresAutores.get(id);
                   avisos.forEach(aviso => {
@@ -1194,6 +1190,10 @@
                   });
                   return;
                 }
+                const { data: nombre, error } = await client.rpc(
+                  "obtener_nombre_autor",
+                  { p_usuario_id: id },
+                );
                 if (error || !nombre) return;
                 cacheNombresAutores.set(id, String(nombre).trim());
                 avisos.forEach((aviso) => {
