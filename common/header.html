@@ -38,10 +38,11 @@
             <div class="user-area" id="user-area" style="display:none;">
                 <span class="user-name" id="user-name"></span>
             </div>
-            <a href="/login.html" id="login-link" class="header-auth-link"><span class="btn-text">Iniciar sesión</span></a>
+            <a href="/login.html" id="login-link" class="header-auth-link header-login-link"><span class="btn-text">Iniciar sesión</span></a>
             <nav class="header-menu-links" aria-label="Información de El Barrio">
                 <a href="/novedades.html">✨ Novedades</a>
                 <a href="/como-funciona.html">❓ Cómo funciona</a>
+                <a href="/registro.html" class="header-register-link">✍️ Crear una cuenta</a>
                 <a href="/promocionar.html" class="authenticated-menu-link" hidden>📣 Promocionar mis avisos</a>
                 <a href="/promociones-admin.html" class="admin-only-menu-link" hidden>🧾 Gestión de promociones</a>
                 <a href="/consumo.html" class="admin-only-menu-link" hidden>📊 Consumo de infraestructura</a>
@@ -73,13 +74,19 @@
     .header-acciones.menu-open { display:flex !important; }
     .header-acciones .user-area { display:flex; flex-direction:column; align-items:stretch; gap:8px; }
     .header-acciones .user-name { display:inline-flex !important; justify-content:flex-start; width:100%; min-height:42px; padding:10px 12px; border-radius:11px; color:#2c3e50; background:rgba(125,172,191,.13); border:1px solid rgba(125,172,191,.22); cursor:pointer; white-space:normal; }
-    .header-acciones .header-auth-link { display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:44px; padding:10px 13px; border:0; border-radius:12px; background:transparent; color:#34495e; font-size:.9rem; font-weight:600; line-height:1.35; text-align:left; text-decoration:none; box-shadow:none; transition:background .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),color .22s ease; }\n    .header-acciones .header-auth-link:hover,.header-acciones .header-auth-link:focus-visible { background:linear-gradient(100deg,rgba(245,176,66,.20),rgba(125,172,191,.16)); color:#243746; transform:translateX(3px); }\n    .header-acciones .header-auth-link[hidden] { display:none !important; }
+    .header-acciones .header-auth-link { display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:44px; padding:10px 13px; border:0; border-radius:12px; background:transparent; color:#34495e; font-size:.9rem; font-weight:600; line-height:1.35; text-align:left; text-decoration:none; box-shadow:none; transition:background .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),color .22s ease; }
+    .header-acciones #login-link { background:#2c3e50!important; color:#fff!important; -webkit-text-fill-color:#fff!important; border:1px solid #2c3e50!important; }
+    .header-acciones #login-link:hover,.header-acciones #login-link:focus-visible { background:#34495e!important; color:#fff!important; -webkit-text-fill-color:#fff!important; }
+    .header-acciones .header-register-link { border:1px solid rgba(52,152,219,.25); background:rgba(52,152,219,.08); }
+    .header-acciones .header-auth-link:hover,.header-acciones .header-auth-link:focus-visible { background:linear-gradient(100deg,rgba(245,176,66,.20),rgba(125,172,191,.16)); color:#243746; transform:translateX(3px); }
+    .header-acciones .header-auth-link[hidden] { display:none !important; }
     .header-menu-links { display:flex; flex-direction:column; gap:4px; padding-top:9px; border-top:1px solid rgba(212,160,67,.38); }
     .header-menu-links a.admin-only-menu-link[hidden] { display:none !important; }
     .header-acciones .btn-logout[hidden] { display:none !important; }
     
     .header-menu-links a { display:flex; align-items:center; min-height:44px; padding:10px 13px; border-radius:12px; color:#34495e; text-decoration:none; font-size:.9rem; font-weight:600; transition:background .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),color .22s ease; }
-    .header-menu-links a:hover,.header-menu-links a:focus-visible { background:linear-gradient(100deg,rgba(245,176,66,.20),rgba(125,172,191,.16)); color:#243746; transform:translateX(3px); }\n    @media (prefers-reduced-motion:reduce) { .header-menu-toggle,.header-menu-icon i,.header-acciones,.header-menu-links a { transition:none !important; } }
+    .header-menu-links a:hover,.header-menu-links a:focus-visible { background:linear-gradient(100deg,rgba(245,176,66,.20),rgba(125,172,191,.16)); color:#243746; transform:translateX(3px); }
+    @media (prefers-reduced-motion:reduce) { .header-menu-toggle,.header-menu-icon i,.header-acciones,.header-menu-links a { transition:none !important; } }
     .header-menu-toggle:focus-visible,.header-acciones a:focus-visible,.header-acciones .user-name:focus-visible { outline:3px solid #f5b042; outline-offset:3px; }
     .user-name.admin-link { cursor:pointer; }
     .notif-wrapper { position:relative; display:inline-block; }

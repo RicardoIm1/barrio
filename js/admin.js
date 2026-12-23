@@ -1647,6 +1647,17 @@ if (typeof UI !== "undefined" && UI.cargarHeader) UI.cargarHeader();
       footerContainer.innerHTML = footerHtml;
       const yearSpan = footerContainer.querySelector("#admin-footer-year");
       if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+      const footer = footerContainer?.querySelector(".footer-admin-b");
+      const footerToggle = footerContainer?.querySelector(".footer-admin-compact");
+      if (footer && footerToggle && footerToggle.dataset.toggleInit !== "1") {
+        footerToggle.dataset.toggleInit = "1";
+        footerToggle.addEventListener("click", () => {
+          const expanded = !footer.classList.contains("is-expanded");
+          footer.classList.toggle("is-expanded", expanded);
+          footerToggle.setAttribute("aria-expanded", String(expanded));
+          footerToggle.setAttribute("aria-label", expanded ? "Ocultar enlaces e información del sitio" : "Mostrar enlaces e información del sitio");
+        });
+      }
     }
     window.__ELBARRIO_ADMIN_PANELS_READY__ = true;
     document.dispatchEvent(new CustomEvent("elbarrio:admin-panels-ready"));
@@ -1757,7 +1768,7 @@ console.log("✅ Script de administración cargado - Conectado a API real");
       '@media(max-width:390px){#modal-ficha-usuario .fu-fields,#modal-ficha-usuario .fu-admin-grid,#modal-ficha-usuario .fu-categorias{grid-template-columns:minmax(0,1fr)!important}#modal-ficha-usuario .fu-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#modal-ficha-usuario .fu-admin-form{padding:10px!important}#modal-ficha-usuario .fu-admin-form fieldset{padding:9px!important}}'+
       '@media(max-height:560px) and (max-width:900px){#modal-ficha-usuario .fu-panel{padding-top:7px!important}#modal-ficha-usuario .fu-panel>.fu-head{min-height:48px!important;padding:7px 10px!important;margin-bottom:8px!important}}'+
       '@media(prefers-reduced-motion:reduce){#modal-ficha-usuario .fu-head,#modal-ficha-usuario .fu-head:before,#modal-ficha-usuario .fu-head:after,#modal-ficha-usuario .fu-close{transition:none!important;animation:none!important}}'+
-      '#modal-ficha-usuario .fu-panel{padding:0!important;overflow:hidden!important}'+
+      '#modal-ficha-usuario .fu-panel{display:flex!important;flex-direction:column!important;max-height:calc(100dvh - 40px)!important;min-height:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-width:thin!important}'+
       '#modal-ficha-usuario .fu-panel>.fu-head{width:100%!important;min-height:76px!important;margin:0!important;padding:17px 20px!important;border:0!important;border-radius:0!important;box-sizing:border-box!important}'+
       '#modal-ficha-usuario .fu-panel>.fu-section{margin:13px 20px 0!important}'+
       '#modal-ficha-usuario .fu-panel>.fu-section:last-child{margin-bottom:20px!important}'+
