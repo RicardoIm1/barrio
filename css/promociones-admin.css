@@ -70,3 +70,27 @@
 @media(max-width:760px){.admin-hero-mark{width:145px;height:145px;margin-right:1%}.admin-mark-core{width:77px;height:77px}.admin-mark-core span{font-size:1.8rem}.promo-admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.promo-shell{width:calc(100% - 22px);margin:16px auto 42px}.admin-hero{min-height:0;padding:1.5rem;border-radius:20px}.admin-hero-mark{display:none}.admin-hero h1{font-size:clamp(2.1rem,9vw,2.8rem)}.admin-toolbar{align-items:flex-start;flex-direction:column}.admin-toolbar-links{width:100%;justify-content:space-between}.promo-admin-summary{gap:8px}.promo-admin-summary .admin-metric{min-height:82px;padding:11px;grid-template-columns:32px 1fr;column-gap:8px}.admin-metric-icon{width:31px;height:31px;border-radius:10px}.promo-admin-summary .admin-metric strong{font-size:1.4rem}.promo-admin-summary .admin-metric>span:last-child{font-size:.64rem}.promo-panel{padding:13px;border-radius:15px}.admin-panel-heading{grid-template-columns:30px 1fr;gap:9px}.admin-panel-index{width:29px;height:29px}.admin-panel-mark{display:none}.admin-panel-heading .promo-section-heading h2{font-size:1.12rem}.promo-admin-card{padding:13px}.promo-admin-card-top{display:block}.promo-admin-card-top .promo-state{margin-top:8px}.promo-admin-card-actions button{flex:1 1 auto}.admin-footer div{gap:.7rem}}
 @media(prefers-reduced-motion:reduce){.promo-admin-card,.promo-admin-card button{transition:none}.promo-admin-card button:hover{transform:none}}
+
+/* Registros administrativos compactos */
+.promo-admin-summary a.admin-metric{color:inherit;text-decoration:none;cursor:pointer}
+.promo-admin-summary a.admin-metric:focus-visible,.admin-record-summary:focus-visible{outline:2px solid #3498db;outline-offset:3px}
+.promo-admin-summary a.admin-metric:hover{border-color:#9ab8c9}
+.promo-admin-card{padding:0;overflow:hidden}
+.admin-record-summary{display:flex;align-items:center;gap:12px;padding:12px 15px;cursor:pointer;list-style:none}
+.admin-record-summary::-webkit-details-marker{display:none}
+.admin-record-summary .promo-admin-card-top{flex:1;min-width:0}
+.admin-record-thumb{width:76px;height:64px;flex:none;overflow:hidden;border-radius:9px;background:#e9eff3;display:grid;place-items:center;color:#698092;font-weight:800}
+.admin-record-thumb img,.admin-record-thumb video{width:100%;height:100%;object-fit:cover}
+.admin-record-chevron{flex:none;color:#607b8d;font-size:1.3rem;transition:transform .15s}
+.admin-record[open] .admin-record-chevron{transform:rotate(180deg)}
+.admin-record-body{padding:0 15px 14px;border-top:1px solid #e6edf1}
+.admin-record-body:empty{display:none}
+.admin-work-panel{scroll-margin-top:90px}
+@media(max-width:620px){
+ .admin-record-summary{padding:10px;gap:9px;align-items:flex-start}
+ .admin-record-thumb{width:58px;height:56px}
+ .admin-record-summary .promo-admin-card-top{display:block}
+ .admin-record-summary .promo-state{margin-top:5px}
+ .admin-record-body{padding:0 10px 12px}
+ .admin-record-chevron{font-size:1rem}
+}
