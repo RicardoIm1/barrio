@@ -80,31 +80,70 @@
     renderSolicitudes();
   }
 
+  function renderSolicitud(s,index){
+    const st=estados[s.estado]||[s.estado,''];
+    const pago=pagos.find(p=>p.solicitud_id===s.id);
+    const promo=promociones.find(p=>p.solicitud_id===s.id);
+    const reciente=index===0;
+    let extra='';
+    if(s.observaciones_admin)extra+='<div class="promo-observations"><strong>Mensaje de El Barrio:</strong><br>'+escapeHTML(s.observaciones_admin)+'</div>';
+    if(s.estado==='autorizada'||s.estado==='pago_rechazado'){
+      extra+='<form class="promo-payment-form" data-payment-form="'+escapeHTML(s.id)+'">'+
+        '<div><label>Método de pago</label><select name="metodo" required><option value="transferencia">Transferencia</option><option value="deposito">Depósito</option></select></div>'+
+        '<div><label>Referencia (opcional)</label><input name="referencia" maxlength="120" placeholder="Folio o referencia"></div>'+
+        '<div class="full"><label>Comprobante de pago · imagen JPG, PNG o WebP, máximo 5 MB</label><input name="comprobante" type="file" accept="image/jpeg,image/png,image/webp" required></div>'+
+        '<button class="promo-button" type="submit">Enviar comprobante</button></form>';
+    }else if(s.estado==='pago_reportado'){
+      extra+='<p class="promo-muted">Tu comprobante está pendiente de validación.</p>';
+    }
+    if(promo){
+      if(promo.estado==='activacion_pendiente')extra+='<p class="promo-muted">El pago fue verificado. La promoción se activará después de la revisión final del administrador.</p>';
+      if(promo.estado==='activa'){
+        const inicio=promo.fecha_inicio?fecha(promo.fecha_inicio):'Pendiente de registro';
+        const fin=promo.fecha_fin?fecha(promo.fecha_fin):'Pendiente';
+        const finMs=promo.fecha_fin?Date.parse(promo.fecha_fin):NaN;
+        const cuenta=Number.isFinite(finMs)?'<div class="promo-countdown" data-countdown="'+finMs+'"><span class="promo-countdown-label">Tiempo restante</span><strong>Calculando…</strong></div>':'';
+        extra+='<section class="promo-validity-ticket">'+
+          '<div class="promo-validity-top"><span class="promo-validity-kicker">VIGENCIA DE TU PROMOCIÓN</span><span class="promo-validity-active">● ACTIVA</span></div>'+
+          '<div class="promo-validity-dates"><div><small>INICIO</small><strong>'+inicio+'</strong></div><div><small>VENCE</small><strong>'+fin+'</strong></div></div>'+
+          cuenta+
+          '<p class="promo-validity-foot">La promoción se mantiene visible hasta la fecha y hora de vencimiento.</p>'+
+          '</section>';
+      }
+      if(promo.estado==='vencida')extra+='<div class="promo-expired-note"><strong>Promoción vencida</strong><span>Terminó el '+fecha(promo.fecha_fin)+'.</span></div>';
+    }
+    const titulo=escapeHTML(s.aviso_titulo_snapshot||'Publicación sin título disponible');
+    const resumen='<div class="promo-request-head"><div class="promo-request-title"><span class="promo-post-label">PUBLICACIÓN PROMOCIONADA</span><h3>'+titulo+'</h3><p class="promo-request-meta">'+escapeHTML(s.producto_nombre_snapshot)+' · '+escapeHTML(s.paquete_nombre_snapshot)+' · $'+Number(s.precio_snapshot).toFixed(2)+' MXN<br>Solicitud: '+fecha(s.created_at)+'</p></div><span class="promo-state '+st[1]+'">'+escapeHTML(st[0])+'</span></div>';
+    if(reciente){
+      return '<article class="promo-request promo-request-featured">'+
+        '<div class="promo-latest-ribbon">SOLICITUD MÁS RECIENTE</div>'+resumen+extra+'</article>';
+    }
+    return '<details class="promo-request-archive">'+
+      '<summary><span class="promo-archive-title"><small>PUBLICACIÓN</small><strong>'+titulo+'</strong><em>'+escapeHTML(s.producto_nombre_snapshot)+' · '+fecha(s.created_at)+'</em></span><span class="promo-state '+st[1]+'">'+escapeHTML(st[0])+'</span></summary>'+
+      '<article class="promo-request promo-request-detail">'+resumen+extra+'</article></details>';
+  }
+
+  function actualizarContadores(){
+    document.querySelectorAll('[data-countdown]').forEach(node=>{
+      const fin=Number(node.dataset.countdown);
+      const restante=fin-Date.now();
+      const salida=node.querySelector('strong');
+      if(!salida)return;
+      if(!Number.isFinite(fin)){salida.textContent='Fecha no disponible';return;}
+      if(restante<=0){salida.textContent='Vigencia concluida';node.classList.add('is-expired');return;}
+      const minutos=Math.floor(restante/60000);
+      const dias=Math.floor(minutos/1440);
+      const horas=Math.floor((minutos%1440)/60);
+      const mins=minutos%60;
+      salida.textContent=(dias?dias+' d · ':'')+horas+' h · '+mins+' min';
+    });
+  }
+
   function renderSolicitudes(){
     const root=$('#promo-mis-solicitudes');
     if(!solicitudes.length){root.innerHTML='<p class="promo-muted">Todavía no tienes solicitudes de promoción.</p>';return;}
-    root.innerHTML=solicitudes.map(s=>{
-      const st=estados[s.estado]||[s.estado,''];
-      const pago=pagos.find(p=>p.solicitud_id===s.id);
-      const promo=promociones.find(p=>p.solicitud_id===s.id);
-      let extra='';
-      if(s.observaciones_admin)extra+='<div class="promo-observations"><strong>Mensaje de El Barrio:</strong><br>'+escapeHTML(s.observaciones_admin)+'</div>';
-      if(s.estado==='autorizada'||s.estado==='pago_rechazado'){
-        extra+='<form class="promo-payment-form" data-payment-form="'+escapeHTML(s.id)+'">'+
-          '<div><label>Método de pago</label><select name="metodo" required><option value="transferencia">Transferencia</option><option value="deposito">Depósito</option></select></div>'+
-          '<div><label>Referencia (opcional)</label><input name="referencia" maxlength="120" placeholder="Folio o referencia"></div>'+
-          '<div class="full"><label>Comprobante de pago · imagen JPG, PNG o WebP, máximo 5 MB</label><input name="comprobante" type="file" accept="image/jpeg,image/png,image/webp" required></div>'+
-          '<button class="promo-button" type="submit">Enviar comprobante</button></form>';
-      }else if(s.estado==='pago_reportado'){
-        extra+='<p class="promo-muted">Tu comprobante está pendiente de validación.</p>';
-      }
-      if(promo){
-        if(promo.estado==='activacion_pendiente')extra+='<p class="promo-muted">El pago fue verificado. La promoción se activará después de la revisión final del administrador.</p>';
-        if(promo.estado==='activa')extra+='<p class="promo-muted">Vigente hasta: <strong>'+fecha(promo.fecha_fin)+'</strong>.</p>';
-        if(promo.estado==='vencida')extra+='<p class="promo-muted">Venció el '+fecha(promo.fecha_fin)+'.</p>';
-      }
-      return '<article class="promo-request"><div class="promo-request-head"><div><h3>'+escapeHTML(s.aviso_titulo_snapshot)+'</h3><p class="promo-request-meta">'+escapeHTML(s.producto_nombre_snapshot)+' · '+escapeHTML(s.paquete_nombre_snapshot)+' · $'+Number(s.precio_snapshot).toFixed(2)+' MXN<br>Solicitada: '+fecha(s.created_at)+'</p></div><span class="promo-state '+st[1]+'">'+escapeHTML(st[0])+'</span></div>'+extra+'</article>';
-    }).join('');
+    root.innerHTML=solicitudes.map((s,index)=>renderSolicitud(s,index)).join('');
+    actualizarContadores();
   }
 
   async function crearSolicitud(tipo){
