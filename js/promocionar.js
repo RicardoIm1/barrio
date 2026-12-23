@@ -3,10 +3,7 @@
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const fecha = value => value ? new Date(value).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Bahia_Banderas'}) : 'Pendiente';
   const estados = {
-    solicitada:['Solicitud recibida','wait'], en_revision:['En revisión','wait'],
-    requiere_ajustes:['Requiere ajustes','bad'], autorizada:['Autorizada · puedes pagar','good'],
-    pago_reportado:['Comprobante recibido','wait'], pago_rechazado:['Pago no validado · puedes reenviar','bad'],
-    pago_verificado:['Pago verificado','good'], activacion_pendiente:['Pendiente de activación','wait'],
+    solicitada:['Solicitud creada · falta comprobante','wait'], pago_reportado:['Pago y contenido en revisión','wait'],
     activa:['Promoción activa','good'], vencida:['Promoción vencida',''], rechazada:['Solicitud rechazada','bad'], cancelada:['Cancelada','']
   };
   let client, usuario, avisos=[], avisosDeSolicitudes=[], productos=[], paquetes=[], solicitudes=[], pagos=[], promociones=[];
@@ -144,14 +141,14 @@
     const reciente=index===0;
     let extra='';
     if(s.observaciones_admin)extra+='<div class="promo-observations"><strong>Mensaje de El Barrio:</strong><br>'+escapeHTML(s.observaciones_admin)+'</div>';
-    if(s.estado==='autorizada'||s.estado==='pago_rechazado'){
+    if(s.estado==='solicitada'){
       extra+='<form class="promo-payment-form" data-payment-form="'+escapeHTML(s.id)+'">'+
         '<div><label>Método de pago</label><select name="metodo" required><option value="transferencia">Transferencia</option><option value="deposito">Depósito</option></select></div>'+
         '<div><label>Referencia (opcional)</label><input name="referencia" maxlength="120" placeholder="Folio o referencia"></div>'+
         '<div class="full"><label>Comprobante de pago · imagen JPG, PNG o WebP, máximo 5 MB</label><input name="comprobante" type="file" accept="image/jpeg,image/png,image/webp" required></div>'+
         '<button class="promo-button" type="submit">Enviar comprobante</button></form>';
     }else if(s.estado==='pago_reportado'){
-      extra+='<p class="promo-muted">Tu comprobante está pendiente de validación.</p>';
+      extra+='<p class="promo-muted">Tu comprobante y publicación están en revisión. Te notificaremos la resolución.</p>';
     }
     if(promo){
       if(promo.estado==='activacion_pendiente')extra+='<p class="promo-muted">El pago fue verificado. La promoción se activará después de la revisión final del administrador.</p>';
@@ -215,18 +212,26 @@
     if(!avisoId||!avisos.some(a=>String(a.id)===String(avisoId))){feedback('Selecciona una publicación elegible.',true);return;}
     const paquete=paquetes.find(p=>p.tipo===tipo);
     if(!paquete){feedback('El paquete no está disponible.',true);return;}
-    const btn=document.querySelector('[data-promo-type="'+tipo+'"]');
-    btn.disabled=true;btn.textContent='Enviando…';
+    const form=$('#promo-nueva-solicitud-form');
+    form.dataset.promoType=tipo;form.dataset.avisoId=avisoId;delete form.dataset.paymentForm;
+    form.reset();
+    $('#promo-pago-titulo').textContent='Solicitar '+paquete.nombre;
+    $('#promo-pago-resumen').textContent=paquete.nombre+' · '+Number(paquete.precio).toFixed(2)+' '+paquete.moneda+' · '+paquete.duracion_dias+' días. La vigencia comienza al autorizarse.';
+    $('#promo-pago-modal').hidden=false;
+  }
+  async function crearSolicitudConPago(form){
+    const btn=form.querySelector('button[type="submit"]');
+    if(form.dataset.paymentForm){await reportarPago(form);if(form.dataset.paymentComplete==='1')$('#promo-pago-modal').hidden=true;return;}
+    const tipo=form.dataset.promoType, paquete=paquetes.find(p=>p.tipo===tipo);
+    btn.disabled=true;btn.textContent='Registrando solicitud…';
     try{
-      const {error}=await client.rpc('crear_solicitud_promocion',{
-        p_aviso_id:avisoId,p_tipo:tipo,p_paquete_id:paquete.id,p_nota_usuario:null
-      });
-      if(error)throw error;
-      feedback('Solicitud enviada. Espera la revisión antes de realizar el pago.');
-      await cargarSolicitudes();
-      await cargarAvisos();
+      const creada=await client.rpc('crear_solicitud_promocion',{p_aviso_id:form.dataset.avisoId,p_tipo:tipo,p_paquete_id:paquete.id,p_nota_usuario:null});
+      if(creada.error)throw creada.error;
+      form.dataset.paymentForm=creada.data;
+      await reportarPago(form);
+      if(form.dataset.paymentComplete==='1'){$('#promo-pago-modal').hidden=true;delete form.dataset.paymentForm;delete form.dataset.paymentComplete;await cargarSolicitudes();await cargarAvisos();}
     }catch(error){feedback(error.message||'No se pudo enviar la solicitud.',true);}
-    finally{btn.textContent=tipo==='urgente'?'Solicitar Urgente':'Solicitar Destacado';actualizarMetaAviso();}
+    finally{btn.disabled=false;btn.textContent='Enviar solicitud y comprobante';}
   }
 
   async function reportarPago(form){
@@ -253,7 +258,8 @@
         if(cleanup.error)console.warn('No se pudo retirar el comprobante sin registro:',cleanup.error);
         throw reporte.error;
       }
-      feedback('Comprobante enviado. El pago queda pendiente de validación.');
+      feedback('Solicitud y comprobante enviados. Revisaremos el pago y el contenido en una sola etapa.');
+      form.dataset.paymentComplete='1';
       await cargarSolicitudes();
     }catch(error){feedback(error.message||'No se pudo reportar el pago.',true);submit.disabled=false;submit.textContent='Enviar comprobante';}
   }
@@ -269,6 +275,7 @@
   }
 
   document.addEventListener('click',e=>{
+    if(e.target.id==='promo-pago-cerrar'||e.target.id==='promo-pago-modal')$('#promo-pago-modal').hidden=true;
     const avisoCard=e.target.closest('[data-aviso-id]');
     if(avisoCard)seleccionarAviso(avisoCard.dataset.avisoId);
     const scrollBtn=e.target.closest('[data-aviso-scroll]');
@@ -282,6 +289,8 @@
     if(e.target.id==='promo-refresh')cargarSolicitudes().catch(err=>feedback(err.message,true));
   });
   document.addEventListener('submit',e=>{
+    const nueva=e.target.closest('[data-new-payment-form]');
+    if(nueva){e.preventDefault();crearSolicitudConPago(nueva);return;}
     const form=e.target.closest('[data-payment-form]');
     if(form){e.preventDefault();reportarPago(form);}
   });
