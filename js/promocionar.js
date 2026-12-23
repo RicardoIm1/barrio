@@ -213,5 +213,6 @@
     const form=e.target.closest('[data-payment-form]');
     if(form){e.preventDefault();reportarPago(form);}
   });
+  setInterval(actualizarContadores,60000);
   iniciar().catch(error=>{console.error(error);feedback(error.message||'No se pudo cargar el módulo.',true);});
 })();
