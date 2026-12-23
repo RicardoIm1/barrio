@@ -1647,6 +1647,17 @@ if (typeof UI !== "undefined" && UI.cargarHeader) UI.cargarHeader();
       footerContainer.innerHTML = footerHtml;
       const yearSpan = footerContainer.querySelector("#admin-footer-year");
       if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+      const footer = footerContainer?.querySelector(".footer-admin-b");
+      const footerToggle = footerContainer?.querySelector(".footer-admin-compact");
+      if (footer && footerToggle && footerToggle.dataset.toggleInit !== "1") {
+        footerToggle.dataset.toggleInit = "1";
+        footerToggle.addEventListener("click", () => {
+          const expanded = !footer.classList.contains("is-expanded");
+          footer.classList.toggle("is-expanded", expanded);
+          footerToggle.setAttribute("aria-expanded", String(expanded));
+          footerToggle.setAttribute("aria-label", expanded ? "Ocultar enlaces e información del sitio" : "Mostrar enlaces e información del sitio");
+        });
+      }
     }
     window.__ELBARRIO_ADMIN_PANELS_READY__ = true;
     document.dispatchEvent(new CustomEvent("elbarrio:admin-panels-ready"));
