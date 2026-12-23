@@ -1183,7 +1183,19 @@
                   "obtener_nombre_autor",
                   { p_usuario_id: id },
                 );
-                if (error || !nombre) return;\n                cacheNombresAutores.set(id, String(nombre));\n                cacheNombresAutores.set(id, String(nombre));
+                if (cacheNombresAutores.has(id)) {
+                  const nombreCache = cacheNombresAutores.get(id);
+                  avisos.forEach(aviso => {
+                    const autorId = aviso?.created_by || aviso?.usuario_id;
+                    if (autorId && String(autorId) === id) {
+                      aviso.usuario_nombre = nombreCache;
+                      aviso.nombre_autor = nombreCache;
+                    }
+                  });
+                  return;
+                }
+                if (error || !nombre) return;
+                cacheNombresAutores.set(id, String(nombre).trim());
                 avisos.forEach((aviso) => {
                   const autorId = aviso?.created_by || aviso?.usuario_id;
                   if (autorId && String(autorId) === id) {
