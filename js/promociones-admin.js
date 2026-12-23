@@ -112,8 +112,8 @@
     $('#count-payment').textContent=pagosPendientes.length;
     $('#count-activation').textContent=activacion.length;
     $('#count-active').textContent=activas.length;
-    $('#admin-requests').innerHTML=solicitudes.length?solicitudes.map(cardSolicitud).join(''):'<p class="promo-admin-empty">No hay solicitudes.</p>';
-    $('#admin-payments').innerHTML=pagos.length?pagos.map(cardPago).join(''):'<p class="promo-admin-empty">No hay comprobantes reportados.</p>';
+    $('#admin-requests').innerHTML=solicitudes.length?[...pendientes,...solicitudes.filter(x=>!pendientes.includes(x))].map(cardSolicitud).join(''):'<p class="promo-admin-empty">No hay solicitudes.</p>';
+    $('#admin-payments').innerHTML=pagos.length?[...pagosPendientes,...pagos.filter(x=>!pagosPendientes.includes(x))].map(cardPago).join(''):'<p class="promo-admin-empty">No hay comprobantes reportados.</p>';
     $('#admin-activation').innerHTML=activacion.length?activacion.map(cardActivation).join(''):'<p class="promo-admin-empty">No hay promociones pendientes de activación.</p>';
     $('#admin-active').innerHTML=activas.length?activas.map(cardActive).join(''):'<p class="promo-admin-empty">No hay promociones activas en este momento.</p>';
     prepararAcordeones();
