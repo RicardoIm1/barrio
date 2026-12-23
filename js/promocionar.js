@@ -3,7 +3,10 @@
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const fecha = value => value ? new Date(value).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Bahia_Banderas'}) : 'Pendiente';
   const estados = {
-    solicitada:['Solicitud creada · falta comprobante','wait'], pago_reportado:['Pago y contenido en revisión','wait'],
+    solicitada:['Solicitud creada · falta comprobante','wait'], en_revision:['En revisión','wait'],
+    requiere_ajustes:['Requiere ajustes','bad'], autorizada:['Autorizada · pago pendiente','good'],
+    pago_reportado:['Pago y contenido en revisión','wait'], pago_rechazado:['Pago no validado · puedes reenviar','bad'],
+    pago_verificado:['Pago verificado','good'], activacion_pendiente:['Pendiente de activación','wait'],
     activa:['Promoción activa','good'], vencida:['Promoción vencida',''], rechazada:['Solicitud rechazada','bad'], cancelada:['Cancelada','']
   };
   let client, usuario, avisos=[], avisosDeSolicitudes=[], productos=[], paquetes=[], solicitudes=[], pagos=[], promociones=[];
@@ -141,7 +144,7 @@
     const reciente=index===0;
     let extra='';
     if(s.observaciones_admin)extra+='<div class="promo-observations"><strong>Mensaje de El Barrio:</strong><br>'+escapeHTML(s.observaciones_admin)+'</div>';
-    if(s.estado==='solicitada'){
+    if(['solicitada','autorizada','pago_rechazado'].includes(s.estado)){
       extra+='<form class="promo-payment-form" data-payment-form="'+escapeHTML(s.id)+'">'+
         '<div><label>Método de pago</label><select name="metodo" required><option value="transferencia">Transferencia</option><option value="deposito">Depósito</option></select></div>'+
         '<div><label>Referencia (opcional)</label><input name="referencia" maxlength="120" placeholder="Folio o referencia"></div>'+
@@ -213,7 +216,7 @@
     const paquete=paquetes.find(p=>p.tipo===tipo);
     if(!paquete){feedback('El paquete no está disponible.',true);return;}
     const form=$('#promo-nueva-solicitud-form');
-    form.dataset.promoType=tipo;form.dataset.avisoId=avisoId;delete form.dataset.paymentForm;
+    form.dataset.promoType=tipo;form.dataset.avisoId=avisoId;delete form.dataset.paymentForm;delete form.dataset.paymentComplete;
     form.reset();
     $('#promo-pago-titulo').textContent='Solicitar '+paquete.nombre;
     $('#promo-pago-resumen').textContent=paquete.nombre+' · '+Number(paquete.precio).toFixed(2)+' '+paquete.moneda+' · '+paquete.duracion_dias+' días. La vigencia comienza al autorizarse.';
@@ -221,7 +224,7 @@
   }
   async function crearSolicitudConPago(form){
     const btn=form.querySelector('button[type="submit"]');
-    if(form.dataset.paymentForm){await reportarPago(form);if(form.dataset.paymentComplete==='1')$('#promo-pago-modal').hidden=true;return;}
+    if(form.dataset.paymentForm){await reportarPago(form);if(form.dataset.paymentComplete==='1'){$('#promo-pago-modal').hidden=true;delete form.dataset.paymentForm;delete form.dataset.paymentComplete;await cargarAvisos();}return;}
     const tipo=form.dataset.promoType, paquete=paquetes.find(p=>p.tipo===tipo);
     btn.disabled=true;btn.textContent='Registrando solicitud…';
     try{
