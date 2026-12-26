@@ -559,7 +559,7 @@
     if (intervalo) clearInterval(intervalo);
     intervalo = window.setInterval(() => {
       if (!document.hidden) { cargarUsuariosConectados(); mostrarBandeja(); actualizarContadorNoLeidos(); }
-    }, 20000);
+    }, 60000);
   }
 
   function esperarPanel() {
